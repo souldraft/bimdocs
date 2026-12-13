@@ -630,9 +630,9 @@ table.cmp td:first-child{font-weight:500;white-space:nowrap}
 .dc .draw{stroke-dasharray:none;stroke-dashoffset:0}
 
 /* ---------- spotlight reading ---------- */
-html.spot .spb{filter:blur(6px);transition:filter .18s ease}
+html.spot .spb{filter:blur(4px);transition:filter .3s ease}
 html.spot .spb.lit,html.spot .spb:focus-within{filter:none}
-html.spot.spot-off .spb.lit{filter:blur(6px)}
+html.spot.spot-off .spb.lit{filter:blur(4px)}
 @media (prefers-reduced-motion: reduce){html.spot .spb{transition:none}}
 @media print{html.spot .spb{filter:none!important}}
 /* faint repeating mark over reading content, so a capture carries the source */
