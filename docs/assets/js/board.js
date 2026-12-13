@@ -699,6 +699,41 @@ stage.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault()
 $('#zin').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] / k / 2, y: v[1] - vh() / z / k / 2, w: v[2] / k, h: vh() / z / k }, 0); };
 $('#zout').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] * k / 2, y: v[1] - vh() / z * k / 2, w: v[2] * k, h: vh() / z * k }, 0); };
 $('#fit').onclick = () => flyTo('arch', 0.02);
+/* list view: the same board as a plain outline, with a filter box. One click flies to the series on the map */
+(() => {
+  const zc = $('#zc'); if (!zc) return;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'listb'; btn.textContent = 'List'; btn.setAttribute('aria-label', 'Show the board as a list'); btn.setAttribute('aria-expanded', 'false');
+  zc.appendChild(btn);
+  const box = document.createElement('div'); box.id = 'blist'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Board as a list');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let h = '<div class="bl-h"><input type="search" id="blq" placeholder="Filter series and cards" aria-label="Filter series and cards" autocomplete="off"><button type="button" id="blx" aria-label="Close the list">&times;</button></div><div class="bl-b">';
+  disc.kids.forEach(p => {
+    h += `<section data-k="${p.id}"><h3><button type="button" data-go="${p.id}">${p.n}. ${esc(p.title)}</button></h3>`;
+    p.kids.forEach(s => {
+      h += `<h4>${esc(s.title)}</h4><ul>`;
+      s.kids.forEach(b => {
+        const words = (b.title + ' ' + b.kids.map(c => c.title).join(' ')).toLowerCase();
+        h += `<li data-w="${esc(words)}"><button type="button" data-go="${b.id}"><span>${esc(b.lab || b.n)}</span>${esc(b.title)}${b.soon ? ' <i>soon</i>' : ` <i>${b.kids.length} cards</i>`}</button></li>`;
+      });
+      h += '</ul>';
+    });
+    h += '</section>';
+  });
+  box.innerHTML = h + '</div>'; document.body.appendChild(box);
+  const q = box.querySelector('#blq');
+  const open = v => { box.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.classList.toggle('on', v); if (v) setTimeout(() => q.focus(), 30); };
+  btn.onclick = () => open(box.hidden);
+  box.querySelector('#blx').onclick = () => open(false);
+  box.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; open(false); flyTo(g.dataset.go, 0.04); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); open(false); btn.focus(); } });
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    box.querySelectorAll('li').forEach(li => { li.hidden = v.length && !v.every(w => li.dataset.w.indexOf(w) >= 0); });
+    box.querySelectorAll('ul').forEach(ul => { const any = [...ul.children].some(li => !li.hidden); ul.hidden = !any; ul.previousElementSibling.hidden = !any; });
+    box.querySelectorAll('section').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('li')].some(li => !li.hidden); });
+  });
+})();
+
 $('#bname').onclick = () => flyTo('arch', 0.02);
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input')) return;

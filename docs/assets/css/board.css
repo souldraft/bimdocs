@@ -319,3 +319,18 @@ html.reading.wide #mmx,html.reading:not(.wide) #mmx,html:not(.wide).near #mmx{di
 #page .related li span{display:block;margin-bottom:3px}
 #page .related a{display:block;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;max-width:100%}
 html.intro .ph,html.intro .se,html.intro .lb{animation:none}
+/* list view of the board */
+#zc button#listb{font-size:12px;font-weight:500}#zc button#listb.on{background:var(--fg);color:var(--bg)}
+#blist{position:fixed;left:72px;bottom:88px;top:76px;width:min(420px,calc(100vw - 88px));z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+#blist[hidden]{display:none}
+#blist .bl-h{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+#blist input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:var(--bg);color:var(--fg)}
+#blist #blx{border:0;background:none;font-size:22px;width:36px;cursor:pointer;color:var(--fg)}
+#blist .bl-b{overflow:auto;padding:4px 14px 18px}
+#blist h3{margin:16px 0 4px}#blist h3 button{border:0;background:none;padding:0;font:400 20px var(--serif);color:var(--fg);cursor:pointer;text-align:left}
+#blist h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+#blist ul{list-style:none;margin:0;padding:0}
+#blist li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;font:inherit;font-size:14.5px;color:var(--fg);cursor:pointer}
+#blist li button:hover{background:var(--soft)}
+#blist li span{font:500 11px var(--mono);color:var(--mut);margin-right:8px}#blist li i{font-style:normal;color:var(--mut);font-size:12.5px}
+@media (max-width:620px){#blist{left:8px;right:8px;width:auto;top:64px;bottom:80px}}
