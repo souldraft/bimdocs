@@ -1,5 +1,5 @@
 /* bimdocs offline support */
-var V='bd-e164551d',CORE=["./", "offline.html", "assets/css/site.css?v=e164551d", "assets/js/site.js?v=e164551d", "assets/js/motion.js?v=e164551d", "assets/js/adjust.js?v=e164551d", "assets/js/calc.js?v=e164551d", "assets/search-index.json", "favicon.svg", "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/instrument-serif-latin-400-normal.woff2"];
+var V='bd-c18efa56',CORE=["./", "offline.html", "assets/css/site.css?v=c18efa56", "assets/js/site.js?v=c18efa56", "assets/js/motion.js?v=c18efa56", "assets/js/adjust.js?v=c18efa56", "assets/js/calc.js?v=c18efa56", "assets/search-index.json", "favicon.svg", "assets/fonts/inter-latin-400-normal.woff2", "assets/fonts/inter-latin-600-normal.woff2", "assets/fonts/instrument-serif-latin-400-normal.woff2"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
