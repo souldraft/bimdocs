@@ -575,3 +575,41 @@ html[data-lh=t]{--lhk:1.5}html[data-lh=n]{--lhk:1.65}html[data-lh=l]{--lhk:1.9}
 .adj-r:hover,.adj-o button:hover:not([aria-checked=true]){background:var(--soft)}
 body.board #adj{top:62px;right:14px}
 @media (max-width:640px){#adj{left:10px;right:10px;width:auto;top:60px}.tools [data-themebtn]{display:none}}
+/* how the codes compare */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--r)}
+table.cmp{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.cmp th{font-weight:600;font-size:12.5px;color:var(--mut);background:var(--soft)}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td:first-child{font-weight:500;white-space:nowrap}
+/* read next: what to know first, and related cards in other disciplines */
+.related{border-top:1px solid var(--line);margin:8px 0 26px;padding-top:20px}
+.related h2{font-size:22px;margin:0 0 12px}
+.related ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.related li{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.related li span{font:500 12px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.related li.need span{color:var(--fg)}
+.related a{text-decoration:none;font-weight:500}
+.related a:hover{text-decoration:underline}
+@media (max-width:560px){.related li{grid-template-columns:1fr;gap:2px}}
+
+/* live calculator */
+.calc{border:1px solid var(--line,#d9d9d9);border-radius:10px;padding:18px 20px;margin:8px 0 4px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.calc-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.calc-h b{font-family:var(--mono,ui-monospace,monospace);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.calc-f{font-family:var(--mono,ui-monospace,monospace);font-size:.95rem}
+.calc-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px}
+.calc-in label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline}
+.calc-in .sym{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:1.15rem;min-width:1.6em}
+.calc-in .mean{font-size:.8rem;opacity:.7}
+.calc-in .fld{grid-column:1/-1;display:flex;align-items:center;gap:6px}
+.calc-in input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:7px 9px;border:1px solid var(--line,#cfcfcf);border-radius:7px;background:transparent;color:inherit}
+.calc-in input:focus{outline:2px solid currentColor;outline-offset:1px}
+.calc-in i,.calc-out i{font-style:normal;font-size:.8rem;opacity:.7;white-space:nowrap}
+.calc-out{margin-top:14px;border-top:1px solid var(--line,#d9d9d9);padding-top:12px;display:grid;gap:6px}
+.calc-out div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.calc-out span{flex:1 1 180px;font-size:.92rem}
+.calc-out b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.calc-n{font-size:.85rem;opacity:.75;margin:10px 0 0}
+.calc-r{margin-top:10px;font:inherit;font-size:.8rem;background:none;border:1px solid var(--line,#cfcfcf);border-radius:999px;padding:4px 12px;color:inherit;cursor:pointer}
+@media print{.calc{display:none}}
