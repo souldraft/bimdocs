@@ -613,7 +613,7 @@ addEventListener('keydown', e => {
 setTimeout(() => hideHint(), 9000);
 function boot() {
   const small = innerWidth <= 640, mxW = small ? 104 : 184, mxH = small ? 76 : 116, asp = WB.w / WB.h, mw = Math.min(mxW, mxH * asp);
-  mm.style.width = Math.round(mw) + 'px'; mm.style.height = Math.round(mw / asp) + 'px';
+  mm.style.width = Math.round(mw) + 'px'; mm.style.height = Math.round(mw / asp) + 'px'; document.documentElement.style.setProperty('--mmh', Math.round(mw / asp) + 'px');
   const v = fitRect(disc, 0.02); zFit = vw() / v[2]; zMin = zFit * 0.6;
   seen.forEach(id => els[id] && els[id].classList.add('seen'));
   if (!reduce && !location.hash) {

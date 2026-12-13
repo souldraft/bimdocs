@@ -551,3 +551,27 @@ body.export{background:var(--soft)}
 .tools .sqo,.foot .soc a,.nav .nav-soc{color:#111111}
 html[data-theme=dark] .tools .sqo,html[data-theme=dark] .foot .soc a,html[data-theme=dark] .nav .nav-soc{color:#ffffff}
 .scene-top a.sq{color:#ffffff}
+/* reading settings (Aa): text size, line width, line spacing; kept across every page */
+html[data-fs=s]{--fsk:.9}html[data-fs=m]{--fsk:1}html[data-fs=l]{--fsk:1.14}html[data-fs=xl]{--fsk:1.3}
+html[data-lw=s]{--read:600px;--pgw:560px}html[data-lw=n]{--read:720px;--pgw:680px}html[data-lw=w]{--read:900px;--pgw:880px}
+html[data-lh=t]{--lhk:1.5}html[data-lh=n]{--lhk:1.65}html[data-lh=l]{--lhk:1.9}
+.art,.prose,#pbody .pg{zoom:var(--fsk,1);line-height:var(--lhk,1.65)}
+#pbody .pg{max-width:var(--pgw,680px)}
+.art p,.art li,.prose p,.prose li,#pbody .pg p,#pbody .pg li{line-height:inherit}
+.aa{font:600 14px/1 var(--serif);letter-spacing:-.01em;font-size:17px}
+#adj{position:fixed;z-index:80;top:62px;right:max(14px,calc((100vw - var(--w)) / 2));width:300px;background:var(--bg);color:var(--fg);border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 50px rgb(0 0 0 / .16);padding:12px 14px 14px;font:14px/1.4 var(--sans)}
+#adj[hidden]{display:none}
+.adj-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.adj-h b{font-weight:600}
+.adj-x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}
+.adj-g{margin:10px 0 0}
+.adj-g>span{display:block;font-size:12px;color:var(--mut);margin:0 0 5px}
+.adj-o{display:flex;gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px}
+.adj-o button{flex:1;border:0;background:none;border-radius:7px;padding:7px 4px;cursor:pointer;font-size:13px;color:var(--fg)}
+.adj-o button[aria-checked=true]{background:var(--fg);color:var(--bg)}
+.adj-o .fs-s{font-size:12px}.adj-o .fs-m{font-size:14px}.adj-o .fs-l{font-size:16px}.adj-o .fs-xl{font-size:18px}
+.adj-n{font-size:12px;color:var(--mut);margin:12px 0 0}
+.adj-r{margin-top:12px;width:100%;border:1px solid var(--line);background:none;border-radius:9px;padding:8px;cursor:pointer;color:var(--fg)}
+.adj-r:hover,.adj-o button:hover:not([aria-checked=true]){background:var(--soft)}
+body.board #adj{top:62px;right:14px}
+@media (max-width:640px){#adj{left:10px;right:10px;width:auto;top:60px}.tools [data-themebtn]{display:none}}
