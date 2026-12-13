@@ -489,3 +489,35 @@ body.export{background:var(--soft)}
 @media print{.rprog,.bdw{display:none!important}}
 
 .quiz div.q{font-weight:400;margin:0}.quiz .qq{font-weight:600;margin:0 0 10px}
+
+/* hero v2: Shiva's own figure, gold threads, glass topic cards */
+#scene{background:radial-gradient(110% 85% at 52% 52%,#1d232c 0%,#11151b 45%,#06080b 100%)}
+#floor{position:absolute;left:-30%;right:-30%;bottom:-6%;height:52%;z-index:0;transform:perspective(560px) rotateX(64deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(160,180,210,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(160,180,210,.11) 1px,transparent 1px);background-size:90px 90px;background-position:center bottom;-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 92%);mask-image:linear-gradient(to top,#000 15%,transparent 92%);pointer-events:none}
+#scene::before{content:"";position:absolute;left:52%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(160,180,210,.12) 40%,rgba(160,180,210,.12) 70%,transparent);z-index:0}
+#figwrap{left:52%;bottom:3vh;height:min(76vh,880px);width:auto;aspect-ratio:700/928}
+#figwrap picture,#figwrap img{display:block;height:100%;width:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#figwrap img{filter:drop-shadow(0 30px 36px rgba(0,0,0,.6))}
+#figwrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);z-index:-1}
+.tg{display:block;white-space:normal;color:#f4f4f4;font-size:14.5px;line-height:1.25}
+.tg span{display:block;max-width:190px;background:rgba(32,36,43,.66);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 13px 9px;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tg b{font:500 11px/1.2 var(--sans);letter-spacing:.04em;color:#9ea4ad;margin-bottom:3px}
+.tg:hover span{border-color:rgba(255,210,140,.75);box-shadow:0 0 0 1px rgba(255,210,140,.25),0 10px 30px rgba(0,0,0,.35)}
+.wmbox{font-size:30px;padding:8px 14px 10px;border-radius:2px;border-color:rgba(255,255,255,.75);background:transparent;backdrop-filter:none}
+.scene-top{top:26px;left:max(24px,4.2vw);right:max(24px,4vw)}
+.scene-top a.lk{font-size:16px;color:#f0f0f0}
+.scene-top button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff;padding:9px 20px;font-size:16px}
+.say{left:max(24px,4.3vw);bottom:24vh;max-width:min(560px,40vw)}
+.say h1,.say h2{font-size:clamp(40px,4.7vw,74px);line-height:1.02;letter-spacing:-.015em}
+.say p{color:#c6c9ce;font-size:clamp(15px,1.3vw,18px)}
+.say .btn{border-radius:999px;padding:12px 26px;font-size:16px}
+.say .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.cue{bottom:5vh}
+@media (max-width:700px){
+#figwrap{bottom:auto;top:11svh;height:42svh}
+#scene::before{left:50%}#figwrap{left:50%}
+#floor{bottom:36%;height:24%}
+.say{left:20px;right:20px;bottom:5svh;max-width:none}
+.say h1,.say h2{font-size:38px}
+.tg{font-size:12px}.tg span{max-width:128px;padding:5px 8px 6px}.tg b{font-size:9.5px}
+.wmbox{font-size:24px;padding:6px 11px 8px}
+}

@@ -4,7 +4,7 @@
   const scene = $('#scene');
   if (!scene) return;
   const cv = $('#threads'), ctx = cv.getContext('2d');
-  const svg = $('#fig'), armL = $('#armL'), armR = $('#armR'), figWrap = $('#figwrap');
+  const img = $('#fig'), figWrap = $('#figwrap');
   const tagsEl = $('#tags');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = () => innerWidth < 700;
@@ -16,17 +16,12 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* the arms: shoulder points and hand point in the figure's own units */
-  const SH = { L: [146, 230], R: [254, 230] }, HAND = [190, 2];
-  let angL = -24, angR = -24;
-  function handPt(side, ang) {
-    const a = ang * Math.PI / 180, [hx, hy] = HAND;
-    let x = hx * Math.cos(a) - hy * Math.sin(a), y = hx * Math.sin(a) + hy * Math.cos(a);
-    if (side === 'L') x = -x;
-    const p = svg.createSVGPoint(); p.x = SH[side][0] + x; p.y = SH[side][1] + y;
-    const m = svg.getScreenCTM(); if (!m) return [W / 2, H / 2];
-    const q = p.matrixTransform(m), r = scene.getBoundingClientRect();
-    return [q.x - r.left, q.y - r.top];
+  /* the fists, as fractions of the figure picture */
+  const FIST = { L: [.221, .33], R: [.857, .33] };
+  function handPt(side) {
+    const q = img.getBoundingClientRect(), r = scene.getBoundingClientRect();
+    if (!q.width) return [W / 2, H / 2];
+    return [q.left - r.left + q.width * FIST[side][0], q.top - r.top + q.height * FIST[side][1]];
   }
 
   /* threads */
@@ -43,14 +38,14 @@
     }
     // labelled threads: one per topic, ending inside the screen
     TAGS.forEach((tg, k) => {
-      const side = tg.s;
-      const t = { side, ang: tg.a * Math.PI / 180, z: 1, len: tg.r, ph: rnd(0, 6.28), sp: .5, amp: 26, w: 1.5, tag: k, fixed: true };
-      threads.push(t);
+      if (small() && tg.px == null) return;
+      const fx = small() ? tg.px : tg.x, fy = small() ? tg.py : tg.y;
+      threads.push({ side: tg.s, ang: Math.atan2(fy - .5, fx - .5), z: 1, len: 1, ph: rnd(0, 6.28), sp: .5, amp: 26, w: 1.5, tag: k, fixed: true, fx, fy });
     });
     threads.forEach(t => { t.g = Math.min(3, Math.floor(((Math.cos(t.ang) + 1) / 2) * 4 * 0.999)); });
     dust = Array.from({ length: small() ? 60 : 140 }, () => ({ x: Math.random(), y: Math.random(), z: rnd(.15, 1), r: rnd(.4, 1.6), v: rnd(.002, .01) }));
     pulses = [];
-    tagsEl.innerHTML = TAGS.map((tg, k) => `<a class="tg" href="${tg.u}" data-k="${k}"><i></i><span><b>${tg.n}</b>${tg.t}</span></a>`).join('');
+    tagsEl.innerHTML = TAGS.map((tg, k) => (small() && tg.px == null) ? '' : `<a class="tg" href="${tg.u}" data-k="${k}"><span><b>${tg.n}</b>${tg.t}</span></a>`).join('');
   }
   function resize() {
     DPR = Math.min(2, devicePixelRatio || 1);
@@ -60,13 +55,13 @@
   const sprite = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
     const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    r.addColorStop(0, 'rgba(255,246,226,1)'); r.addColorStop(.22, 'rgba(255,204,128,.6)'); r.addColorStop(1, 'rgba(255,160,60,0)');
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
   })();
   function endPoint(t, hx, hy, time) {
     const R = Math.hypot(W, H) * 0.62 * t.len;
     let ex = W / 2 + Math.cos(t.ang) * R, ey = H * 0.52 + Math.sin(t.ang) * R * 0.9;
-    if (t.fixed) { ex = W / 2 + Math.cos(t.ang) * W * 0.46 * t.len; ey = H * 0.5 + Math.sin(t.ang) * H * 0.44 * t.len; }
+    if (t.fixed) { ex = t.fx * W; ey = t.fy * H; }
     ex += smx * 46 * t.z; ey += smy * 30 * t.z;
     // gather: on scroll, every thread is pulled to one of four points, the four discipline cards below
     const g = ease(clamp((sprog - .25) / .6, 0, 1));
@@ -83,13 +78,10 @@
   function frame(now) {
     const time = (now - t0) / 1000;
     smx += (mx - smx) * .06; smy += (my - smy) * .06; sprog += (prog - sprog) * .12;
-    // arms: a slow pull, and they draw in as the threads gather
-    const pull = Math.sin(time * 0.9) * 4, gather = ease(clamp((sprog - .25) / .6, 0, 1));
-    angR = -24 + pull + gather * 46 - smy * 6; angL = -24 + pull + gather * 46 + smy * 6;
-    armR.setAttribute('transform', `translate(254 230) rotate(${angR.toFixed(2)})`);
-    armL.setAttribute('transform', `translate(146 230) scale(-1 1) rotate(${angL.toFixed(2)})`);
-    figWrap.style.transform = `translate(-50%,0) translate(${(smx * -10).toFixed(1)}px,${(smy * -6 + sprog * 40).toFixed(1)}px) scale(${(1 - sprog * .12).toFixed(3)})`;
-    const hands = { L: handPt('L', angL), R: handPt('R', angR) };
+    // a slow braced pull; the figure sinks back a little as the threads gather
+    const pull = reduce ? 0 : Math.sin(time * 0.9) * 3, gather = ease(clamp((sprog - .25) / .6, 0, 1));
+    figWrap.style.transform = `translate(-50%,0) translate(${(smx * -12).toFixed(1)}px,${(smy * -6 + pull + sprog * 40).toFixed(1)}px) scale(${(1 - sprog * .12).toFixed(3)})`;
+    const hands = { L: handPt('L'), R: handPt('R') };
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -98,7 +90,7 @@
     for (const d of dust) {
       d.y -= d.v * 0.06 * d.z; if (d.y < -0.02) d.y = 1.02;
       const x = d.x * W + smx * 60 * d.z, y = d.y * H + smy * 40 * d.z;
-      ctx.globalAlpha = .12 + .35 * d.z; ctx.fillStyle = '#fff';
+      ctx.globalAlpha = .1 + .4 * d.z; ctx.fillStyle = d.z > .7 ? '#ffd79a' : '#c9b48f';
       ctx.beginPath(); ctx.arc(x, y, d.r * d.z + .2, 0, 6.283); ctx.fill();
     }
     // glow at the hands
@@ -118,13 +110,14 @@
       const a2 = Math.cos(time * t.sp * .8 + t.ph) * t.amp * 1.3 * (1 - tense * .8) * (1 - gather * .7);
       const p0 = [hx, hy], p1 = [hx + dx * .3 + nx * a1, hy + dy * .3 + ny * a1], p2 = [hx + dx * .7 + nx * a2, hy + dy * .7 + ny * a2], p3 = [ex, ey];
       ctx.beginPath(); ctx.moveTo(hx, hy); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], ex, ey);
-      ctx.strokeStyle = '#fff';
-      ctx.globalAlpha = (t.tag >= 0 ? .09 : .045) * (0.5 + t.z); ctx.lineWidth = t.w * 5; ctx.stroke();
-      ctx.globalAlpha = (t.tag >= 0 ? .75 : .2 + .45 * t.z) * (0.6 + .4 * tense); ctx.lineWidth = t.w * (t.tag >= 0 ? 1.1 : .8); ctx.stroke();
+      ctx.strokeStyle = '#ffb347';
+      ctx.globalAlpha = (t.tag >= 0 ? .14 : .07) * (0.5 + t.z); ctx.lineWidth = t.w * 6; ctx.stroke();
+      ctx.strokeStyle = t.z > .6 ? '#ffe6b8' : '#f3c98a';
+      ctx.globalAlpha = (t.tag >= 0 ? .85 : .22 + .5 * t.z) * (0.6 + .4 * tense); ctx.lineWidth = t.w * (t.tag >= 0 ? 1.1 : .8); ctx.stroke();
       t.p = [p0, p1, p2, p3];
       if (t.tag >= 0) tagPos[t.tag] = [ex, ey];
       // light pulses travel from the far end to the hand: research being pulled in
-      if (!reduce && Math.random() < (small() ? .006 : .01)) pulses.push({ t, u: 1, v: rnd(.25, .6) });
+      if (!reduce && Math.random() < (small() ? .008 : .014)) pulses.push({ t, u: 1, v: rnd(.25, .6) });
     }
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i]; p.u -= p.v / 60;
@@ -138,9 +131,9 @@
     tagsEl.style.opacity = to; tagsEl.style.visibility = to < .02 ? 'hidden' : 'visible';
     tagsEl.querySelectorAll('.tg').forEach((e, k) => {
       const p = tagPos[k]; if (!p) return;
-      const x = clamp(p[0], 70, W - 70), y = clamp(p[1], 70, H - 60), right = p[0] > W / 2;
-      e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-      e.classList.toggle('r', !right);
+      const hw = e.offsetWidth / 2 + 10, hh = e.offsetHeight / 2 + 10;
+      const x = clamp(p[0], hw, W - hw), y = clamp(p[1], hh + 70, H - hh);
+      e.style.transform = `translate(${(x - hw + 10).toFixed(1)}px,${(y - hh + 10).toFixed(1)}px)`;
     });
     // headline steps with the scroll
     document.querySelectorAll('.say').forEach(e => {
