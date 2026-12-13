@@ -420,7 +420,15 @@ function renderPage(c) {
     a.querySelectorAll('[data-share],.mark-btn').forEach(x => x.remove && x.dataset.share !== undefined && x.remove());
     pcache[c.id] = `<div class="art-in"><p class="pk"><a href="${esc(base.href)}">Open as its own page ↗</a></p>${a.outerHTML}</div>`;
     put(pcache[c.id]);
-  }).catch(() => {  // the page file could not be read: show everything the board holds for this card, never just the short line
+  }).catch(() => fetch(new URL('assets/board/p/' + BD.key + '-' + (c.parent.parent.parent.n - 1) + '.json', new URL(ROOTP || './', location.href)).href)
+    .then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {  // the same full page, from the board's own copy
+      const t = d[c.n]; if (!t) throw 0;
+      const a = new DOMParser().parseFromString(t, 'text/html').body.firstElementChild;
+      a.querySelectorAll('a[href]').forEach(x => { const h = x.getAttribute('href'); if (h && !/^(https?:|#|mailto:)/.test(h)) x.setAttribute('href', fixU(new URL(h, base).href)); });
+      a.querySelectorAll('[data-share],.mark-btn').forEach(x => x.remove());
+      pcache[c.id] = `<div class="art-in">${a.outerHTML}</div>`;
+      put(pcache[c.id]);
+    })).catch(() => {  // neither could be read: show everything the board holds for this card, never just the short line
     const dg = els[c.id] && els[c.id].querySelector('.dg'), fig = dg && dg.innerHTML ? `<h3>Diagram</h3><div class="pfig">${dg.innerHTML}</div>` : '';
     const fx = f.e.length ? `<h3>Formula</h3>${f.e.map(e => `<div class="eq">${esc(e)}</div>`).join('')}${f.y.length ? `<dl>${f.y.map(([a, m, u]) => `<dt>${esc(a)}</dt><dd>${esc(m)}${u ? ` <em>(${esc(u)})</em>` : ''}</dd>`).join('')}</dl>` : ''}` : '';
     const ex = f.x.length ? `<h3>Worked example</h3><ol class="ex">${f.x.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
@@ -429,6 +437,17 @@ function renderPage(c) {
 <p class="mute">References, self-check and the longer notes are on the card's own page${location.protocol === 'https:' && !/claudeusercontent|claude\.ai/.test(location.host) ? `: <a href="${esc(base.href)}">open it</a>` : ', which opens on bimdocs.in'}.</p></article>`);
   });
 }
+const cardByU = {}; full.forEach(c => { cardByU[c.full.u.split('#')[0].replace(/index\.html$/, '')] = c; });
+pbody.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a || a.target === '_blank' || /^(mailto:|#)/.test(a.getAttribute('href'))) return;
+  let u; try { u = new URL(a.href, location.href); } catch (_) { return; }
+  const root = new URL(ROOTP || './', location.href);
+  if (u.origin !== root.origin) { a.target = '_blank'; a.rel = 'noopener'; return; }  // outside sources open in a new tab
+  const rel = u.pathname.slice(root.pathname.length).replace(/index\.html$/, '');
+  const hit = cardByU[rel];
+  if (hit && hit !== pageCard) { e.preventDefault(); openPage(hit); }
+  else if (/claudeusercontent|claude\.ai/.test(location.host)) { e.preventDefault(); pbody.scrollTop = 0; }  // the preview holds only part of the site: never leave it
+});
 function openPage(c, fly = true) {
   if (!c || !c.full) return;
   const wasOpen = !!pageCard;
