@@ -129,16 +129,34 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-save]');if(!b)return;var S=get('bd-saved'),id=b.dataset.save,i=-1;S.forEach(function(x,j){if(x.id===id)i=j});
     if(i>=0){S.splice(i,1);toast('Removed from saved.')}else{var eb=$('.eyebrow');S.unshift({id:id,u:rel,t:b.dataset.t||document.title,k:eb?eb.textContent.split('·').pop().trim():'',at:Date.now()});toast('Saved on this device. Find it in My learning.')}
     put('bd-saved',S.slice(0,200));paint()});
+  /* spaced review: a card you mark as learned comes back after 1, 3, 7 and 21 days */
+  var STEP=[1,3,7,21],DAY=864e5;
+  function revs(){try{return JSON.parse(localStorage.getItem('bd-rev')||'{}')}catch(e){return {}}}
+  function putRev(R){try{localStorage.setItem('bd-rev',JSON.stringify(R))}catch(e){}}
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mark]');if(!b||!h1)return;var id=b.dataset.mark;
+    setTimeout(function(){var on=!!(window.bdLearned&&window.bdLearned()[id]),R=revs();
+      if(on){var eb=$('.eyebrow');R[id]={t:h1.textContent.trim(),u:rel,k:eb?eb.textContent.split('·').pop().trim():'',s:0,at:Date.now()}}else delete R[id];putRev(R)},0)});
   paint();
   /* the My learning page */
   var ms=$('#me-saved');if(!ms)return;
+  /* review today */
+  var mr=$('#me-rev');
+  function drawRev(){if(!mr)return;var R=revs(),now=Date.now(),due=[],soon=0;
+    Object.keys(R).forEach(function(id){var x=R[id];if(x.s>=STEP.length)return;if(x.at+STEP[x.s]*DAY<=now)due.push([id,x]);else soon++});
+    due.sort(function(a,b){return a[1].at-b[1].at});
+    mr.innerHTML=due.length?due.map(function(p){var x=p[1];return '<div class="rv"><a href="'+U(ROOT+x.u)+'"><b>'+String(x.t).replace(/</g,'&lt;')+'</b><small>'+(x.k?x.k+' · ':'')+'review '+(x.s+1)+' of '+STEP.length+'</small></a><button class="btn ghost sm" type="button" data-rev="'+p[0]+'">Still clear</button></div>'}).join('')
+      :'<p class="mut">Nothing to review today.'+(soon?' '+soon+' card'+(soon>1?'s':'')+' will come back on '+(soon>1?'their':'its')+' day.':' Mark a card as learned and it comes back after 1, 3, 7 and 21 days.')+'</p>'}
+  drawRev();
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rev]');if(!b)return;var R=revs(),x=R[b.dataset.rev];if(!x)return;x.s++;x.at=Date.now();putRev(R);
+    toast(x.s>=STEP.length?'Done: this card has had all four reviews.':'Next review in '+STEP[x.s]+' days.');drawRev()});
+
   function when(t){var m=Math.round((Date.now()-t)/6e4);return m<60?(m<1?'just now':m+' min ago'):m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
   function list(el,L){if(!L.length)return;el.innerHTML=L.map(function(x){return '<a href="'+U(ROOT+x.u)+'"><b>'+String(x.t).replace(/</g,'&lt;')+'</b><small>'+(x.k?x.k+' · ':'')+when(x.at)+'</small></a>'}).join('')}
   list(ms,get('bd-saved'));list($('#me-recent'),get('bd-recent'));
   fetch(U(ROOT+'assets/stats.json')).then(function(r){return r.json()}).then(function(st){var L={};try{L=JSON.parse(localStorage.getItem('bd-learned')||'{}')}catch(e){}
     $('#me-prog').innerHTML=Object.keys(st.tracks).map(function(k){var n=Object.keys(L).filter(function(id){return id.indexOf(k+':')===0}).length,t=st.tracks[k],p=t?Math.round(n/t*100):0;
       return '<div class="row"><span>'+st.track_names[k]+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span>'+n+' of '+t+'</span></div>'}).join('')}).catch(function(){});
-  var c=$('[data-me-clear]');c&&c.addEventListener('click',function(){if(!confirm('Clear saved cards, recently viewed and progress on this device?'))return;['bd-saved','bd-recent','bd-learned'].forEach(function(k){try{localStorage.setItem(k,k==='bd-learned'?'{}':'[]')}catch(e){}});location.reload()});
+  var c=$('[data-me-clear]');c&&c.addEventListener('click',function(){if(!confirm('Clear saved cards, recently viewed, progress and reviews on this device?'))return;['bd-saved','bd-recent','bd-learned','bd-rev'].forEach(function(k){try{localStorage.setItem(k,k==='bd-learned'||k==='bd-rev'?'{}':'[]')}catch(e){}});location.reload()});
 })();
 
 
