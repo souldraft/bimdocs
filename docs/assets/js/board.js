@@ -1,12 +1,15 @@
 /* bimdocs board: semantic-zoom canvas, adapted from the knowledge-board prototype */
-{
+(function start(tries) {
+const st0 = document.getElementById('stage');
+if ((!innerWidth || !innerHeight || !st0 || st0.clientWidth < 2 || st0.clientHeight < 2) && tries < 200) { setTimeout(() => start(tries + 1), 50); return; }
 const $ = s => document.querySelector(s);
 const BD = window.BD, DATA = BD.phases, FULL = BD.cards, SER = BD.series, ROOTP = document.documentElement.dataset.root || '', BK = 'bd-' + BD.key + '-';
 const stage = $('#stage'), world = $('#world'), labelsEl = $('#labels'), notesEl = $('#notes');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ramp = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOT = (() => { try { return localStorage.getItem('bd-motion') || ''; } catch (e) { return ''; } })();
+const reduce = MOT === 'off' || (MOT !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* ---------- layout (world units: one card = 360 × 720) ---------- */
 const WIDE = innerWidth / Math.max(1, innerHeight) >= 1.15;  // wide screens get landscape cards, phones get tall ones
@@ -64,6 +67,14 @@ for (let r = 0; r * PCOLS < disc.kids.length; r++) {
 WB.h -= PG;
 Object.assign(disc, { x: -PG / 2, y: -TOPM, w: WB.w + PG, h: WB.h + TOPM + PG * 0.4 });
 
+/* ---------- your own arrangement: series and cards you dragged (kept in this browser) ---------- */
+const POSK = BK + 'pos' + (WIDE ? 'w' : 'n');
+let POS = {}; try { POS = JSON.parse(localStorage.getItem(POSK) || '{}') || {}; } catch (e) { POS = {}; }
+Object.keys(POS).forEach(id => { const n = nodes[id], p = POS[id]; if (!n || !Array.isArray(p)) return;
+  if (n.kind === 'series') shift(n, p[0] - n.x, p[1] - n.y); });
+Object.keys(POS).forEach(id => { const n = nodes[id], p = POS[id]; if (!n || n.kind !== 'card' || !Array.isArray(p)) return;
+  n.x = n.parent.x + p[0]; n.y = n.parent.y + p[1]; });
+
 /* ---------- build the world ---------- */
 const TABS = [['s', 'Simple'], ['t', 'Technical'], ['f', 'Formula'], ['r', 'Example']];
 const cite = s => esc(s).replace(/\[(\d+)\]/g, '<sup>[$1]</sup>');
@@ -78,10 +89,10 @@ disc.kids.forEach(ph => {
         const st = `left:${c.x - sr.x}px;top:${c.y - sr.y}px;width:${CW}px;height:${CH}px`;
         const f = c.full;
         const head = `<div class="no">${esc(f ? f.l : 'Coming soon')}</div><div class="nm">${esc(c.title)}</div>`;
-        if (!f) return `<div class="cd" data-id="${c.id}" style="${st}">${head}<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="soon">Coming soon</div></div>`;
+        if (!f) return `<div class="cd${POS[c.id] ? ' moved' : ''}" data-id="${c.id}" style="${st}">${head}<div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="soon">Coming soon</div></div>`;
         const fx = f.e.length ? `<div class="fx">${f.e.map(e => `<div class="eq">${esc(e)}</div>`).join('')}${f.y.length ? `<dl>${f.y.map(([a, m, u]) => `<dt>${esc(a)}</dt><dd>${esc(m)}${u ? ` <em>(${esc(u)})</em>` : ''}</dd>`).join('')}</dl>` : ''}</div>` : '<p class="none">This card has no formula. Its numbers and steps are in the full page.</p>';
         const ex = f.x.length ? `<ol class="ex">${f.x.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '<p class="none">No worked example on this card. Read in full for the details.</p>';
-        return `<article class="cd full" data-id="${c.id}" data-card="${esc(f.i)}" style="${st}"><div class="sk">${head}<p class="sp">${esc(f.p)}</p></div><div class="bd">
+        return `<article class="cd full${POS[c.id] ? ' moved' : ''}" data-id="${c.id}" data-card="${esc(f.i)}" style="${st}"><div class="sk">${head}<p class="sp">${esc(f.p)}</p></div><div class="bd">
 <h4><span>${esc(f.l)}<i class="ok">✓ Learned</i></span>${esc(c.title)}</h4>
 <div class="tabs" role="tablist" aria-label="How deep">${TABS.map(([k, t]) => `<button type="button" role="tab" class="tab" data-t="${k}">${t}</button>`).join('')}</div>
 <div class="pn pn-s"><p class="pl">${esc(f.p)}</p><div class="dg"></div></div>
@@ -91,7 +102,7 @@ disc.kids.forEach(ph => {
 <div class="ft"><span class="lab">${esc(c.parent.lab)}</span><button type="button" class="rd">Read in full</button></div>
 </div></article>`;
       }).join('');
-      H.push(`<section class="sr${sr.soon ? ' soonser' : ''}" data-id="${sr.id}" style="left:${sr.x}px;top:${sr.y}px;width:${sr.w}px;height:${sr.h}px"><h3><span>${esc(sr.short)}</span>${esc(sr.title)}</h3><div class="cds">${cards}</div></section>`);
+      H.push(`<section class="sr${sr.soon ? ' soonser' : ''}${POS[sr.id] ? ' moved' : ''}" data-id="${sr.id}" style="left:${sr.x}px;top:${sr.y}px;width:${sr.w}px;height:${sr.h}px"><h3><span>${esc(sr.short)}</span>${esc(sr.title)}</h3><div class="cds">${cards}</div></section>`);
     });
   });
 });
@@ -100,7 +111,7 @@ const els = {};
 world.querySelectorAll('[data-id]').forEach(e => { els[e.dataset.id] = e; });
 const seriesList = Object.values(nodes).filter(n => n.kind === 'series');
 const cardList = Object.values(nodes).filter(n => n.kind === 'card' && n.full);
-cardList.forEach(c => { c.sk = els[c.id].querySelector('.sk'); c.bd = els[c.id].querySelector('.bd'); });
+cardList.forEach(c => { c.sk = els[c.id].querySelector(':scope > .sk'); c.bd = els[c.id].querySelector(':scope > .bd'); });
 seriesList.forEach(s => { s.h3 = els[s.id].querySelector('h3'); s.cds = els[s.id].querySelector('.cds'); });
 
 /* ---------- screen-space labels (semantic zoom) ---------- */
@@ -244,6 +255,12 @@ function draw() {
       l.e.classList.toggle('more', sw > 240);
     }
     else { const pw = n.parent.w * z; k = Math.min(1, sw / 900, SH * z * 0.62 / 40); o = ramp(pw, W * 0.28, W * 0.4) * ramp(k, 0.3, 0.4) * (1 - ramp(sw, W * 1.3, W * 2)); sx += Math.max(10, sw * 0.016); sy += Math.max(6, SH * z * 0.25); }
+    // sticky headings: a phase or session title stays at the top while you are inside it, then slides away with it
+    if (n.kind === 'phase' || n.kind === 'session') {
+      const topY = vw() <= 640 ? 84 : 100, bot = (n.y + n.h) * z + ty, room = n.kind === 'phase' ? 150 : 70, stuck = sy < topY && bot > topY + room;
+      if (stuck) { sy = Math.min(topY, bot - room); sx = Math.max(sx, 14); }
+      l.e.classList.toggle('stuck', stuck);
+    }
     if (o < 0.01 || sx > W || sy > Hh || sx < -900 || sy < -400) { l.e.style.visibility = 'hidden'; continue; }
     l.e.style.visibility = 'visible'; l.e.style.opacity = o;
     l.e.style.transform = `translate(${sx}px,${sy}px) scale(${k})`;
@@ -288,13 +305,18 @@ function deepestAt(wx, wy, minFrac) {
   }
   return best;
 }
-function crumb() {
-  const [cx, cy] = viewNow(), d = deepestAt(cx, cy, 0.5), e = $('#crumb');
-  if (!d) { e.style.opacity = 0; return; }
+let crumbKey = '';
+function crumb() {  // the context panel: which phase and session you are in, always on screen while you pan, zoom or drag
+  const [cx, cy] = viewNow(), d = z > zFit * 1.25 ? deepestAt(cx, cy, 0.3) : null, e = $('#crumb');
+  if (!d) { e.style.opacity = 0; crumbKey = ''; return; }
   const parts = []; for (let n = d; n && n.kind !== 'disc'; n = n.parent) parts.unshift(n);
-  const name = n => n.kind === 'phase' ? `Phase ${n.n}: ${n.title}` : n.kind === 'session' ? `${n.n} ${n.title}` : n.kind === 'series' ? `${n.short} ${n.title}` : `${n.full ? n.full.l.replace(/^Card /, '') + ' ' : ''}${n.title}`;
-  e.innerHTML = esc(BD.title) + ' › ' + parts.map((n, i) => i === parts.length - 1 ? `<b>${esc(name(n))}</b>` : esc(name(n))).join(' › ');
+  const key = parts.map(n => n.id).join('>');
+  if (key === crumbKey) return;
+  const was = crumbKey.split('>').slice(0, 2).join('>'); crumbKey = key;
+  const ph = parts[0], se = parts[1], sr = parts[2];
+  e.innerHTML = `<span class="cph"><i>Phase ${esc(ph.n)}</i>${esc(ph.title)}</span>` + (se ? `<span class="cse"><i>${esc(se.n)}</i>${esc(se.title)}</span>` : '') + (sr ? `<span class="csr"><i>${esc(sr.short)}</i>${esc(sr.title)}</span>` : '');
   e.style.opacity = 1;
+  if (!reduce && was !== parts.slice(0, 2).map(n => n.id).join('>')) { e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
 }
 
 /* ---------- mini-map ---------- */
@@ -428,11 +450,49 @@ function tick(c) { const li = c.parent.lbl && c.parent.lbl.querySelectorAll('li'
 const ptrs = new Map();
 let down = null, moved = false, pinch = null;
 const hideHint = () => { $('#hint').style.opacity = 0; };
+/* drag and drop: hold a card or a series for a moment (or switch on Move) and drag it somewhere else on the board */
+let moveMode = false, held = null, holdT = 0;
+const dragTarget = t => {
+  if (!t.closest || t.closest('button,.tab,.chip,a,input')) return null;
+  const cd = t.closest('.cd'), sr = t.closest('.sr');
+  if (cd && CW * z >= 70) return nodes[cd.dataset.id];
+  if (sr && sr.offsetWidth * z >= 36) return nodes[sr.dataset.id];
+  return null;
+};
+function pickUp(n) {
+  held = { n, x0: n.x, y0: n.y, sx: down.x, sy: down.y };
+  els[n.id].classList.add('lift'); html.classList.add('lifting'); stage.classList.add('drag'); hideHint();
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+}
+function moveHeld(cx, cy) {
+  const n = held.n, nx = held.x0 + (cx - held.sx) / z, ny = held.y0 + (cy - held.sy) / z;
+  if (n.kind === 'series') { shift(n, nx - n.x, ny - n.y); els[n.id].style.left = n.x + 'px'; els[n.id].style.top = n.y + 'px'; }
+  else { n.x = nx; n.y = ny; els[n.id].style.left = (n.x - n.parent.x) + 'px'; els[n.id].style.top = (n.y - n.parent.y) + 'px'; }
+  paint();
+}
+function dropHeld() {
+  const n = held.n, e = els[n.id], g = 20;
+  const gx = Math.round(n.x / g) * g, gy = Math.round(n.y / g) * g;
+  if (n.kind === 'series') { shift(n, gx - n.x, gy - n.y); e.style.left = n.x + 'px'; e.style.top = n.y + 'px'; }
+  else { n.x = gx; n.y = gy; e.style.left = (n.x - n.parent.x) + 'px'; e.style.top = (n.y - n.parent.y) + 'px'; }
+  e.classList.remove('lift'); e.classList.add('moved', 'settle'); setTimeout(() => e.classList.remove('settle'), 520);
+  html.classList.remove('lifting'); stage.classList.remove('drag');
+  POS[n.id] = n.kind === 'series' ? [Math.round(n.x), Math.round(n.y)] : [Math.round(n.x - n.parent.x), Math.round(n.y - n.parent.y)];
+  try { localStorage.setItem(POSK, JSON.stringify(POS)); } catch (x) {}
+  $('#reset').hidden = false; toast((n.kind === 'series' ? 'Series' : 'Card') + ' moved. Reset puts everything back.');
+  held = null;
+}
+let lastXY = [0, 0];
+const toast = m => { const t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
 stage.addEventListener('pointerdown', e => {
   if (e.target.closest('button')) return;
-  stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptrs.size === 1) { down = { x: e.clientX, y: e.clientY, tx, ty, target: e.target }; moved = false; }
-  if (ptrs.size === 2) { flight = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z, tx, ty, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; moved = true; }
+  stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); lastXY = [e.clientX, e.clientY];
+  if (ptrs.size === 1) {
+    down = { x: e.clientX, y: e.clientY, tx, ty, target: e.target }; moved = false;
+    const n = dragTarget(e.target); clearTimeout(holdT);
+    if (n) { down.item = n; if (!moveMode) holdT = setTimeout(() => { if (down && !moved && ptrs.size === 1) { pickUp(n); moved = true; } }, 380); }
+  }
+  if (ptrs.size === 2) { clearTimeout(holdT); flight = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z, tx, ty, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; moved = true; }
 });
 stage.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return;
@@ -444,11 +504,19 @@ stage.addEventListener('pointermove', e => {
     z = nz; tx = mx - wx * z; ty = my - top - wy * z; paint(); hideHint(); return;
   }
   if (!down) return;
+  lastXY = [e.clientX, e.clientY];
+  if (held) { moveHeld(e.clientX, e.clientY); return; }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
-  if (!moved && Math.hypot(dx, dy) > 5) { moved = true; flight = null; down.tx = tx - dx; down.ty = ty - dy; stage.classList.add('drag'); hideHint(); }
+  if (!moved && Math.hypot(dx, dy) > 5) {
+    clearTimeout(holdT); moved = true; flight = null;
+    if (moveMode && down.item) { pickUp(down.item); moveHeld(e.clientX, e.clientY); return; }
+    down.tx = tx - dx; down.ty = ty - dy; stage.classList.add('drag'); hideHint();
+  }
   if (moved) { tx = down.tx + dx; ty = down.ty + dy; paint(); }
 });
 const up = e => {
+  clearTimeout(holdT);
+  if (held) { ptrs.delete(e.pointerId); dropHeld(); if (!ptrs.size) down = null; return; }
   ptrs.delete(e.pointerId);
   if (ptrs.size < 2) pinch = null;
   if (ptrs.size) { const [p] = [...ptrs.values()]; down = { x: p[0], y: p[1], tx, ty }; return; }
@@ -457,7 +525,11 @@ const up = e => {
   down = null;
 };
 stage.addEventListener('pointerup', up);
-stage.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); pinch = null; down = null; stage.classList.remove('drag'); });
+stage.addEventListener('pointercancel', e => { clearTimeout(holdT); if (held) dropHeld(); ptrs.delete(e.pointerId); pinch = null; down = null; stage.classList.remove('drag'); });
+stage.addEventListener('contextmenu', e => { if (e.target.closest('.cd,.sr')) e.preventDefault(); });
+$('#move').onclick = () => { moveMode = !moveMode; $('#move').setAttribute('aria-pressed', moveMode); html.classList.toggle('moving', moveMode); toast(moveMode ? 'Move is on: drag a card or a series to place it.' : 'Move is off: dragging moves the board.'); };
+$('#reset').hidden = !Object.keys(POS).length;
+$('#reset').onclick = () => { try { localStorage.removeItem(POSK); } catch (e) {} location.reload(); };
 let lastTap = { t: 0, x: 0, y: 0, act: '' };
 function tap(t, x, y) {  // one click goes in one level; a double-click goes in one level, out on empty space, or opens a fitted card
   const now = performance.now(), dbl = now - lastTap.t < 350 && Math.hypot(x - lastTap.x, y - lastTap.y) < 30;
@@ -516,12 +588,23 @@ setTimeout(() => hideHint(), 9000);
 function boot() {
   const small = innerWidth <= 640, mxW = small ? 104 : 184, mxH = small ? 76 : 116, asp = WB.w / WB.h, mw = Math.min(mxW, mxH * asp);
   mm.style.width = Math.round(mw) + 'px'; mm.style.height = Math.round(mw / asp) + 'px';
-  const v = fitRect(disc, 0.02); zFit = vw() / v[2]; zMin = zFit * 0.6; setView(...v);
+  const v = fitRect(disc, 0.02); zFit = vw() / v[2]; zMin = zFit * 0.6;
   seen.forEach(id => els[id] && els[id].classList.add('seen'));
+  if (!reduce && !location.hash) {
+    setView(v[0], v[1] + v[2] * 0.06, v[2] * 0.62); draw();
+    html.classList.add('intro'); world.querySelectorAll('.ph,.se').forEach((e, i) => e.style.setProperty('--i', i));
+    setTimeout(() => flyTo('arch', 0.02), 120); setTimeout(() => html.classList.remove('intro'), 2600);
+  } else setView(...v);
   showStep(); draw();
 }
-addEventListener('resize', () => { const v = viewNow(); const f = fitRect(disc, 0.02); zFit = vw() / f[2]; zMin = zFit * 0.6; setView(v[0], v[1], v[2]); paint(); });
+addEventListener('resize', () => {
+  if (vw() < 2 || vh() < 2) return;
+  const ok = isFinite(z) && z > 0 && isFinite(tx) && isFinite(ty);
+  const v = ok ? viewNow() : null, f = fitRect(disc, 0.02); zFit = vw() / f[2]; zMin = zFit * 0.6;
+  if (v && isFinite(v[2]) && v[2] > 0) setView(v[0], v[1], v[2]); else setView(...f);
+  paint();
+});
 boot();
 if (document.fonts) document.fonts.ready.then(paint);
 { const h0 = decodeURIComponent(location.hash.slice(1)); if (nodes[h0]) setTimeout(() => { flyTo(h0); if (nodes[h0].full) openPage(nodes[h0], false); }, 400); }
-}
+})(0);

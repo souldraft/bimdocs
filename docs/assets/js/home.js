@@ -6,7 +6,8 @@
   const cv = $('#threads'), ctx = cv.getContext('2d');
   const img = $('#fig'), figWrap = $('#figwrap');
   const tagsEl = $('#tags');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOT = (() => { try { return localStorage.getItem('bd-motion') || ''; } catch (e) { return ''; } })();
+  const reduce = MOT === 'off' || (MOT !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const small = () => innerWidth < 700;
   let W = 0, H = 0, DPR = 1, t0 = performance.now();
   let mx = 0, my = 0, smx = 0, smy = 0, prog = 0, sprog = 0;

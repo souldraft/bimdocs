@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="bimdocs"><meta property="og:type" content="website"><meta property="og:title" content="Architecture board · bimdocs"><meta property="og:description" content="A zoomable board of the Architecture course: 86 series and 769 cards, each opening as a full reading page."><meta property="og:image" content="https://bimdocs.in/assets/img/og.png"><meta property="og:url" content="https://bimdocs.in/board/architecture/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../../manifest.webmanifest">
-<link rel="stylesheet" href="../../assets/css/site.css?v=1">
-<link rel="stylesheet" href="../../assets/css/board.css?v=1">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2">
+<link rel="stylesheet" href="../../assets/css/board.css?v=2">
 <script>try{var t=localStorage.getItem('bd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="board">
@@ -24,15 +24,15 @@
 </header>
 <main id="stage" aria-label="Zoomable Architecture board">
 <div id="world"></div><div id="labels"></div><div id="notes"></div><div id="crumb"></div>
-<div id="hint">scroll or pinch to zoom · drag to move<br>double-click to go in · on empty space to go out</div>
+<div id="hint">scroll or pinch to zoom · drag to move<br>hold a card or series to pick it up and drop it anywhere</div>
 </main>
 <aside id="page" aria-label="Reading page" hidden><div id="pbar"><button id="pprev" type="button" aria-label="Previous card">&larr; Prev</button><span id="pnum"></span><button id="pnext" type="button" aria-label="Next card">Next &rarr;</button><button id="pfocus" type="button" aria-pressed="false" title="Focus mode (F)">Focus</button><button id="pclose" type="button" aria-label="Close reading page">&times;</button></div><div id="pbody"></div></aside>
 <canvas id="mm" aria-label="Mini-map: click to move there"></canvas>
-<div id="zc"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button><button id="fit" type="button" aria-label="Show the whole board">Map</button></div>
+<div id="zc"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button><button id="fit" type="button" aria-label="Show the whole board">Map</button><button id="move" type="button" aria-pressed="false" title="Move cards and series">Move</button><button id="reset" type="button" title="Put every card and series back" hidden>Reset</button></div>
 <nav id="path" aria-label="Guided path"><button id="prev" type="button" aria-label="Previous step">&larr;</button><div id="ptxt"></div><button id="next" type="button">Start here</button></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=1" defer></script>
-<script src="../../assets/board/architecture.js?v=1" defer></script>
-<script src="../../assets/js/board.js?v=1" defer></script>
+<script src="../../assets/js/site.js?v=2" defer></script>
+<script src="../../assets/board/architecture.js?v=2" defer></script>
+<script src="../../assets/js/board.js?v=2" defer></script>
 </body>
 </html>
