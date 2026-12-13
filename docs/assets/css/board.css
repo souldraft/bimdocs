@@ -29,7 +29,7 @@ button{cursor:pointer}
 @media(max-width:960px){#brand small{display:none}#sbox{width:min(260px,34vw)}}
 #soc a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--card)}
 #soc a:hover{background:var(--soft)}
-#soc svg{width:16px;height:16px;fill:currentColor}
+#soc svg{width:16px;height:16px;fill:none;stroke:currentColor}
 #soc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #stage{position:fixed;inset:56px 0 0 0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #stage.drag{cursor:grabbing}
@@ -268,3 +268,9 @@ html.intro .lb{animation:labIn .9s ease both .5s}
 .pg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 12px}.pg dt{font-weight:600}.pg dd{margin:0}.pg dd em{color:var(--mute)}
 .pg ol.ex{padding-left:22px}.pg ol.ex li{margin:0 0 6px}
 .pg .pfig{overflow-x:auto}.pg .pfig svg{display:block;width:100%;min-width:420px;height:auto;max-height:none}
+
+/* LinkedIn and GitHub icons follow the text colour: black on light, white on dark */
+#soc a{color:light-dark(#111111,#ffffff)}
+:root[data-theme=light] #soc a{color:#111111}:root[data-theme=dark] #soc a{color:#ffffff}
+/* phones keep the LinkedIn and GitHub icons in the board bar, a little smaller */
+@media(max-width:640px){#top{gap:8px}#soc{display:flex;gap:4px}#soc a{width:30px;height:30px}#soc svg{width:15px;height:15px}}
