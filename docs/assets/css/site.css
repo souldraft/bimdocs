@@ -279,7 +279,7 @@ dl.gl dd .tech{color:var(--mut);font-size:14.5px;margin-top:4px}
 
 /* footer */
 .foot{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 50px;font-size:14px;color:var(--mut)}
-.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:30px}
 .foot .wm{font-size:34px;display:inline-block;margin-bottom:8px}
 .foot h5{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);margin:6px 0 10px}
 .foot a{display:block;text-decoration:none;color:var(--mut);padding:3px 0}
@@ -647,3 +647,32 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 ul.learn{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 ul.learn li{position:relative;padding-left:22px}
 ul.learn li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:1.5px;background:var(--fg)}
+/* hero copy: eyebrow, sub and fine print; the scene always fills the screen, so no empty band shows under it on a phone */
+#scene{height:100vh;height:100dvh}
+.say .ey{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d9b77a;margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.say p.fine{margin-top:12px;font-size:13px;color:#9da3ab}
+@media (max-width:700px){
+#tags{display:none}                         /* no floating cards on a phone: they covered the wordmark and the figure */
+#figwrap{top:auto;bottom:47svh;height:34svh}
+#floor{bottom:42%}
+.say{bottom:4svh}
+.say h1{font-size:clamp(34px,10vw,42px);margin-bottom:10px}.say h2{font-size:clamp(30px,9vw,38px)}
+.say p{font-size:15px;line-height:1.5}
+.say .ey{font-size:10.5px;letter-spacing:.11em;margin-bottom:10px}
+.say .cta{margin-top:16px}.say .btn{padding:11px 20px;font-size:15px}
+}
+@media (max-width:700px) and (max-height:700px){#figwrap{height:24svh;bottom:58svh}.say p:not(.fine){font-size:14px}}
+/* look up hub, my learning, search filters */
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:10px 0 60px}
+.lk-t{display:block;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-decoration:none;color:var(--fg);background:var(--paper)}
+.lk-t:hover{border-color:var(--fg)}.lk-t b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:6px}.lk-t span{color:var(--mut);font-size:15px}
+.me-s{margin:0 0 40px}.me-s h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 12px}
+.me-l a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}.me-l a:hover b{text-decoration:underline}
+.me-l small{color:var(--mut);white-space:nowrap}
+.me-p{display:grid;gap:10px;max-width:640px}.me-p .row{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;font-size:15px}
+.me-p .bar{height:6px;background:var(--soft2);border-radius:3px;overflow:hidden}.me-p .bar i{display:block;height:100%;background:var(--fg)}
+.sf{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 2px 4px}.sfg{display:flex;flex-wrap:wrap;gap:4px}
+.sf button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.sf button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sres h6{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 4px 4px}
+.save-btn.on{background:var(--fg);color:var(--bg)}

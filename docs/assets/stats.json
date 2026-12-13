@@ -23,5 +23,15 @@
  "chapters": 19,
  "references": 156,
  "diagrams": 956,
- "built": "2026-12-13"
+ "built": "2026-12-13",
+ "tracks": {
+  "architecture": 769,
+  "units": 112,
+  "calculations": 120
+ },
+ "track_names": {
+  "architecture": "Architecture",
+  "units": "Units and drawings",
+  "calculations": "Calculations"
+ }
 }
