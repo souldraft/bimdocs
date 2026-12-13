@@ -282,12 +282,15 @@ function draw() {
   for (const s of seriesList) {
     const sw = s.w * z, [sx, sy] = toS(s.x, s.y);
     const vis = sx < W && sy < Hh && sx + sw > 0 && sy + s.h * z > 0, o = vis ? co : 0;
-    const ho = o * (1 - ramp(z, 0.55, 0.75)); s.h3.style.opacity = ho; s.h3.style.visibility = ho ? 'visible' : 'hidden';
-    s.cds.style.opacity = o; s.cds.style.visibility = o ? 'visible' : 'hidden';
+    const ho = o * (1 - ramp(z, 0.55, 0.75));
+    if (ho !== s._ho) { s._ho = ho; s.h3.style.opacity = ho; s.h3.style.visibility = ho ? 'visible' : 'hidden'; }
+    if (o !== s._o) { s._o = o; s.cds.style.opacity = o; s.cds.style.visibility = o ? 'visible' : 'hidden'; }
     if (o > 0.01 && !s.svgReq && SER[s.n].sv) loadSvg(s);
     if (sw > W * 0.55 && sx < W / 2 && sx + sw > W / 2 && sy < Hh / 2 && sy + s.h * z > Hh / 2 && !seen.has(s.id)) { seen.add(s.id); els[s.id].classList.add('seen'); s.lbl.classList.add('seen'); }
   }
-  for (const c of cardList) { c.bd.style.opacity = bo; c.sk.style.opacity = 1 - bo; c.bd.style.visibility = bo ? 'visible' : 'hidden'; c.sk.style.visibility = bo < 1 ? 'visible' : 'hidden'; }
+  if (bo !== draw.bo) draw.bo = bo; else draw.same = true;
+  if (!draw.same) for (const c of cardList) { c.bd.style.opacity = bo; c.sk.style.opacity = 1 - bo; c.bd.style.visibility = bo ? 'visible' : 'hidden'; c.sk.style.visibility = bo < 1 ? 'visible' : 'hidden'; }
+  draw.same = false;
   // screen labels
   const [vcx0, vcy0] = viewNow();
   for (const l of L) {
