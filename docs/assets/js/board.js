@@ -208,14 +208,15 @@ const VK = 'bd-view:' + location.pathname;
 let restoring = false, saveT = 0;
 const HS = () => (history.state && history.state.bd ? history.state : null);
 const keyOf = (id, pg) => (pg || '') + '|' + (id === 'arch' ? '' : id || '');
-function record(id, v) {
+function record(id, v, swap) {
   if (restoring) return;
   const cur = HS(), pg = pageCard ? pageCard.id : '';
   if (!id && cur) id = cur.id;   // a plain zoom or the +/- buttons: same place, new view
   const st = { bd: 1, id: id || '', page: pg, v, d: cur ? cur.d : 0 };
   const url = location.pathname + location.search + ((pg || id) && (pg || id) !== 'arch' ? '#' + (pg || id) : '');
   try {
-    if (cur && keyOf(cur.id, cur.page) === keyOf(st.id, st.page)) history.replaceState(st, '', url);
+    // paging inside the open reader (Prev, Next, a Read next link) swaps the entry, so one press of x or Back leaves the reader
+    if (cur && (swap || keyOf(cur.id, cur.page) === keyOf(st.id, st.page))) { st.d = cur.d; history.replaceState(st, '', url); }
     else { st.d = (cur ? cur.d : 0) + 1; history.pushState(st, '', url); }
   } catch (e) {}
   keep(v);
@@ -502,12 +503,12 @@ pbody.addEventListener('click', e => {
 });
 function openPage(c, fly = true) {
   if (!c || !c.full) return;
-  const wasOpen = !!pageCard;
+  const wasOpen = !!pageCard, cur0 = HS();
   pageCard = c; renderPage(c); pbody.scrollTop = 0;
   pageEl.hidden = false; html.classList.add('reading');
   lastCard = c.id; store(BK + 'last', lastCard);
   if (!wasOpen) $('#pclose').focus({ preventScroll: true });
-  record(c.id, fly && WIDE ? fitRect(c, 0.04) : viewNow());
+  record(c.id, fly && WIDE ? fitRect(c, 0.04) : viewNow(), wasOpen && cur0 && cur0.page);
   if (fly && WIDE) requestAnimationFrame(() => { if (pageCard === c && !restoring) flyTo(c); });
   paint();
 }
