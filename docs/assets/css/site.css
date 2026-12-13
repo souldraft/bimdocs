@@ -640,3 +640,10 @@ article.art,main[data-spot],#pbody{position:relative}
 article.art::after,main[data-spot]::after,#pbody::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.05;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='20' y='90' transform='rotate(-24 130 75)' font-family='Georgia,serif' font-size='22' fill='%23888'%3Ebimdocs.in%3C/text%3E%3C/svg%3E")}
 @media print{article.art::after,main[data-spot]::after,#pbody::after{display:none}}
+/* rule of thumb and what you'll learn */
+.thumb{border-left:3px solid var(--fg);padding:10px 14px;margin:18px 0;background:var(--soft);border-radius:0 var(--r) var(--r) 0}
+.thumb .tl{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.thumb p{margin:0}
+ul.learn{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ul.learn li{position:relative;padding-left:22px}
+ul.learn li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:1.5px;background:var(--fg)}
