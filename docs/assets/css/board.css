@@ -290,3 +290,19 @@ html.nomm #mmx{bottom:88px}
 html.reading.wide #mmx{right:calc(var(--pw) + 16px)}
 html.reading.wide #mmx,html.reading:not(.wide) #mmx,html:not(.wide).near #mmx{display:none}
 @media(max-width:640px){#mmx{bottom:calc(84px + var(--mmh,56px) + 6px)}html.nomm #mmx{bottom:84px}#aab{width:30px;height:30px}}
+
+/* breadcrumb: every part jumps straight back there */
+#crumb{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:2px;padding:4px 6px;border-radius:999px;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none;pointer-events:none}
+#crumb::-webkit-scrollbar{display:none}
+#crumb.on{pointer-events:auto}
+#crumb button{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;font:inherit;font-size:13px;color:var(--ink);background:none;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;max-width:260px}
+#crumb button b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+#crumb button i{margin-right:0}
+#crumb button:hover,#crumb button:focus-visible{background:var(--soft)}
+#crumb .cb0{font:400 17px/1 var(--serif)}
+#crumb .sep{color:var(--mute);font-size:13px;padding:0 1px}
+#crumb button:last-child b{font-weight:600}
+@media(max-width:640px){#crumb button{max-width:150px;padding:5px 7px}#crumb button:not(:last-child) b{display:none}#crumb .cb0{font-size:15px}}
+#crumb button.cph,#crumb button.cse,#crumb button.csr,#crumb button.ccd{font:inherit;font-size:13px;color:var(--ink);display:flex}
+#crumb.swap{animation:none}
+#crumb .cbk{font-weight:500;border:1px solid var(--line);margin-right:4px}

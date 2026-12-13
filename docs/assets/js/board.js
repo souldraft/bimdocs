@@ -181,7 +181,11 @@ const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 function flyTo(target, pad) {
   const r = typeof target === 'string' ? nodes[target] : target;
   const b = fitRect(r, pad ?? (r.kind === 'card' ? 0.04 : 0.06));
-  if (reduce) { setView(...b); paint(); return; }
+  flyView(b);
+  record(r.id || '', b);
+}
+function flyView(b) {
+  if (reduce) { flight = null; setView(...b); paint(); return; }
   const f = zoomPath(viewNow(), b), t0 = performance.now();
   flight = { f, t0 };
   const step = now => {
@@ -192,6 +196,43 @@ function flyTo(target, pad) {
   };
   requestAnimationFrame(step);
 }
+/* ---------- history: the browser's Back steps out the way you came in ---------- */
+// every jump to a phase, session, series or card, and every page you open, is one step in the browser's history,
+// with the place in the address (#bu13, #cu13.1) and the exact view in the history entry and this tab's storage
+const VK = 'bd-view:' + location.pathname;
+let restoring = false, saveT = 0;
+const HS = () => (history.state && history.state.bd ? history.state : null);
+const keyOf = (id, pg) => (pg || '') + '|' + (id === 'arch' ? '' : id || '');
+function record(id, v) {
+  if (restoring) return;
+  const cur = HS(), pg = pageCard ? pageCard.id : '';
+  if (!id && cur) id = cur.id;   // a plain zoom or the +/- buttons: same place, new view
+  const st = { bd: 1, id: id || '', page: pg, v, d: cur ? cur.d : 0 };
+  const url = location.pathname + location.search + ((pg || id) && (pg || id) !== 'arch' ? '#' + (pg || id) : '');
+  try {
+    if (cur && keyOf(cur.id, cur.page) === keyOf(st.id, st.page)) history.replaceState(st, '', url);
+    else { st.d = (cur ? cur.d : 0) + 1; history.pushState(st, '', url); }
+  } catch (e) {}
+  keep(v);
+}
+function keep(v) { try { sessionStorage.setItem(VK, JSON.stringify({ v, page: pageCard ? pageCard.id : '', t: Date.now() })); } catch (e) {} }
+function saveSoon() {  // after a pan or a wheel zoom, the entry you are on remembers the new view
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { const cur = HS(); if (!cur || flight || restoring) return; const v = viewNow(); try { history.replaceState({ ...cur, v, page: pageCard ? pageCard.id : '' }, ''); } catch (e) {} keep(v); }, 350);
+}
+function stepBack() { const cur = HS(); if (cur && cur.d > 0) history.back(); else zoomOut(); }
+addEventListener('popstate', e => {
+  const st = e.state && e.state.bd ? e.state : null;
+  restoring = true;
+  try {
+    const pc = st && st.page && nodes[st.page];
+    if (pc) { if (pageCard !== pc) openPage(pc, false); }
+    else if (pageCard) closePage(true);
+    if (st && st.v) flyView(st.v);
+    else if (st && st.id && nodes[st.id]) flyView(fitRect(nodes[st.id], nodes[st.id].kind === 'card' ? 0.04 : 0.06));
+    else flyView(fitRect(disc, 0.02));
+  } finally { restoring = false; }
+});
 function zoomAt(sx, sy, k) {
   const nz = clamp(z * k, zMin, ZMAX), wx = (sx - tx) / z, wy = (sy - ty) / z;
   z = nz; tx = sx - wx * z; ty = sy - wy * z; paint();
@@ -286,6 +327,7 @@ function draw() {
   const lc = pageCard || (fcard && fcard.full ? fcard : null);
   drawLinks(lc, lc ? bo : 0);
   crumb(); mini();
+  if (!flight && !restoring) saveSoon();
   $('#prog').textContent = `${learnedCount()} of ${cardList.length} cards learned · ${seen.size} of ${seriesCount} series opened`;
   const key = [...seen].join();
   if (key !== lastSave) { lastSave = key; try { localStorage.setItem(BK + 'seen', JSON.stringify([...seen])); } catch (e) {} }
@@ -308,16 +350,21 @@ function deepestAt(wx, wy, minFrac) {
 let crumbKey = '';
 function crumb() {  // the context panel: which phase and session you are in, always on screen while you pan, zoom or drag
   const [cx, cy] = viewNow(), d = z > zFit * 1.25 ? deepestAt(cx, cy, 0.3) : null, e = $('#crumb');
+  e.classList.toggle('on', !!d);
   if (!d) { e.style.opacity = 0; crumbKey = ''; return; }
   const parts = []; for (let n = d; n && n.kind !== 'disc'; n = n.parent) parts.unshift(n);
   const key = parts.map(n => n.id).join('>');
   if (key === crumbKey) return;
   const was = crumbKey.split('>').slice(0, 2).join('>'); crumbKey = key;
-  const ph = parts[0], se = parts[1], sr = parts[2];
-  e.innerHTML = `<span class="cph"><i>Phase ${esc(ph.n)}</i>${esc(ph.title)}</span>` + (se ? `<span class="cse"><i>${esc(se.n)}</i>${esc(se.title)}</span>` : '') + (sr ? `<span class="csr"><i>${esc(sr.short)}</i>${esc(sr.title)}</span>` : '');
+  const lv = { phase: 'Phase ', session: 'Session ', series: 'Series ', card: 'Card ' };
+  e.innerHTML = `<button type="button" class="cbk" data-back aria-label="Back one step">← Back</button><button type="button" class="cb0" data-go="arch">${esc(BD.title)}</button>` + parts.map((n, i) =>
+    `<span class="sep" aria-hidden="true">›</span><button type="button" class="c${['ph', 'se', 'sr', 'cd'][i] || 'cd'}" data-go="${n.id}" title="${esc(n.title)}"><i>${lv[n.kind] || ''}${esc(n.kind === 'series' ? n.short : n.n)}</i><b>${esc(n.title)}</b></button>`).join('');
   e.style.opacity = 1;
   if (!reduce && was !== parts.slice(0, 2).map(n => n.id).join('>')) { e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
 }
+
+$('#crumb').addEventListener('click', e => { if (e.target.closest('[data-back]')) { stepBack(); return; } const b = e.target.closest('[data-go]'); if (!b) return; const n = nodes[b.dataset.go]; if (!n) return; if (n.kind === 'card') { flyTo(n); if (n.full) openPage(n, false); } else flyTo(n, n === disc ? 0.02 : undefined); });
+window.__bd = { nodes, view: () => ({ z, tx, ty, zFit }), clickAt: (el, dbl) => clickAt(el, !!dbl, vw() / 2, vh() / 2), stopFlight: () => { if (flight) { const f = flight.f; setView(...f(1)); flight = null; draw(); } } };
 
 /* ---------- mini-map ---------- */
 const mm = $('#mm'), mctx = mm.getContext('2d');
@@ -410,7 +457,7 @@ function renderPage(c) {
   $('#pprev').disabled = i <= 0; $('#pnext').disabled = i >= full.length - 1;
   const fixU = window.bdU || (u => u);
   const base = new URL(fixU(f.u), new URL(ROOTP || './', location.href));
-  const put = h => { if (pageCard !== c) return; pbody.innerHTML = h; if (window.bdPaint) window.bdPaint(); };
+  const put = h => { if (pageCard !== c) return; pbody.innerHTML = h; if (window.bdPaint) window.bdPaint(); if (window.bdCalc) window.bdCalc(pbody); };
   if (pcache[c.id]) { put(pcache[c.id]); return; }
   pbody.innerHTML = `<article class="pg"><div class="pk">${esc(f.l)} · ${esc(c.parent.lab)} ${esc(c.parent.title)}</div><h2>${esc(c.title)}</h2><p class="lead">${esc(f.p)}</p><p class="mute">Loading the full page…</p></article>`;
   fetch(base.href).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
@@ -455,17 +502,21 @@ function openPage(c, fly = true) {
   pageEl.hidden = false; html.classList.add('reading');
   lastCard = c.id; store(BK + 'last', lastCard);
   if (!wasOpen) $('#pclose').focus({ preventScroll: true });
-  if (fly && WIDE) requestAnimationFrame(() => flyTo(c));
+  record(c.id, fly && WIDE ? fitRect(c, 0.04) : viewNow());
+  if (fly && WIDE) requestAnimationFrame(() => { if (pageCard === c && !restoring) flyTo(c); });
   paint();
 }
-function closePage() {
+function closePage(fromHistory) {
   if (!pageCard) return;
+  const cur = HS();
+  if (!fromHistory && cur && cur.page === pageCard.id && cur.d > 0) { history.back(); return; }  // closing a page you opened is a step back
   const c = pageCard; pageCard = null;
   html.classList.remove('reading', 'focus'); pageEl.hidden = true;
-  if (WIDE) requestAnimationFrame(() => flyTo(c)); else paint();
+  if (!fromHistory) record(c.id, WIDE ? fitRect(c, 0.04) : viewNow());
+  if (WIDE && !fromHistory) requestAnimationFrame(() => { if (!pageCard) flyTo(c); }); else paint();
 }
 const setFocus = on => { html.classList.toggle('focus', on); $('#pfocus').textContent = on ? 'Show board' : 'Focus'; $('#pfocus').setAttribute('aria-pressed', on); };
-$('#pclose').onclick = closePage;
+$('#pclose').onclick = () => closePage();
 $('#pfocus').onclick = () => setFocus(!html.classList.contains('focus'));
 $('#pprev').onclick = () => { const i = full.indexOf(pageCard); if (i > 0) openPage(full[i - 1]); };
 $('#pnext').onclick = () => { const i = full.indexOf(pageCard); if (i < full.length - 1) openPage(full[i + 1]); };
@@ -514,7 +565,8 @@ stage.addEventListener('pointerdown', e => {
   if (e.target.closest('button')) return;
   stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); lastXY = [e.clientX, e.clientY];
   if (ptrs.size === 1) {
-    down = { x: e.clientX, y: e.clientY, tx, ty, target: e.target }; moved = false;
+    down = { x: e.clientX, y: e.clientY, tx, ty, target: e.target, mid: e.button === 1, zoomDrag: e.button === 1 && (e.ctrlKey || e.metaKey), z0: z }; moved = false;
+    if (down.mid) { e.preventDefault(); clearTimeout(holdT); }
     const n = dragTarget(e.target); clearTimeout(holdT);
     if (n) { down.item = n; if (!moveMode) holdT = setTimeout(() => { if (down && !moved && ptrs.size === 1) { pickUp(n); moved = true; } }, 380); }
   }
@@ -533,6 +585,11 @@ stage.addEventListener('pointermove', e => {
   lastXY = [e.clientX, e.clientY];
   if (held) { moveHeld(e.clientX, e.clientY); return; }
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (down.zoomDrag) {  // Ctrl + middle drag: zoom around where the drag started
+    moved = true; flight = null; hideHint();
+    const ax = down.x, ay = down.y - top, wx = (ax - down.tx) / down.z, wy = (ay - down.ty) / down.z;
+    z = clamp(down.z * Math.exp(-dy * 0.008), zMin, ZMAX); tx = ax - wx * z; ty = ay - wy * z; paint(); return;
+  }
   if (!moved && Math.hypot(dx, dy) > 5) {
     clearTimeout(holdT); moved = true; flight = null;
     if (moveMode && down.item) { pickUp(down.item); moveHeld(e.clientX, e.clientY); return; }
@@ -547,7 +604,7 @@ const up = e => {
   if (ptrs.size < 2) pinch = null;
   if (ptrs.size) { const [p] = [...ptrs.values()]; down = { x: p[0], y: p[1], tx, ty }; return; }
   stage.classList.remove('drag');
-  if (down && !moved) tap(down.target, e.clientX, e.clientY);
+  if (down && !moved && !down.mid) tap(down.target, e.clientX, e.clientY);
   down = null;
 };
 stage.addEventListener('pointerup', up);
@@ -557,20 +614,32 @@ $('#move').onclick = () => { moveMode = !moveMode; $('#move').setAttribute('aria
 $('#reset').hidden = !Object.keys(POS).length;
 $('#reset').onclick = () => { try { localStorage.removeItem(POSK); } catch (e) {} location.reload(); };
 let lastTap = { t: 0, x: 0, y: 0, act: '' };
-function tap(t, x, y) {  // one click goes in one level; a double-click goes in one level, out on empty space, or opens a fitted card
+function tap(t, x, y) {  // one click goes straight to what you aimed at; a double-click zooms in there, or out on empty space
   const now = performance.now(), dbl = now - lastTap.t < 350 && Math.hypot(x - lastTap.x, y - lastTap.y) < 30;
-  if (dbl && lastTap.act === 'in') { lastTap.t = 0; return; }
-  const act = clickAt(t, dbl);
+  if (dbl && lastTap.act) { lastTap.t = 0; return; }  // the first click already moved: let it finish
+  const act = clickAt(t, dbl, x, y);
   lastTap = dbl ? { t: 0 } : { t: now, x, y, act };
 }
-function clickAt(t, dbl) {
+function clickAt(t, dbl, x, y) {
+  if (t.closest && t.closest('.tab,.rd,.chip,a,button,input')) return 'ui';
   const el = t.closest && t.closest('[data-id]'), n = el && nodes[el.dataset.id];
   if (!n || n.kind === 'disc') { if (dbl) zoomOut(); return ''; }
   const chain = []; for (let k = n; k && k.kind !== 'disc'; k = k.parent) chain.unshift(k);
-  const next = chain.find(k => vw() / fitRect(k, k.kind === 'card' ? 0.04 : 0.06)[2] > z * 1.25);  // the first level that is not yet on screen
+  const card = chain.find(k => k.kind === 'card'), ser = chain.find(k => k.kind === 'series');
+  const onScreen = k => k.w * z;
+  // a card you can see: open its full page beside the board (a card already filling the screen is read in place)
+  if (card && card.full && onScreen(card) >= 56 && onScreen(card) < vw() * 0.7) { openPage(card); return 'open'; }
+  // a series you can aim at: straight to its cards, with no stops on the way
+  if (ser && onScreen(ser) >= (WIDE ? 18 : 10) && onScreen(ser) < vw() * 0.5) { flyTo(ser); return 'in'; }
+  // otherwise the phase or session that is not yet filling the screen
+  const next = chain.find(k => k.kind !== 'card' && vw() / fitRect(k, 0.06)[2] > z * 1.25);
   if (next) { flyTo(next); return 'in'; }
-  if (dbl) { if (n.kind === 'card' && n.full) openPage(n); else zoomOut(); }
+  if (dbl) { zoomAround(x, y - stage.getBoundingClientRect().top, 2.5); return 'in'; }
   return '';
+}
+function zoomAround(sx, sy, k) {  // a smooth zoom into the point you double-clicked
+  const wx = (sx - tx) / z, wy = (sy - ty) / z, nz = clamp(z * k, zMin, ZMAX), ww = vw() / nz, hh = (vh() - 134) / nz;
+  flyTo({ x: wx - ww / 2, y: wy - hh / 2, w: ww, h: hh }, 0);
 }
 function zoomOut() {
   const [cx, cy] = viewNow(), d = deepestAt(cx, cy, 0.5);
@@ -586,22 +655,45 @@ stage.addEventListener('click', e => {
   const ch = e.target.closest('.chip');
   if (ch) { const n = nodes[ch.dataset.go]; if (n) { flyTo(n); if (pageCard && n.full) openPage(n, false); } }
 });
+/* wheel and trackpad, as in Figma and Miro: Ctrl (or ⌘) + wheel and a trackpad pinch zoom around the pointer,
+   a plain wheel or two-finger scroll moves the board, Shift + wheel moves it sideways */
+let zTarget = 0, zAnchor = null, zRaf = 0;
+function zoomSmooth(sx, sy, k) {  // eases toward the new zoom, so notches of a wheel feel continuous
+  flight = null;
+  if (reduce) { zoomAt(sx, sy, k); return; }
+  zTarget = clamp((zRaf ? zTarget : z) * k, zMin, ZMAX);
+  zAnchor = [sx, sy];
+  if (zRaf) return;
+  const tick = () => {
+    const [ax, ay] = zAnchor, nz = Math.abs(zTarget / z - 1) < 0.002 ? zTarget : z * Math.pow(zTarget / z, 0.28);
+    const wx = (ax - tx) / z, wy = (ay - ty) / z; z = nz; tx = ax - wx * z; ty = ay - wy * z; draw();
+    zRaf = z === zTarget ? 0 : requestAnimationFrame(tick);
+  };
+  zRaf = requestAnimationFrame(tick);
+}
 stage.addEventListener('wheel', e => {
-  e.preventDefault(); flight = null; hideHint();
+  if (e.target.closest && e.target.closest('#page')) return;
+  e.preventDefault(); flight = null; hideHint();   // the board zooms, never the whole browser page
   const top = stage.getBoundingClientRect().top;
-  const mouse = e.deltaMode !== 0 || (!e.deltaX && Math.abs(e.deltaY) >= 40 && Number.isInteger(e.deltaY));
-  if (e.ctrlKey || e.metaKey || mouse) {
-    zoomAt(e.clientX, e.clientY - top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0022)));
-  } else { tx -= e.deltaX; ty -= e.deltaY; paint(); }
+  const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1, dx = e.deltaX * unit, dy = e.deltaY * unit;
+  if (e.ctrlKey || e.metaKey) {
+    // a wheel notch sends about 100; a trackpad pinch sends many small steps
+    const rate = Math.abs(dy) >= 40 ? 0.0024 : 0.011;
+    zoomSmooth(e.clientX, e.clientY - top, Math.exp(-clamp(dy, -300, 300) * rate));
+  } else if (e.shiftKey && !dx) { if (zRaf) { cancelAnimationFrame(zRaf); zRaf = 0; } tx -= dy; paint(); }
+  else { if (zRaf) { cancelAnimationFrame(zRaf); zRaf = 0; } tx -= dx; ty -= dy; paint(); }
 }, { passive: false });
-$('#zin').onclick = () => { const v = viewNow(); flyTo({ x: v[0] - v[2] / 4, y: v[1] - vh() / z / 4, w: v[2] / 2, h: vh() / z / 2 }, 0); };
-$('#zout').onclick = () => { const v = viewNow(); flyTo({ x: v[0] - v[2], y: v[1] - vh() / z, w: v[2] * 2, h: vh() / z * 2 }, 0); };
+// middle mouse: drag moves the board; Ctrl + middle drag zooms smoothly (drag up to zoom in)
+stage.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });   // no autoscroll arrows
+stage.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault(); });
+$('#zin').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] / k / 2, y: v[1] - vh() / z / k / 2, w: v[2] / k, h: vh() / z / k }, 0); };
+$('#zout').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] * k / 2, y: v[1] - vh() / z * k / 2, w: v[2] * k, h: vh() / z * k }, 0); };
 $('#fit').onclick = () => flyTo('arch', 0.02);
 $('#bname').onclick = () => flyTo('arch', 0.02);
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input')) return;
   if (e.key === 'Escape') { if (html.classList.contains('focus')) setFocus(false); else if (pageCard) closePage(); else zoomOut(); return; }
-  if ((e.key === 'f' || e.key === 'F') && pageCard && !e.metaKey && !e.ctrlKey) { setFocus(!html.classList.contains('focus')); return; }
+  if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey) { if (pageCard) setFocus(!html.classList.contains('focus')); else $('#fit').click(); return; }
   if (pageCard && e.target.closest && e.target.closest('#page') && e.key.startsWith('Arrow')) return;
   if (e.key === 'ArrowRight') next();
   else if (e.key === 'ArrowLeft') go(step - 1);
@@ -616,11 +708,24 @@ function boot() {
   mm.style.width = Math.round(mw) + 'px'; mm.style.height = Math.round(mw / asp) + 'px'; document.documentElement.style.setProperty('--mmh', Math.round(mw / asp) + 'px');
   const v = fitRect(disc, 0.02); zFit = vw() / v[2]; zMin = zFit * 0.6;
   seen.forEach(id => els[id] && els[id].classList.add('seen'));
-  if (!reduce && !location.hash) {
+  const h0 = decodeURIComponent(location.hash.slice(1)), st = HS();
+  let saved = null; try { saved = JSON.parse(sessionStorage.getItem(VK) || 'null'); } catch (e) {}
+  if (saved && (Date.now() - saved.t > 30 * 60 * 1000 || h0)) saved = null;
+  const back = st && st.v ? st : saved;   // Back from a full card page, a reload, or returning to the board in this tab
+  if (back && back.v && back.v.every(isFinite)) {
+    setView(...back.v);
+    if (back.page && nodes[back.page]) { restoring = true; openPage(nodes[back.page], false); restoring = false; }
+    if (!st) { try { history.replaceState({ bd: 1, id: '', page: back.page || '', v: back.v, d: 0 }, ''); } catch (e) {} }
+  } else if (nodes[h0]) {  // a shared address opens that place
+    const n = nodes[h0]; setView(...fitRect(n, n.kind === 'card' ? 0.04 : 0.06));
+    if (n.full && n.kind === 'card') { restoring = true; openPage(n, false); restoring = false; }
+    try { history.replaceState({ bd: 1, id: h0, page: n.full && n.kind === 'card' ? h0 : '', v: viewNow(), d: 0 }, ''); } catch (e) {}
+  } else if (!reduce) {
+    try { history.replaceState({ bd: 1, id: '', page: '', v: v, d: 0 }, ''); } catch (e) {}
     setView(v[0], v[1] + v[2] * 0.06, v[2] * 0.62); draw();
     html.classList.add('intro'); world.querySelectorAll('.ph,.se').forEach((e, i) => e.style.setProperty('--i', i));
     setTimeout(() => flyTo('arch', 0.02), 120); setTimeout(() => html.classList.remove('intro'), 2600);
-  } else setView(...v);
+  } else { setView(...v); try { history.replaceState({ bd: 1, id: '', page: '', v: v, d: 0 }, ''); } catch (e) {} }
   showStep(); draw();
 }
 addEventListener('resize', () => {
@@ -632,5 +737,4 @@ addEventListener('resize', () => {
 });
 boot();
 if (document.fonts) document.fonts.ready.then(paint);
-{ const h0 = decodeURIComponent(location.hash.slice(1)); if (nodes[h0]) setTimeout(() => { flyTo(h0); if (nodes[h0].full) openPage(nodes[h0], false); }, 400); }
 })(0);
