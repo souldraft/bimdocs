@@ -541,3 +541,8 @@ body.export{background:var(--soft)}
 .top .ibtn{flex:none}.top .ibtn svg{width:17px;height:17px;display:block}
 .top,.top *{animation:none}
 .top .rise .lr>span,.top .st,.top .bf{transform:none!important;opacity:1!important;filter:none!important}
+/* phone top bar: the social icons move into the menu so the bar never runs past the screen */
+.nav .nav-soc{display:none}
+@media (max-width:640px){.top-in{padding:0 14px}.tools .sqo{display:none}body.menu-open .nav .nav-soc{display:block}.tools{gap:4px}.top-in{gap:8px}.wm{font-size:25px}}
+@media (max-width:360px){.tools .mbtn{display:none}}
+.road .links a small{font-family:var(--mono);font-size:11px;color:var(--mut);margin-right:2px}
