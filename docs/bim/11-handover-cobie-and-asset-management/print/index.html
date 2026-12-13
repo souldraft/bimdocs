@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIM chapter 11: Handover, COBie and Asset Management (PDF) · bimdocs</title>
+<meta name="description" content="Handover is the transfer of the information the owner needs to operate the asset. COBie is one structured format for it; asset management is what the owner does with it for decades.">
+<link rel="canonical" href="https://bimdocs.in/bim/11-handover-cobie-and-asset-management/print/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BIM chapter 11: Handover, COBie and Asset Management (PDF)">
+<meta property="og:description" content="Handover is the transfer of the information the owner needs to operate the asset. COBie is one structured format for it; asset management is what the owner does with it for decades.">
+<meta property="og:url" content="https://bimdocs.in/bim/11-handover-cobie-and-asset-management/print/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('bd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="robots" content="noindex">
+</head>
+<body class="export">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="xbar noprint"><a class="wm" href="../../../">bimdocs</a><span class="mut small">Choose <b>Save as PDF</b> as the printer in the window that opens.</span>
+<span class="sp"></span><a class="btn ghost sm" href="../../../bim/11-handover-cobie-and-asset-management/">Back</a><button class="btn sm" type="button" data-print>Save as PDF</button></div>
+<div class="wmk" aria-hidden="true">bimdocs.in</div><div class="xfoot" aria-hidden="true">bimdocs.in · BIM chapter 11: Handover, COBie and Asset Management</div>
+<main id="main" class="xdoc"><section class="xcover"><div class="wmline">bimdocs.in</div><span class="eyebrow">BIM book · Chapter 11 · 3 sections</span><h1>Handover, COBie and Asset Management</h1><p class="lede"><b>Handover</b> is the transfer of the information the owner needs to operate the asset. <b>COBie</b> is one structured format for it; <b>asset management</b> is what the owner does with it for decades.</p>
+<p class="small mut">Exported from bimdocs.in on <span data-today>2026-12-13</span>. Study notes, written to be checked: values marked Check vary by code edition, city and project.</p>
+<ol class="xtoc"><li><span>11.1</span> Filling COBie progressively (R2 by RIBA stage)</li><li><span>11.2</span> Where handover data comes from</li><li><span>11.3</span> Government Soft Landings and aftercare</li></ol></section><article class="art xcard"><section id="plain"><h2><span class="no">01</span>In plain words</h2><p>Most of a building's cost comes after it is built: energy, cleaning, repairs, replacements. R2 estimates about 80 percent of the total cost of ownership over 25 years is operation, maintenance and repair; Barnes quotes PAS 1192-3's 'up to 85 percent' of whole-life cost.</p><p>So the most valuable thing a project hands over is not the building alone but reliable data about it: what is installed, where, how to maintain it, and when warranties end.</p></section><section id="tech"><h2><span class="no">02</span>The technical layer</h2><p>R2 shows the ideal flow: design and construction information collected in the CDE, structured digital O&M information, and integration into the FM system (CAFM, CMMS). Data is lost where design uses private servers, where the CDE is not linked to FM, and where O&M manuals are unstructured PDFs.</p><p>COBie (an international standard, a subset of IFC; most often seen as a spreadsheet) organises facility, floors, spaces, zones, types, components, systems, connections, spares, resources and jobs. R2's key tips: COBie changes the format, not the content, of normal deliverables; define maintainable assets only; fill COBie progressively by stage; engage the FM team at the start.</p></section><div class="chap-body"><section id="xs1" data-card="bim:11.1"><h2><span class="no">11.1</span>Filling COBie progressively (R2 by RIBA stage)</h2><div class="tbl"><table><thead><tr><th>Stage (RIBA 2020)</th><th>Content</th><th>COBie sheets</th><th>Accuracy (CIC working group)</th></tr></thead><tbody><tr><td>Start</td><td>Project information and contacts</td><td>Instruction, Contact</td><td>-</td></tr><tr><td>2 to 3</td><td>Requirements and constraints</td><td>Facility, Floor, Space, Zone</td><td>-</td></tr><tr><td>4</td><td>Outline solution and lifecycle costs</td><td>Type, Component, System, Connection, Coordinate</td><td>75 to 80 percent (plus or minus 20 to 25)</td></tr><tr><td>5</td><td>Construction information</td><td>Type, Attribute updated</td><td>85 to 90 percent</td></tr><tr><td>6</td><td>Operations and maintenance information</td><td>Job, Resource, Spare</td><td>100 percent expected</td></tr><tr><td>7</td><td>Post-occupancy validation and ongoing O&M</td><td>Updates from operations</td><td>-</td></tr></tbody></table></div><div class="pt"><b>Why progressive</b><div>If you wait until the last week, nobody remembers which pump went where. Add the easy data early and the product data as products are bought.</div><div class="t">Progressive population aligns COBie with LOIN by milestone, distributes effort, and lets each exchange be validated (Solibri, Autodesk COBie Extension, IDS checks). Not every modelled object is an asset: define maintainable asset types in the AIR.</div></div></section><section id="xs2" data-card="bim:11.2"><h2><span class="no">11.2</span>Where handover data comes from</h2><p>George Stevenson (ActivePLAN), interviewed in R2, makes three points every BIM Manager should remember:</p><ul><li>Most asset data comes from manufacturers and installers who use databases and Excel, not Revit; many maintainable items (door closers, actuators) are never modelled.</li><li>Exporting IFC 2x3 Coordination View for asset data, then converting to COBie, loses information; a direct, validated route is more reliable.</li><li>Give suppliers data templates generated from the PIM, so their data is linked to model types and instances and to the golden thread.</li></ul><div class="note-box add"><span class="lbl">Added for bimdocs</span><p><b>Product data templates:</b> ISO 23386 (defining properties in dictionaries) and ISO 23387 (data templates) replace the abandoned PAS 1192-7 idea. LEXiCON (mentioned by Stevenson) implements this in the UK.</p><p><b>Golden thread:</b> in England, the Building Safety Act 2022 requires a 'golden thread' of accurate, up-to-date building information for higher-risk buildings. It is a legal duty there; in India it is good practice for high-rise and hospital clients.</p><p><b>Asset management standards:</b> ISO 55000 series (asset management systems) sets the organisational frame that OIR and AIR serve.</p></div><div class="watch"><p><span class="chk">Check</span> Confirm the current COBie version (COBie 2.4 is the commonly used UK and US version; NBIMS-US v3/v4 holds the US standard) and whether BS 1192-4 is still current in the UK.</p></div></section><section id="xs3" data-card="bim:11.3"><h2><span class="no">11.3</span>Government Soft Landings and aftercare</h2><p>Barnes links handover to soft landings: designers and contractors stay engaged after completion to fine-tune systems, train users and record lessons, typically with post-occupancy evaluation in years one to three.</p></section></div><section><h2>Sources and references</h2><ol class="reflist"><li>Revit data and families reference, chapter 2</li><li>Richard Barnes and Peter Davies (eds.), BIM in Principle and in Practice, 2nd ed., ICE Publishing, 2019, chapter 4</li><li>Richard Barnes and Peter Davies (eds.), BIM in Principle and in Practice, 2nd ed., ICE Publishing, 2019, chapter 5</li><li>Richard Barnes and Peter Davies (eds.), BIM in Principle and in Practice, 2nd ed., ICE Publishing, 2019, chapter 3</li><li>ISO 19650-3:2020, Part 3: operational phase of the assets <span class="tag k">Standard</span></li><li>NIBS, Construction Operations Building information exchange (COBie), in NBIMS-US V4 <span class="tag k">Website</span></li><li>Paul Teicholz (ed.), BIM for Facility Managers, Wiley, 2013 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li><li>National Institute of Building Sciences, National BIM Standard: United States, Version 4 <span class="tag k">Website</span></li></ol></section></article></main>
+
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
+<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../../assets/js/site.js?v=1" defer></script>
+<script src="../../../assets/js/motion.js?v=1" defer></script>
+
+</body>
+</html>

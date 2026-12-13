@@ -1,0 +1,30 @@
+
+/* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ---------- */
+.rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
+.rprog i{display:block;height:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+.mo .rise .lr{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.mo .rise .lr>span{display:inline-block;transform:translate3d(0,105%,0);transition:transform .8s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * 55ms)}
+.mo .rise.in .lr>span{transform:none}
+.mo .bf{opacity:0;filter:blur(8px);transform:translate3d(0,8px,0);transition:opacity .8s ease,filter .8s ease,transform .8s ease;transition-delay:.2s}
+.mo .bf.in{opacity:1;filter:none;transform:none}
+.mo .st{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 70ms)}
+.mo .st.in{opacity:1;transform:none}
+.mo .dcs .st{transform:translate3d(0,-40px,0)}
+.mo .dcs .st.in{transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.mo svg.drawing .dl{transition:stroke-dashoffset 1.5s cubic-bezier(.4,.1,.2,1)}
+.mo svg.drawn .dl{stroke-dashoffset:0!important}
+.mo svg.drawing text{opacity:0;transition:opacity .6s ease .7s}
+.mo svg.drawn text{opacity:1}
+/* frame grow on hover */
+.tile{position:relative}
+.tile::after{content:"";position:absolute;inset:-5px;border:1px solid var(--fg);border-radius:calc(var(--r) + 4px);opacity:0;transform:scale(.97);transition:opacity .25s,transform .35s cubic-bezier(.2,.75,.15,1);pointer-events:none}
+.tile:hover::after{opacity:1;transform:none}
+.tile:hover{transform:translateY(-2px)}
+/* backdrop word */
+[data-backdrop]{position:relative;overflow:hidden;isolation:isolate}
+.bdw{position:absolute;right:-2%;top:50%;margin-top:-.55em;font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);z-index:-1;pointer-events:none;will-change:transform;letter-spacing:-.02em}
+/* discipline cards become a drag strip on narrow screens */
+@media (max-width:900px){.dcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}.dcs .dc{flex:0 0 78%;scroll-snap-align:center;min-height:500px}}
+.dcs.dragging{cursor:grabbing;scroll-snap-type:none}
+@media (prefers-reduced-motion:reduce){.rprog{display:none}.tile:hover{transform:none}}
+@media print{.rprog,.bdw{display:none!important}}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bimdocs: learn architecture, structure, MEP and BIM, one card at a time</title>
+<meta name="description" content="Architecture, structure, MEP and BIM explained one card at a time: plain English first, then the technical layer, with a diagram, worked example and sources on every page.">
+<link rel="canonical" href="https://bimdocs.in/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="bimdocs: learn architecture, structure, MEP and BIM, one card at a time">
+<meta property="og:description" content="Architecture, structure, MEP and BIM explained one card at a time: plain English first, then the technical layer, with a diagram, worked example and sources on every page.">
+<meta property="og:url" content="https://bimdocs.in/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('bd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="claude:search" content="bimdocs is a free learning website for architecture, structure, MEP and BIM. A dark animated opening scene shows a figure pulling glowing threads of research, then four tall cards open discipline boards. Each card of study opens a full reading page with a diagram, worked example and sources.">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="scroller" id="top0"><section id="scene" aria-label="bimdocs: research, pulled into plain words">
+<canvas id="threads" aria-hidden="true"></canvas>
+<div id="figwrap"><svg id="fig" viewBox="-40 0 480 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <g id="arm">
+    <!-- arm in local space: shoulder at 0,0, pointing along +x -->
+    <path d="M-10 -20 C40 -22 92 -18 128 -13 L132 15 C92 18 40 22 -6 26 Z" fill="#f27c18" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 -18 C44 -4 44 8 40 22" fill="none" stroke="#c85f0c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M118 -15 L140 -13 L142 13 L120 16 Z" fill="#e06a0e" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M124 -12 L124 13 M131 -12 L131 13" stroke="#b9550a" stroke-width="1.6"/>
+    <g class="hand">
+      <path d="M141 -9 C150 -14 160 -13 165 -9 L182 -22 C186 -25 190 -20 187 -16 L172 -3 L194 -10 C199 -11 200 -5 196 -3 L174 4 L193 6 C198 7 197 13 192 13 L172 12 L186 20 C190 23 186 28 182 26 L165 17 C157 20 148 17 141 11 Z" fill="#c98656" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M150 -10 C148 -16 152 -24 158 -26 C162 -27 164 -23 161 -20 L157 -12" fill="#c98656" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle class="anchor" cx="190" cy="2" r="2" fill="none"/>
+    </g>
+  </g>
+</defs>
+<ellipse cx="200" cy="470" rx="150" ry="16" fill="#000" opacity=".35"/>
+<!-- crossed legs -->
+<g id="legs">
+  <path d="M84 402 C100 360 160 360 204 376 C248 360 302 360 318 402 C320 432 270 448 204 446 C134 448 82 432 84 402 Z" fill="#33312f" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M204 380 C196 404 172 426 132 436" fill="none" stroke="#1b130e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M206 384 C226 410 250 426 284 434" fill="none" stroke="#1b130e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M150 380 C160 392 168 404 170 418 M258 378 C246 392 240 404 238 418" fill="none" stroke="#4a4744" stroke-width="2" stroke-linecap="round"/>
+  <!-- sneakers -->
+  <path d="M60 404 C62 388 84 382 100 390 L112 408 C108 422 70 426 58 418 Z" fill="#f27c18" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 416 C70 424 104 422 113 410 L115 416 C106 430 66 432 54 422 Z" fill="#f4efe6" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M76 392 L88 404 M82 389 L94 400 M70 396 L82 408" stroke="#f4efe6" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M342 404 C340 388 318 382 302 390 L290 408 C294 422 332 426 344 418 Z" fill="#f27c18" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M346 416 C332 424 298 422 289 410 L287 416 C296 430 336 432 348 422 Z" fill="#f4efe6" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M326 392 L314 404 M320 389 L308 400 M332 396 L320 408" stroke="#f4efe6" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<!-- arm behind (left of the viewer) -->
+<g id="armL" transform="translate(146 230) scale(-1 1) rotate(-24)"><use href="#arm"/></g>
+<!-- torso -->
+<g id="torso">
+  <path d="M144 214 C176 200 224 200 256 214 C266 260 274 320 280 384 C236 398 164 398 120 384 C126 320 134 260 144 214 Z" fill="#f27c18" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M152 236 C150 290 146 340 140 382 M248 236 C250 290 254 340 260 382" fill="none" stroke="#d96a0e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M158 318 L242 318 L254 372 L146 372 Z" fill="#ea7413" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M124 372 C170 384 230 384 276 372 L279 388 C234 400 166 400 121 388 Z" fill="#e06a0e" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- hood around the neck -->
+  <path d="M152 216 C164 190 236 190 248 216 C238 236 222 244 200 244 C178 244 162 236 152 216 Z" fill="#e06a0e" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M170 214 C180 228 220 228 230 214 C222 208 178 208 170 214 Z" fill="#a5480a"/>
+  <path d="M188 230 C187 252 186 270 186 286 M212 230 C213 252 214 270 214 286" fill="none" stroke="#f4efe6" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="186" cy="290" r="3.4" fill="#f4efe6" stroke="#1b130e" stroke-width="1.4"/>
+  <circle cx="214" cy="290" r="3.4" fill="#f4efe6" stroke="#1b130e" stroke-width="1.4"/>
+</g>
+<!-- head -->
+<g id="head">
+  <path d="M186 176 L186 210 C194 216 206 216 214 210 L214 176 Z" fill="#b8754a" stroke="#1b130e" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="153" cy="132" rx="9" ry="13" fill="#c98656" stroke="#1b130e" stroke-width="2.6"/>
+  <ellipse cx="247" cy="132" rx="9" ry="13" fill="#c98656" stroke="#1b130e" stroke-width="2.6"/>
+  <path d="M156 108 C156 76 244 76 244 108 L244 140 C244 172 226 194 200 194 C174 194 156 172 156 140 Z" fill="#c98656" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- beard -->
+  <path d="M157 130 C158 160 172 190 200 194 C228 190 242 160 243 130 C238 150 230 160 220 162 C212 156 188 156 180 162 C170 160 162 150 157 130 Z" fill="#3a2a20" stroke="#1b130e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M182 158 C192 152 208 152 218 158 C210 162 190 162 182 158 Z" fill="#2a1d16"/>
+  <path d="M190 168 C196 172 206 172 212 167" fill="none" stroke="#8a3d2a" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- eyes and brows -->
+  <ellipse cx="182" cy="124" rx="5" ry="5.6" fill="#1b130e"/>
+  <ellipse cx="218" cy="124" rx="5" ry="5.6" fill="#1b130e"/>
+  <circle cx="183.6" cy="122.4" r="1.4" fill="#fff"/><circle cx="219.6" cy="122.4" r="1.4" fill="#fff"/>
+  <path d="M170 110 C178 104 188 105 194 109 M206 109 C212 105 222 104 230 110" fill="none" stroke="#1b130e" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M199 128 C197 138 196 144 202 145" fill="none" stroke="#8f5a36" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- hair -->
+  <path d="M150 122 C142 92 148 66 166 54 L160 38 L180 46 L182 26 L198 42 L210 22 L220 42 L238 28 L238 48 L258 44 L252 62 C264 78 260 104 250 122 C246 104 238 94 228 90 C216 99 194 99 184 90 C172 94 158 104 150 122 Z" fill="#241913" stroke="#1b130e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M172 74 C180 58 192 50 204 48 M210 52 C222 52 234 60 240 72 M188 66 C196 58 206 56 214 58" fill="none" stroke="#4a3528" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<!-- arm in front (right of the viewer) -->
+<g id="armR" transform="translate(254 230) rotate(-24)"><use href="#arm"/></g>
+</svg>
+</div>
+<div id="tags"></div>
+<div class="scene-top"><a class="wmbox" href="./">bimdocs</a><span class="sp"></span><a class="lk" href="learn/">Learn</a><a class="lk" href="board/">Boards</a><a class="lk" href="bim/">BIM book</a><button type="button" data-search>Search</button></div>
+<div class="say" data-a="-1" data-b=".3"><h1>Research, pulled into plain words.</h1><p>Architecture, structure, MEP and BIM, explained one card at a time. Every thread ends on a card you can read in full.</p><div class="cta"><a class="btn" href="start/">Start here</a><a class="btn ghost" href="board/architecture/">Open the board</a></div></div>
+<div class="say" data-a=".32" data-b=".62"><h2>Every card, the same shape.</h2><p>Plain English first. Then the technical layer, a black-and-white diagram, the formula with every symbol and unit, a worked example and the sources behind it.</p></div>
+<div class="say" data-a=".64" data-b="2"><h2>Four disciplines.<br>Pick one.</h2><p>Each one opens as a board you can zoom through, from the big picture down to a single card.</p></div>
+<div class="cue"><i></i>Scroll</div>
+<script type="application/json" id="tagdata">[{"t": "The golden section", "n": "Card 6.2", "u": "learn/architecture/06/6-2/", "s": "L", "a": 200, "r": 0.95}, {"t": "The load path", "n": "Card 41.2", "u": "learn/architecture/41/41-2/", "s": "R", "a": -18, "r": 0.92}, {"t": "Daylight factor", "n": "Card 57.3", "u": "learn/architecture/57/57-3/", "s": "L", "a": 232, "r": 0.9}, {"t": "Means of escape", "n": "Card 73.4", "u": "learn/architecture/73/73-4/", "s": "R", "a": 22, "r": 0.95}, {"t": "The section", "n": "Card 31.5", "u": "learn/architecture/31/31-5/", "s": "L", "a": 168, "r": 0.92}, {"t": "Concrete grade (what M20 means)", "n": "Card 4.1", "u": "learn/calculations/04/4-1/", "s": "R", "a": -52, "r": 0.82}, {"t": "Cable sizing by current", "n": "Card 9.8", "u": "learn/calculations/09/9-8/", "s": "L", "a": 142, "r": 0.9}, {"t": "Duct size from velocity", "n": "Card 8.9", "u": "learn/calculations/08/8-9/", "s": "R", "a": 48, "r": 0.88}, {"t": "Common data environment (CDE)", "n": "Card 80.4", "u": "learn/architecture/80/80-4/", "s": "L", "a": 260, "r": 0.72}, {"t": "U-value of a wall or roof", "n": "Card 53.5", "u": "learn/architecture/53/53-5/", "s": "R", "a": 3, "r": 0.97}, {"t": "Shallow vs deep foundations", "n": "Card 39.4", "u": "learn/architecture/39/39-4/", "s": "L", "a": 186, "r": 0.62}, {"t": "Simply supported beam, UDL", "n": "Card 7.1", "u": "learn/calculations/07/7-1/", "s": "R", "a": -82, "r": 0.7}]</script>
+</section></div><header class="top"><div class="top-in">
+<a class="wm" href="" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="learn/">Learn</a><a href="board/">Boards</a><a href="bim/">BIM book</a><a href="glossary/">Glossary</a><a href="formulas/">Formulas</a><a href="references/">References</a><a href="start/">Start here</a></nav>
+<div class="tools">
+<button class="sbtn" type="button" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="ibtn" type="button" data-themebtn aria-label="Switch light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="ibtn menu-btn" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header><main id="main"><section class="four" id="disciplines"><div class="wrap">
+<div class="four-h" data-backdrop="disciplines"><div class="eyebrow">Choose a discipline</div><h2>Where do you want to start?</h2><p>Every card in every board opens as a full reading page.</p></div>
+<div class="dcs" data-drag><a class="dc" href="board/architecture/">
+<div class="no z1"><span>01</span><span class="tag solid">Live</span></div>
+<h3 class="z2">Architecture</h3><p class="sub z1">From first principles to professional practice.</p>
+<div class="dart z3"><svg viewBox="0 0 260 170"><rect class="dr draw" x="20" y="14" width="222" height="137" style="--len:720"/><path class="dr draw" d="M157 14 V151 M157 66 H242 M209 66 V151 M157 118 H209 M177 118 V151" style="--len:600"/><path class="dr draw" d="M157 151 A137 137 0 0 1 20 14 M157 14 A85 85 0 0 1 242 99 M242 99 A52 52 0 0 1 190 151" style="--len:700"/><text x="20" y="166">1 : 1.618</text><text x="196" y="10">golden section</text></svg></div>
+<div class="dstat z1">86 series · 769 cards</div>
+<ul class="z1"><li class=""><span>First principles</span><i>208 cards</i></li><li class=""><span>Representation</span><i>105 cards</i></li><li class=""><span>Building anatomy</span><i>173 cards</i></li><li class=""><span>Building physics</span><i>81 cards</i></li><li class=""><span>Materials and construction</span><i>97 cards</i></li><li class=""><span>Codes, practice and BIM</span><i>105 cards</i></li></ul>
+<div class="go z2">Open the board <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="dc" href="board/structure/">
+<div class="no z1"><span>02</span><span class="tag">Starter cards live</span></div>
+<h3 class="z2">Structure</h3><p class="sub z1">Loads, the frame, members and the ground. Starter cards are live; the full design course is being written.</p>
+<div class="dart z3"><svg viewBox="0 0 260 170"><path class="dr" d="M30 30 V48 M60 30 V48 M90 30 V48 M120 30 V48 M150 30 V48 M180 30 V48 M210 30 V48 M240 30 V48"/><path class="dr" d="M26 42 l4 7 4-7 M56 42 l4 7 4-7 M86 42 l4 7 4-7 M116 42 l4 7 4-7 M146 42 l4 7 4-7 M176 42 l4 7 4-7 M206 42 l4 7 4-7 M236 42 l4 7 4-7"/><path class="dr" d="M30 30 H240"/><rect class="dr" x="24" y="56" width="222" height="20"/><path class="dr" d="M34 76 l-12 20 h24 z M236 76 l-12 20 h24 z"/><path class="dr dash draw" d="M34 66 Q135 112 236 66" style="--len:260"/><text x="96" y="22">w (kN/m)</text><text x="70" y="130">δ = 5wL⁴ ÷ 384EI</text><text x="122" y="152">L</text><path class="dr th" d="M34 146 H112 M138 146 H236 M34 140 V152 M236 140 V152"/></svg></div>
+<div class="dstat z1">13 series · 136 cards</div>
+<ul class="z1"><li class=""><span>Loads and the frame</span><i>28 cards</i></li><li class=""><span>Members and foundations</span><i>32 cards</i></li><li class=""><span>Materials of structure</span><i>44 cards</i></li><li class=""><span>Drawings and quantities</span><i>32 cards</i></li><li class="soon"><span>Design course (coming soon)</span><i>soon</i></li></ul>
+<div class="go z2">Open the board <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="dc" href="board/mep/">
+<div class="no z1"><span>03</span><span class="tag">Starter cards live</span></div>
+<h3 class="z2">MEP</h3><p class="sub z1">HVAC, electrical, plumbing and fire, from units to coordinated drawings. Starter cards are live; the full design course is being written.</p>
+<div class="dart z3"><svg viewBox="0 0 260 170"><rect class="dr" x="14" y="24" width="150" height="26"/><path class="dr draw" d="M164 37 H200 V120 M60 50 V92 M120 50 V92" style="--len:300"/><rect class="dr" x="48" y="92" width="24" height="12"/><rect class="dr" x="108" y="92" width="24" height="12"/><path class="dr th" d="M48 98 l-8 8 M72 98 l8 8 M108 98 l-8 8 M132 98 l8 8"/><circle class="dr" cx="200" cy="132" r="12"/><circle class="dr" cx="200" cy="148" r="12"/><path class="dr" d="M200 160 V168 M228 20 V100 M228 100 l-6 -8 M228 100 l6 -8"/><path class="dr dash" d="M14 140 H150 M14 156 H150"/><text x="18" y="18">supply duct 600×300</text><text x="16" y="134">CHW S/R</text><text x="232" y="60">DB</text></svg></div>
+<div class="dstat z1">16 series · 140 cards</div>
+<ul class="z1"><li class=""><span>Units and numbers</span><i>24 cards</i></li><li class=""><span>HVAC</span><i>36 cards</i></li><li class=""><span>Electrical</span><i>28 cards</i></li><li class=""><span>Plumbing and fire</span><i>36 cards</i></li><li class=""><span>Coordination</span><i>16 cards</i></li><li class="soon"><span>Design course (coming soon)</span><i>soon</i></li></ul>
+<div class="go z2">Open the board <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="dc" href="board/bim/">
+<div class="no z1"><span>04</span><span class="tag solid">Live</span></div>
+<h3 class="z2">BIM</h3><p class="sub z1">Building information modelling and ISO 19650, from what BIM is to running it on a project.</p>
+<div class="dart z3"><svg viewBox="0 0 260 170"><path class="dr draw" d="M130 20 L220 58 L130 96 L40 58 Z" style="--len:400"/><path class="dr draw" d="M40 82 L130 120 L220 82" style="--len:300"/><path class="dr draw" d="M40 106 L130 144 L220 106" style="--len:300"/><path class="dr th dash" d="M130 96 V144 M40 58 V106 M220 58 V106"/><path class="dr" d="M118 46 l12 -6 12 6 v14 l-12 6 -12 -6 z M118 46 l12 6 12 -6 M130 52 v14"/><text x="226" y="60">model</text><text x="226" y="86">data</text><text x="226" y="110">process</text><text x="44" y="164">ISO 19650</text></svg></div>
+<div class="dstat z1">19 chapters · 215 terms · 108 sections</div>
+<ul class="z1"><li class=""><span>Foundations: What BIM Is and What It Is Made Of</span><i>31 cards</i></li><li class=""><span>Running a BIM Project: Requirements, Plans, Data and Handover</span><i>18 cards</i></li><li class=""><span>Law, Liability, Ownership and Insurance</span><i>5 cards</i></li><li class=""><span>Making It Physically: Off-site, Automation, Field Capture and Heritage</span><i>12 cards</i></li><li class=""><span>Putting It Together: Roadmaps, Careers and What Has Changed</span><i>6 cards</i></li><li class=""><span>From the courses</span><i>36 cards</i></li></ul>
+<div class="go z2">Open the board <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div></div></section><div class="wrap"><div class="stats">
+<div class="stat"><b>1,001</b><span>cards, each a full page</span></div>
+<div class="stat"><b>956</b><span>black-and-white diagrams</span></div>
+<div class="stat"><b>19</b><span>BIM book chapters</span></div>
+<div class="stat"><b>527</b><span>glossary terms and symbols</span></div>
+<div class="stat"><b>156</b><span>books, standards and papers cited</span></div>
+</div></div><section class="sec"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">Card of the day</div><h2>One card, every day.</h2></div><p>A different card each day, from the whole site. Read it in five minutes.</p></div>
+<div class="cotd" id="cotd"><div class="fig"></div><div class="txt"><span class="eyebrow">Loading today's card</span></div></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">How a card works</div><h2>Never half explained.</h2></div><p>Every written card opens into a full page. Nothing is a teaser.</p></div>
+<div class="anat"><div><h4>Plain English first</h4><p>What it is and why it matters, in words a first-year student can follow.</p></div>
+<div><h4>Then technical</h4><p>The definition, the numbers and the code clauses behind it.</p></div>
+<div><h4>Formula and diagram</h4><p>Every symbol with its meaning and unit, a worked example, and a black-and-white diagram.</p></div>
+<div><h4>Sources and checks</h4><p>References on every page. Values that vary by code or city carry a <span class="chk">Check</span> mark.</p></div></div></div></section><section class="sec" style="border-bottom:0"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">What's new</div><h2>Recently added.</h2></div><a class="btn ghost sm" href="new/">All updates</a></div><ul class="news"><li><time datetime="2026-12-13">2026-12-13</time><span><b>bimdocs is live.</b> The first public version, with four discipline boards and a reading page for every card.</span></li><li><time datetime="2026-12-13">2026-12-13</time><span><b>Architecture course:</b> 86 series and 769 cards across six phases, from first principles to codes, practice and BIM.</span></li><li><time datetime="2026-12-13">2026-12-13</time><span><b>Units and drawing reading:</b> 14 series and 112 cards: unit conversions, then how to read architecture, structure, HVAC, electrical, plumbing and fire drawings.</span></li><li><time datetime="2026-12-13">2026-12-13</time><span><b>Engineering calculations:</b> 10 series and 120 cards with worked examples, from concrete grades to cable sizing.</span></li><li><time datetime="2026-12-13">2026-12-13</time><span><b>BIM book:</b> 19 chapters in five parts on BIM and ISO 19650, with a 215-term BIM glossary.</span></li></ul></div></section></main>
+
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
+<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/js/site.js?v=1" defer></script>
+<script src="assets/js/motion.js?v=1" defer></script>
+<script src="assets/js/home.js?v=1" defer></script>
+</body>
+</html>
