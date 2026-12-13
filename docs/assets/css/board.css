@@ -306,3 +306,16 @@ html.reading.wide #mmx,html.reading:not(.wide) #mmx,html:not(.wide).near #mmx{di
 #crumb button.cph,#crumb button.cse,#crumb button.csr,#crumb button.ccd{font:inherit;font-size:13px;color:var(--ink);display:flex}
 #crumb.swap{animation:none}
 #crumb .cbk{font-weight:500;border:1px solid var(--line);margin-right:4px}
+/* overnight fixes: full contrast, Back only, headings that stay in their frame */
+.sr.dim .cd,.sr.dim .cd.fo{opacity:1}
+.cd .sp{color:var(--ink);opacity:.78}
+.cd .no{color:var(--ink);opacity:.62}
+.cd.fo{box-shadow:0 0 0 2px var(--ink)}
+.ls{overflow:hidden;text-overflow:ellipsis}
+#crumb{display:block;padding:0;border:0;background:none;box-shadow:none;max-width:none;overflow:visible}
+#crumb .cbk{display:inline-flex;align-items:center;gap:6px;font:500 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0 / .06);max-width:none}
+#crumb .cbk:hover,#crumb .cbk:focus-visible{background:var(--soft,#f2f2f2)}
+#page .related li{display:block;padding:10px 0}
+#page .related li span{display:block;margin-bottom:3px}
+#page .related a{display:block;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;max-width:100%}
+html.intro .ph,html.intro .se,html.intro .lb{animation:none}

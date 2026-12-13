@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="bimdocs"><meta property="og:type" content="website"><meta property="og:title" content="MEP board · bimdocs"><meta property="og:description" content="A zoomable board of the MEP course: 16 series and 140 cards, each opening as a full reading page. 4 more series are coming soon."><meta property="og:image" content="https://bimdocs.in/assets/img/og.png"><meta property="og:url" content="https://bimdocs.in/board/mep/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../../manifest.webmanifest">
-<link rel="stylesheet" href="../../assets/css/site.css?v=4">
-<link rel="stylesheet" href="../../assets/css/board.css?v=4">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14f973e2">
+<link rel="stylesheet" href="../../assets/css/board.css?v=14f973e2">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t)d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var w=+localStorage.getItem('bd-pw');if(w)d.style.setProperty('--pw',w+'px');if(localStorage.getItem('bd-mm')==='0')d.classList.add('nomm')}catch(e){}</script>
 </head>
 <body class="board">
@@ -25,17 +25,17 @@
 </header>
 <main id="stage" aria-label="Zoomable MEP board">
 <div id="world"></div><div id="labels"></div><div id="notes"></div><div id="crumb"></div>
-<div id="hint">click any series to open it · Ctrl + scroll or pinch to zoom · scroll or drag to move<br>F or Map shows the whole board · Back or Esc steps out</div>
+<div id="hint">click a series to open it · double-click a card to read it<br>Ctrl + scroll or pinch to zoom · drag to move · Back steps out</div>
 </main>
 <aside id="page" aria-label="Reading page" hidden><div id="pbar"><button id="pprev" type="button" aria-label="Previous card">&larr; Prev</button><span id="pnum"></span><button id="pnext" type="button" aria-label="Next card">Next &rarr;</button><button id="pfocus" type="button" aria-pressed="false" title="Focus mode (F)">Focus</button><button id="pclose" type="button" aria-label="Close reading page">&times;</button></div><div id="pbody"></div></aside>
 <canvas id="mm" aria-label="Mini-map: click to move there"></canvas>
-<div id="zc"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button><button id="fit" type="button" aria-label="Show the whole board">Map</button><button id="move" type="button" aria-pressed="false" title="Move cards and series">Move</button><button id="reset" type="button" title="Put every card and series back" hidden>Reset</button></div>
+<div id="zc"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button><button id="fit" type="button" aria-label="Show the whole board">Map</button></div>
 <nav id="path" aria-label="Guided path"><button id="prev" type="button" aria-label="Previous step">&larr;</button><div id="ptxt"></div><button id="next" type="button">Start here</button></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=4" defer></script>
-<script src="../../assets/board/mep.js?v=4" defer></script>
-<script src="../../assets/js/board.js?v=4" defer></script>
-<script src="../../assets/js/adjust.js?v=4" defer></script>
-<script src="../../assets/js/calc.js?v=4" defer></script>
+<script src="../../assets/js/site.js?v=14f973e2" defer></script>
+<script src="../../assets/board/mep.js?v=14f973e2" defer></script>
+<script src="../../assets/js/board.js?v=14f973e2" defer></script>
+<script src="../../assets/js/adjust.js?v=14f973e2" defer></script>
+<script src="../../assets/js/calc.js?v=14f973e2" defer></script>
 </body>
 </html>

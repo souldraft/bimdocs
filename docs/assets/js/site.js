@@ -10,8 +10,9 @@ window.bdToast=toast;
 /* ---------- protection: deterrence against copying and screenshots ---------- */
 var EXPORT=d.body.classList.contains('export');
 var sh=d.createElement('div');sh.id='shield';sh.textContent='bimdocs';d.body.appendChild(sh);
-var shT;function shield(ms){H.classList.add('shielded');clearTimeout(shT);if(ms)shT=setTimeout(unshield,ms)}
-function unshield(){H.classList.remove('shielded')}
+var shT,armed=false;function shield(ms){H.classList.add('shielded');clearTimeout(shT);armed=false;if(ms)shT=setTimeout(function(){armed=true},ms)}
+function unshield(){if(d.hasFocus&&!d.hasFocus())return;H.classList.remove('shielded')}
+function wake(){if(H.classList.contains('shielded')&&(armed||!shT)&&!d.hidden)unshield()}
 function editable(t){return t&&(t.closest&&t.closest('input,textarea,[contenteditable]'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){
   d.addEventListener(ev,function(e){if(editable(e.target))return;e.preventDefault();if(ev==='copy'||ev==='cut'){try{e.clipboardData&&e.clipboardData.setData('text/plain','')}catch(x){}toast('Copying is turned off on bimdocs.')}},true)});
@@ -21,18 +22,21 @@ d.addEventListener('keydown',function(e){
   if(k==='printscreen'||e.keyCode===44){shield(1500);try{navigator.clipboard.writeText('')}catch(x){}e.preventDefault();return}
   if(e.metaKey&&e.shiftKey&&/^[3456s]$/.test(k)){shield(2500);e.preventDefault();return}          /* macOS screenshot keys, Windows snip */
   if(e.metaKey&&e.shiftKey){shield(1200)}
+  if(!EXPORT&&(k==='meta'||k==='os'||k==='super'||k==='hyper'||(e.shiftKey&&(e.metaKey||e.ctrlKey))||k==='printscreen'||k==='snapshot')){shield(800)}  /* the Windows or Command key goes down before the snip key, so the cover is up first */
   if(mod&&!editable(e.target)&&/^[acsux]$/.test(k)){e.preventDefault();return}
   if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast('Open a chapter and use Export PDF to save it.');return}
   if(k==='f12'||(mod&&e.shiftKey&&/^[ijc]$/.test(k))||(mod&&k==='u')){e.preventDefault()}
 },true);
 d.addEventListener('keyup',function(e){if(e.key==='PrintScreen'||e.keyCode===44){shield(1500);try{navigator.clipboard.writeText('')}catch(x){}}},true);
 if(!EXPORT){
-  window.addEventListener('blur',function(){shield()});
-  window.addEventListener('focus',unshield);
-  d.addEventListener('visibilitychange',function(){if(d.hidden)shield();else unshield()});
+  window.addEventListener('blur',function(){shield();armed=true;shT=0});
+  d.addEventListener('mouseleave',function(){H.classList.add('spot-off')});d.addEventListener('mouseenter',function(){H.classList.remove('spot-off')});
+  d.addEventListener('visibilitychange',function(){if(d.hidden){shield();armed=true;shT=0}});
+  /* the cover comes down only when the window has focus again and the mouse or a finger moves */
+  ['pointermove','pointerdown','touchstart','wheel'].forEach(function(ev){d.addEventListener(ev,wake,{passive:true,capture:true})});
   window.addEventListener('beforeprint',function(){shield()});window.addEventListener('afterprint',unshield);
 }
-sh.addEventListener('click',unshield);
+sh.addEventListener('click',function(){armed=true;wake()});
 
 if(IX){$$('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!/^(https?:|#|mailto:|javascript:)/.test(h))a.setAttribute('href',U(h===''?'./':h))})}
 /* ---------- theme ---------- */
@@ -108,6 +112,42 @@ if(EXPORT){var go=$('[data-print]');go&&go.addEventListener('click',function(){w
 /* ---------- card of the day ---------- */
 var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return r.json()}).then(function(L){var day=Math.floor((Date.now()+19800000)/864e5),c=L[day%L.length];
   cd.innerHTML='<div class="fig">'+c.s+'</div><div class="txt"><span class="eyebrow">'+c.k+'</span><h3>'+c.t+'</h3><p>'+c.p+'</p><div><a class="btn" href="'+ROOT+c.u+'">Read the card</a></div></div>'}).catch(function(){})}
+
+/* ---------- spotlight reading: only the block you are reading is sharp ---------- */
+(function(){
+  if(EXPORT||H.classList.contains('nospot'))return;
+  var BLK='p,li,table,figure,pre,blockquote,dl,svg,.fx,.eq,.calc,.tblwrap,.quiz,.cmp,.callout,.note,.refs li,.ex li,img';
+  var cur=null,touch=matchMedia('(hover: none)').matches,boxes=[];
+  function scan(root){
+    $$(BLK,root).forEach(function(b){
+      if(b.classList.contains('spb'))return;
+      var up=b.parentElement&&b.parentElement.closest('.spb');if(up&&root.contains(up))return;   /* only the outermost block blurs */
+      if(b.closest('nav,header,footer,#pbar,.crumbs,.related,form,button'))return;
+      b.classList.add('spb')});
+    boxes=$$('.spb');
+  }
+  function lit(b){if(b===cur)return;if(cur)cur.classList.remove('lit');cur=b;if(b)b.classList.add('lit')}
+  function roots(){return $$('article.art,main[data-spot],#pbody')}
+  function init(){var r=roots();if(!r.length)return false;H.classList.add('spot');r.forEach(scan);return true}
+  if(!init()&&!$('#pbody'))return;
+  var pb=$('#pbody');if(pb&&window.MutationObserver)new MutationObserver(function(){H.classList.add('spot');scan(pb)}).observe(pb,{childList:true,subtree:true});
+  d.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var b=e.target.closest&&e.target.closest('.spb');if(b)lit(b)},{passive:true});
+  d.addEventListener('focusin',function(e){var b=e.target.closest&&e.target.closest('.spb');if(b)lit(b)});
+  /* on a phone, the block nearest the middle of the screen is sharp as you scroll */
+  function mid(){var y=innerHeight/2,best=null,bd=1e9;for(var i=0;i<boxes.length;i++){var r=boxes[i].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.height)continue;var dd=r.top<=y&&r.bottom>=y?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(dd<bd){bd=dd;best=boxes[i]}}lit(best)}
+  if(touch){var t=0;var on=function(){if(!t)t=requestAnimationFrame(function(){t=0;mid()})};addEventListener('scroll',on,{passive:true});d.addEventListener('scroll',on,{passive:true,capture:true});setTimeout(mid,300)}
+  /* keyboard: J or arrow down, K or arrow up, step through the blocks */
+  d.addEventListener('keydown',function(e){
+    if(editable(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;if(!/^(ArrowDown|ArrowUp|j|k)$/.test(k))return;
+    if(d.body.classList.contains('board')&&!(e.target.closest&&e.target.closest('#page')))return;
+    var vis=boxes.filter(function(b){return b.offsetParent!==null});if(!vis.length)return;
+    var i=vis.indexOf(cur),n=k==='ArrowDown'||k==='j'?i+1:i-1;if(i<0)n=0;n=Math.max(0,Math.min(vis.length-1,n));
+    e.preventDefault();lit(vis[n]);vis[n].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+  var seen=false;try{seen=localStorage.getItem('bd-spot-note')}catch(x){}
+  if(!seen&&boxes.length){setTimeout(function(){toast(touch?'Spotlight reading: the paragraph in the middle of the screen is the one you can read.':'Spotlight reading protects this content: move your mouse over the text to read.');try{localStorage.setItem('bd-spot-note','1')}catch(x){}},900)}
+})();
 
 /* ---------- offline ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register(ROOT+'sw.js').catch(function(){})}

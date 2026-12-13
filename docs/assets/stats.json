@@ -1,0 +1,27 @@
+{
+ "cards": 1001,
+ "written": {
+  "architecture": 769,
+  "structure": 136,
+  "mep": 140,
+  "bim": 108
+ },
+ "coming_soon": {
+  "architecture": 0,
+  "structure": 3,
+  "mep": 4,
+  "bim": 3
+ },
+ "series": {
+  "architecture": 86,
+  "structure": 13,
+  "mep": 16,
+  "bim": 23
+ },
+ "glossary": 423,
+ "bim_glossary": 215,
+ "chapters": 19,
+ "references": 156,
+ "diagrams": 956,
+ "built": "2026-12-13"
+}
