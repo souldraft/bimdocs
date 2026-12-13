@@ -264,3 +264,7 @@ html.intro .lb{animation:labIn .9s ease both .5s}
 .ls.stuck{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.15em .5em;box-shadow:0 4px 14px rgb(0 0 0 / .06)}
 @media(max-width:640px){#crumb .cph{font-size:16px}#crumb .csr{display:none}#zc button#move,#zc button#reset{width:52px}}
 @media(prefers-reduced-motion:reduce){html.intro .ph,html.intro .se,html.intro .lb,.sr.settle,.cd.settle,#crumb.swap{animation:none}}
+.pg .eq{font:500 17px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);border-radius:10px;padding:10px 14px;margin:0 0 8px;overflow-x:auto}
+.pg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 12px}.pg dt{font-weight:600}.pg dd{margin:0}.pg dd em{color:var(--mute)}
+.pg ol.ex{padding-left:22px}.pg ol.ex li{margin:0 0 6px}
+.pg .pfig{overflow-x:auto}.pg .pfig svg{display:block;width:100%;min-width:420px;height:auto;max-height:none}
