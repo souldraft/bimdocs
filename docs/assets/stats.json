@@ -1,21 +1,21 @@
 {
- "cards": 1013,
+ "cards": 1031,
  "written": {
   "architecture": 769,
   "structure": 172,
-  "mep": 180,
+  "mep": 198,
   "bim": 108
  },
  "coming_soon": {
   "architecture": 0,
   "structure": 0,
-  "mep": 4,
+  "mep": 0,
   "bim": 3
  },
  "series": {
   "architecture": 86,
   "structure": 18,
-  "mep": 21,
+  "mep": 25,
   "bim": 23
  },
  "glossary": 478,
@@ -27,7 +27,7 @@
  "tracks": {
   "architecture": 769,
   "units": 112,
-  "calculations": 132
+  "calculations": 150
  },
  "track_names": {
   "architecture": "Architecture",
