@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ISO 19650 information management on one page (BIM and ISO 19650 cheat sheet) · bimdocs</title>
+<meta name="description" content="The requirements chain, the CDE states, status and revision codes, and how a file name is built.">
+<link rel="canonical" href="https://bimdocs.in/sample/cheat/bim/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ISO 19650 information management on one page (BIM and ISO 19650 cheat sheet)">
+<meta property="og:description" content="The requirements chain, the CDE states, status and revision codes, and how a file name is built.">
+<meta property="og:url" content="https://bimdocs.in/sample/cheat/bim/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=f0c21cbd">
+<link rel="stylesheet" href="../../../assets/css/motion.css?v=f0c21cbd">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<meta name="robots" content="noindex,nofollow"><style>
+.kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.asof{border:1px solid var(--fg);border-radius:99px;padding:2px 10px;color:var(--fg);font-weight:600}
+.sheet{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:26px 28px;margin:0 0 26px}
+.sheet h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);font-weight:500;margin:22px 0 10px;color:var(--fg)}
+.sheet h2:first-child{margin-top:0}
+.sheet .sh-t{font-family:var(--serif);font-size:30px;line-height:1.1;margin:0 0 6px}
+.sheet .sh-s{color:var(--mut);margin:0 0 4px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbox{border:1.5px solid var(--fg);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.fbox .fn{font:500 11px/1.2 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.fbox .eq{font-family:var(--serif);font-size:21px;line-height:1.25;margin:4px 0 6px}
+.fbox dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-size:13px;line-height:1.4}
+.fbox dt{font-weight:600}.fbox dd{margin:0;color:var(--mut)}
+.tv{width:100%;border-collapse:collapse;font-size:14px}
+.tv th,.tv td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tv th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.tv td:last-child{white-space:nowrap}
+.wk{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.wk ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.wk li{margin:0 0 5px}
+.wk .given{font-size:14px;margin:0 0 8px;padding:8px 10px;border-left:3px solid var(--fg);background:var(--soft)}
+.ans{display:inline-block;background:var(--mark);padding:1px 6px;border-radius:3px;font-weight:600}
+.fig{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--fg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.kp{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.kp li{margin:0 0 4px}
+.srcs{margin:0;padding-left:18px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.kit-act{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.qa{list-style:none;margin:0 0 26px;padding:0;counter-reset:qa}
+.qa>li{border-top:1px solid var(--line);padding:4px 0}
+.qa>li:last-child{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:40px 1fr 22px;gap:10px;align-items:baseline;padding:12px 0;font-size:17px;font-weight:600;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .qn{font:500 14px/1 var(--mono);color:var(--mut)}
+.qa summary .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.qa details[open] summary .pm{transform:rotate(45deg)}
+.qa .qb{padding:0 0 16px 50px;font-size:15.5px;line-height:1.6}
+.qa .qb p{margin:0 0 10px}
+.qa .qb .fig{max-width:460px;margin:6px 0 10px}
+.qa .qb .tv{max-width:560px;margin:4px 0 10px;font-size:13.5px}
+.qa .qlink{font-size:13.5px}
+.qa .tip{font-size:13.5px;color:var(--mut)}
+.hub{list-style:none;margin:0 0 26px;padding:0}
+.hub li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.hub li:last-child{border-bottom:1px solid var(--line)}
+.hub b{font-size:17px}
+@media (max-width:720px){.fgrid,.wk{grid-template-columns:1fr}.sheet{padding:18px 16px}.qa .qb{padding-left:0}.hub li{grid-template-columns:1fr}}
+body.export .sheet{background:#fff;border:0;padding:0;margin:0}
+@media print{
+ body.export .xdoc{font-size:7.6pt;line-height:1.32;color:#000}
+ body.export .sheet{columns:2;column-gap:7mm}
+ body.export .sheet>*{break-inside:avoid}
+ body.export .sheet .sh-t{font-size:17pt;column-span:all}
+ body.export .sheet .sh-s{font-size:8pt;column-span:all;margin-bottom:2mm}
+ body.export .sheet h2{font-size:7.4pt;margin:3mm 0 1.5mm}
+ body.export .fgrid{grid-template-columns:1fr;gap:1.6mm}
+ body.export .fbox{padding:1.4mm 2mm;border-width:1px}
+ body.export .fbox .eq{font-size:10.5pt;margin:.5mm 0 1mm}
+ body.export .fbox dl,body.export .tv,body.export .wk ol,body.export .kp,body.export .wk .given{font-size:7.2pt}
+ body.export .tv th,body.export .tv td{padding:.7mm 1.2mm}
+ body.export .tv th{font-size:6.4pt}
+ body.export .wk{grid-template-columns:1fr;gap:1.5mm}
+ body.export .fig{padding:1mm;max-width:62mm}
+ body.export .fig figcaption{font-size:6.4pt}
+ body.export .srcs,body.export .note{font-size:6.3pt}
+ body.export .wmk{font-size:90pt}
+}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../../../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../../../start/" class=nav-start>Start here</a><a href="../../../learn/" aria-current=page>Learn</a><a href="../../../board/">Boards</a><a href="../../../bim/">BIM book</a><a href="../../../lookup/">Look up</a><a href="../../../me/">My learning</a><a class="nav-soc" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener">LinkedIn ↗</a><a class="nav-soc" href="https://github.com/souldraft" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<div class="tools">
+<a class="ibtn sqo" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="Shiva on LinkedIn (opens a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a><a class="ibtn sqo" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="Shiva on GitHub (opens a new tab)" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button class="sbtn" type="button" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="ibtn" type="button" data-adjust aria-label="Reading settings: text size, line width, spacing, theme" title="Reading settings"><span class="aa">Aa</span></button><button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn menu-btn" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap" style="max-width:900px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../learn/">Learn</a><span class="sep">/</span><a href="../../../sample/kit/">Samples</a><span class="sep">/</span><span>BIM and ISO 19650 cheat sheet</span></nav><span class="eyebrow">Cheat sheet · BIM and ISO 19650</span><div class="kit-h"><span class="asof">Last checked 13 Dec 2026</span><span class="mut small">One A4 page when saved as PDF</span></div><div class="kit-act"><a class="btn sm" href="print/">Save as PDF (A4)</a><a class="btn ghost sm" href="../../../sample/interview/bim/">BIM and ISO 19650 interview questions →</a></div><article class="sheet"><h1 class="sh-t">ISO 19650 information management on one page</h1><p class="sh-s">BIM and ISO 19650 · The requirements chain, the CDE states, status and revision codes, and how a file name is built.</p><h2>Key formulas</h2><div class="fgrid"><div class="fbox"><span class="fn">Requirements chain</span><div class="eq">OIR → AIR + PIR → EIR → BEP</div><dl><dt>OIR</dt><dd>organisational information requirements (why)</dd><dt>AIR, PIR</dt><dd>asset and project requirements (what)</dd><dt>EIR</dt><dd>exchange requirements for one appointment (what, when)</dd><dt>BEP</dt><dd>how the team will deliver (how)</dd></dl></div><div class="fbox"><span class="fn">Delivery plans</span><div class="eq">TIDP → MIDP</div><dl><dt>TIDP</dt><dd>each task team's list of deliverables (per team)</dd><dt>MIDP</dt><dd>all TIDPs combined for the project (whole project)</dd></dl></div><div class="fbox"><span class="fn">CDE states</span><div class="eq">WIP → Shared → Published → Archived</div><dl><dt>WIP</dt><dd>only the author's team sees it (S0)</dd><dt>Shared</dt><dd>others may use it to coordinate (S1 to S4)</dd><dt>Published</dt><dd>authorised for use (A, B, CR)</dd></dl></div><div class="fbox"><span class="fn">File name fields (UK annex)</span><div class="eq">Project–Originator–Volume–Level–Type–Role–Number</div><dl><dt>Type</dt><dd>e.g. DR drawing, M3 model (code)</dd><dt>Role</dt><dd>e.g. A architect, S structure (code)</dd></dl></div><div class="fbox"><span class="fn">Revisions (UK annex)</span><div class="eq">P01.01 → P01 → C01</div><dl><dt>P01.01</dt><dd>work-in-progress version (WIP)</dd><dt>P01</dt><dd>preliminary revision (shared)</dd><dt>C01</dt><dd>contractual revision (published)</dd></dl></div><div class="fbox"><span class="fn">Level of information need</span><div class="eq">geometry + information + documentation</div><dl><dt>LOIN</dt><dd>only what each purpose needs, ISO 7817-1</dd></dl></div></div><h2>Typical values</h2><table class="tv"><thead><tr><th>Status code</th><th>Meaning</th></tr></thead><tbody><tr><td>S0</td><td>work in progress</td></tr><tr><td>S1</td><td>suitable for coordination</td></tr><tr><td>S2</td><td>suitable for information</td></tr><tr><td>S3</td><td>suitable for review and comment</td></tr><tr><td>S4</td><td>suitable for stage approval</td></tr><tr><td>S6 ; S7</td><td>suitable for PIM ; AIM authorisation</td></tr><tr><td>A1, A2 … ; B1 …</td><td>authorised ; partly signed off, with comments</td></tr><tr><td>CR</td><td>as-constructed record</td></tr></tbody></table><p class="note">Codes from the UK National Annex to BS EN ISO 19650-2 (2021 revision). ISO 19650 itself sets the principles; India has no national annex, so codes and naming follow each client's information protocol.</p><h2>Worked example</h2><div class="wk"><div><p class="given">An architect issues the level 01 general arrangement plan on project HYD1 for coordination, then for construction.</p><ol><li>Name it: <b>HYD1-ARC-ZZ-01-DR-A-0101</b> (project, originator, all zones, level 01, drawing, architect, number).</li><li>Work in progress: status <b>S0</b>, version <b>P01.01</b>, visible to the architect's team only.</li><li>Checked and shared for coordination: <b>S1</b>, revision <b>P01</b>. Engineers reference it.</li><li>Comments come back; the team edits in WIP (P02.01) and shares again as <b>S1 P02</b>.</li><li>Client authorises it for construction: published as <b>A1</b>, revision <b>C01</b>.</li><li>After handover the as-built version is published as <b>CR</b> and the old ones archived.</li></ol><p><span class="ans">HYD1-ARC-ZZ-01-DR-A-0101, moving S0 P01.01 → S1 P01 → S1 P02 → A1 C01 → CR.</span></p></div><figure class="fig"><svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CDE states: work in progress, shared, published and archived" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="var(--sans)" font-size="12"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs><rect x="8" y="70" width="76" height="46" rx="6"/><text x="46" y="92" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">WIP</text><text x="46" y="107" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">S0</text><rect x="98" y="70" width="76" height="46" rx="6"/><text x="136" y="92" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">Shared</text><text x="136" y="107" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">S1 to S4</text><rect x="188" y="70" width="76" height="46" rx="6"/><text x="226" y="92" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">Published</text><text x="226" y="107" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">A, B, CR</text><rect x="278" y="70" width="76" height="46" rx="6"/><text x="316" y="92" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">Archived</text><text x="316" y="107" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">record</text><path d="M84 93 H96" marker-end="url(#ah)"/><path d="M174 93 H186" marker-end="url(#ah)"/><path d="M264 93 H276" marker-end="url(#ah)"/><text x="90" y="60" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">check</text><text x="180" y="60" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">authorise</text><text x="270" y="60" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">close</text><path d="M136 120 Q90 160 46 120" marker-end="url(#ah)" stroke-dasharray="4 3"/><text x="91" y="162" text-anchor="middle" font-weight="400" font-size="10" fill="currentColor" stroke="none">comments go back to WIP</text><text x="180" y="30" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">Common data environment: one container, four states</text></svg><figcaption>Every container moves through the same four states.</figcaption></figure></div><h2>Key points</h2><ul class="kp"><li>Start from the client's requirements; the BEP answers them, it does not invent them.</li><li>Nothing leaves WIP without a check, and nothing is published without authorisation.</li><li>Status says what a file may be used for; revision says which version it is.</li><li>Ask for information by purpose (LOIN), not by a blanket LOD number.</li><li>Write the naming and codes into the project's information protocol on day one.</li></ul><h2>Sources</h2><ol class="srcs"><li>ISO 19650-1:2018 Concepts and principles; ISO 19650-2:2018 Delivery phase (ISO). Check the current editions.</li><li>BS EN ISO 19650-2 UK National Annex (2021): naming, status and revision codes; UK BIM Framework guidance.</li><li>Autodesk Docs help, Status codes (lists the same S, A, B and CR codes), checked Dec 2026.</li><li>ISO 7817-1:2024 Level of information need.</li><li>bimdocs cards 80.2 (information requirements), 80.3 (BEP), 80.4 (CDE) and 9.3 (revision and status).</li><li><a href="https://help.autodesk.com/cloudhelp/ENU/Docs-Files/files/files-naming-standard/Status_Codes.html" target="_blank" rel="noopener">Autodesk Docs: status codes</a></li></ol><p class="note">Full cards: <a href="../../../learn/architecture/80/80-2/">Card 80.2 ISO 19650 information requirements</a> · <a href="../../../learn/architecture/80/80-4/">Card 80.4 Common data environment (CDE)</a> · <a href="../../../learn/units/09/9-3/">Card 9.3 Revision and status</a></p></article></main>
+<footer class="foot"><div class="wrap foot-in">
+<div><a class="wm" href="../../../">bimdocs</a><p>Architecture, structure, MEP and BIM, explained one card at a time. Plain English first, then the technical layer, with a diagram and sources on every page.</p>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div></div>
+<div><h5>Learn</h5><a href="../../../learn/architecture/">Architecture</a><a href="../../../learn/units/">Units and drawings</a><a href="../../../learn/calculations/">Calculations</a><a href="../../../bim/">BIM book</a><a href="../../../board/">Boards</a></div>
+<div><h5>Look up</h5><a href="../../../glossary/">Glossary</a><a href="../../../formulas/">Formulas and key numbers</a><a href="../../../references/">References</a><a href="../../../search/">Search</a></div>
+<div><h5>My learning</h5><a href="../../../me/">Saved and recent</a><a href="../../../me/#progress">Progress</a><a href="../../../new/">Latest additions</a></div>
+<div><h5>bimdocs</h5><a href="../../../start/">Start here</a><a href="../../../new/">What's new</a><a href="../../../about/">About</a><a href="../../../about/#mistakes">Report a mistake</a></div>
+</div><div class="wrap"><p class="note">Study notes, written to be checked. Values marked <span class="chk">Check</span> vary by code edition, city and project: confirm them against the current document before you use them on real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
+<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
+<div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../../assets/js/site.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/motion.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/adjust.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/calc.js?v=f0c21cbd" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electrical interview questions · bimdocs</title>
+<meta name="description" content="10 common Electrical interview questions with short answers, each linked to its full card.">
+<link rel="canonical" href="https://bimdocs.in/sample/interview/electrical/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electrical interview questions">
+<meta property="og:description" content="10 common Electrical interview questions with short answers, each linked to its full card.">
+<meta property="og:url" content="https://bimdocs.in/sample/interview/electrical/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=f0c21cbd">
+<link rel="stylesheet" href="../../../assets/css/motion.css?v=f0c21cbd">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<meta name="robots" content="noindex,nofollow"><style>
+.kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.asof{border:1px solid var(--fg);border-radius:99px;padding:2px 10px;color:var(--fg);font-weight:600}
+.sheet{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:26px 28px;margin:0 0 26px}
+.sheet h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);font-weight:500;margin:22px 0 10px;color:var(--fg)}
+.sheet h2:first-child{margin-top:0}
+.sheet .sh-t{font-family:var(--serif);font-size:30px;line-height:1.1;margin:0 0 6px}
+.sheet .sh-s{color:var(--mut);margin:0 0 4px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbox{border:1.5px solid var(--fg);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.fbox .fn{font:500 11px/1.2 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.fbox .eq{font-family:var(--serif);font-size:21px;line-height:1.25;margin:4px 0 6px}
+.fbox dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-size:13px;line-height:1.4}
+.fbox dt{font-weight:600}.fbox dd{margin:0;color:var(--mut)}
+.tv{width:100%;border-collapse:collapse;font-size:14px}
+.tv th,.tv td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tv th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.tv td:last-child{white-space:nowrap}
+.wk{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.wk ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.wk li{margin:0 0 5px}
+.wk .given{font-size:14px;margin:0 0 8px;padding:8px 10px;border-left:3px solid var(--fg);background:var(--soft)}
+.ans{display:inline-block;background:var(--mark);padding:1px 6px;border-radius:3px;font-weight:600}
+.fig{border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--fg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.kp{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.kp li{margin:0 0 4px}
+.srcs{margin:0;padding-left:18px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.kit-act{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.qa{list-style:none;margin:0 0 26px;padding:0;counter-reset:qa}
+.qa>li{border-top:1px solid var(--line);padding:4px 0}
+.qa>li:last-child{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:40px 1fr 22px;gap:10px;align-items:baseline;padding:12px 0;font-size:17px;font-weight:600;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .qn{font:500 14px/1 var(--mono);color:var(--mut)}
+.qa summary .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.qa details[open] summary .pm{transform:rotate(45deg)}
+.qa .qb{padding:0 0 16px 50px;font-size:15.5px;line-height:1.6}
+.qa .qb p{margin:0 0 10px}
+.qa .qb .fig{max-width:460px;margin:6px 0 10px}
+.qa .qb .tv{max-width:560px;margin:4px 0 10px;font-size:13.5px}
+.qa .qlink{font-size:13.5px}
+.qa .tip{font-size:13.5px;color:var(--mut)}
+.hub{list-style:none;margin:0 0 26px;padding:0}
+.hub li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.hub li:last-child{border-bottom:1px solid var(--line)}
+.hub b{font-size:17px}
+@media (max-width:720px){.fgrid,.wk{grid-template-columns:1fr}.sheet{padding:18px 16px}.qa .qb{padding-left:0}.hub li{grid-template-columns:1fr}}
+body.export .sheet{background:#fff;border:0;padding:0;margin:0}
+@media print{
+ body.export .xdoc{font-size:7.6pt;line-height:1.32;color:#000}
+ body.export .sheet{columns:2;column-gap:7mm}
+ body.export .sheet>*{break-inside:avoid}
+ body.export .sheet .sh-t{font-size:17pt;column-span:all}
+ body.export .sheet .sh-s{font-size:8pt;column-span:all;margin-bottom:2mm}
+ body.export .sheet h2{font-size:7.4pt;margin:3mm 0 1.5mm}
+ body.export .fgrid{grid-template-columns:1fr;gap:1.6mm}
+ body.export .fbox{padding:1.4mm 2mm;border-width:1px}
+ body.export .fbox .eq{font-size:10.5pt;margin:.5mm 0 1mm}
+ body.export .fbox dl,body.export .tv,body.export .wk ol,body.export .kp,body.export .wk .given{font-size:7.2pt}
+ body.export .tv th,body.export .tv td{padding:.7mm 1.2mm}
+ body.export .tv th{font-size:6.4pt}
+ body.export .wk{grid-template-columns:1fr;gap:1.5mm}
+ body.export .fig{padding:1mm;max-width:62mm}
+ body.export .fig figcaption{font-size:6.4pt}
+ body.export .srcs,body.export .note{font-size:6.3pt}
+ body.export .wmk{font-size:90pt}
+}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../../../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../../../start/" class=nav-start>Start here</a><a href="../../../learn/" aria-current=page>Learn</a><a href="../../../board/">Boards</a><a href="../../../bim/">BIM book</a><a href="../../../lookup/">Look up</a><a href="../../../me/">My learning</a><a class="nav-soc" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener">LinkedIn ↗</a><a class="nav-soc" href="https://github.com/souldraft" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<div class="tools">
+<a class="ibtn sqo" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="Shiva on LinkedIn (opens a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a><a class="ibtn sqo" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="Shiva on GitHub (opens a new tab)" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button class="sbtn" type="button" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="ibtn" type="button" data-adjust aria-label="Reading settings: text size, line width, spacing, theme" title="Reading settings"><span class="aa">Aa</span></button><button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn menu-btn" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap" style="max-width:820px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../learn/">Learn</a><span class="sep">/</span><a href="../../../sample/kit/">Samples</a><span class="sep">/</span><span>Electrical interview</span></nav><span class="eyebrow">Interview questions · Electrical</span><h1>10 Electrical interview questions, answered</h1><div class="kit-h"><span class="asof">Last checked 13 Dec 2026</span><span class="mut small">Fundamentals · about 8 min</span></div><p class="lede">Say your answer out loud first, then open the card. Each answer is the short version an interviewer wants; the full card has the maths and references.</p><div class="kit-act"><button class="btn sm" type="button" data-openall>Show all answers</button><a class="btn ghost sm" href="../../../sample/cheat/electrical/">Electrical cheat sheet →</a></div><ol class="qa"><li><details><summary><span class="qn">01</span><span>What is the difference between kW and kVA?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p><b>kW</b> is real power that does work. <b>kVA</b> is apparent power, what the supply must carry. <b>pf = kW ÷ kVA.</b></p><p>A 100 kVA transformer at pf 0.8 can deliver only 80 kW.</p><p class="qlink"><a href="../../../learn/calculations/09/9-3/">Full card 9.3 · Power factor &amp; kVA →</a></p></div></details></li><li><details><summary><span class="qn">02</span><span>Why is three-phase 415 V and single-phase 240 V?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>Phase voltage is line voltage divided by √3: <b>415 ÷ 1.732 ≈ 240 V</b>. Newer documents quote 400/230 V.</p><p class="qlink"><a href="../../../learn/calculations/09/9-4/">Full card 9.4 · Three-phase power →</a></p></div></details></li><li><details><summary><span class="qn">03</span><span>What is an SLD?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>A <b>single line diagram</b>: the whole power system on one sheet, each circuit drawn as one line. It shows the transformer, DG, boards, breakers with ratings, cable sizes and the loads.</p><p class="qlink"><a href="../../../learn/calculations/16/16-2/">Full card 16.2 · Single line diagram →</a></p></div></details></li><li><details><summary><span class="qn">04</span><span>MCB, MCCB and RCD: what does each do?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p><b>MCB</b> protects small final circuits from overload and short circuit. <b>MCCB</b> does the same for larger currents, often with adjustable settings. <b>RCD</b> (RCCB, ELCB) trips on earth leakage; 30 mA types protect people.</p><table class="tv"><thead><tr><th>Device</th><th>Protects against</th><th>Typical use</th></tr></thead><tbody><tr><td>MCB</td><td>overload, short circuit</td><td>final circuits in a DB</td></tr><tr><td>MCCB</td><td>overload, short circuit</td><td>feeders, SMDB, MDB</td></tr><tr><td>RCD</td><td>earth leakage</td><td>sockets, wet areas</td></tr></tbody></table><p class="qlink"><a href="../../../learn/calculations/16/16-3/">Full card 16.3 · DB, SMDB and MDB →</a></p></div></details></li><li><details><summary><span class="qn">05</span><span>Why do we earth an installation?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>So that a fault current has a low-resistance path back, the breaker trips fast, and exposed metal does not stay at a dangerous voltage. IS 3043 covers earthing.</p><p class="qlink"><a href="../../../learn/calculations/16/16-8/">Full card 16.8 · Earthing and lightning protection →</a></p></div></details></li><li><details><summary><span class="qn">06</span><span>How do you size a cable?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>Four steps: <b>1</b> find the design current I<sub>b</sub>. <b>2</b> choose a cable whose derated capacity I<sub>z</sub> is at least the breaker rating. <b>3</b> check voltage drop. <b>4</b> check it survives the short-circuit current until the breaker clears.</p><figure class="fig"><svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-phase supply feeding a motor through a cable of length L" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" font-family="var(--sans)" font-size="12"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs><rect x="20" y="60" width="70" height="70" rx="3"/><text x="55" y="92" text-anchor="middle" font-weight="600" font-size="12" fill="currentColor" stroke="none">Supply</text><text x="55" y="108" text-anchor="middle" font-weight="400" font-size="11" fill="currentColor" stroke="none">415 V, 3φ</text><path d="M90 80 H260"/><path d="M90 95 H260"/><path d="M90 110 H260"/><path d="M90 140 H260" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="175" y="156" text-anchor="middle" font-weight="400" font-size="12" fill="currentColor" stroke="none">cable route length L (m)</text><circle cx="295" cy="95" r="34"/><text x="295" y="92" text-anchor="middle" font-weight="600" font-size="16" fill="currentColor" stroke="none">M</text><text x="295" y="109" text-anchor="middle" font-weight="400" font-size="11" fill="currentColor" stroke="none">motor</text><text x="175" y="70" text-anchor="middle" font-weight="400" font-size="11" fill="currentColor" stroke="none">current I, drop Vd</text><text x="175" y="186" text-anchor="middle" font-weight="600" font-size="13" fill="currentColor" stroke="none">Vat motor = Vsupply − Vd</text></svg></figure><p class="qlink"><a href="../../../learn/calculations/09/9-8/">Full card 9.8 · Cable sizing by current →</a></p></div></details></li><li><details><summary><span class="qn">07</span><span>What voltage drop is allowed?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>IEC 60364-5-52 gives <b>3% for lighting and 5% for other uses</b> from a public LV supply, and 6% and 8% from a private supply such as your own transformer. The project specification sets the final limit.</p><p class="qlink"><a href="../../../learn/calculations/09/9-9/">Full card 9.9 · Voltage drop →</a></p></div></details></li><li><details><summary><span class="qn">08</span><span>What are maximum demand and diversity factor?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p><b>Maximum demand</b> is the highest load actually drawn, lower than the sum of everything connected. <b>Diversity factor = sum of individual maximum demands ÷ maximum demand of the group</b>, always 1 or more.</p><p class="qlink"><a href="../../../learn/calculations/09/9-6/">Full card 9.6 · Maximum demand →</a></p></div></details></li><li><details><summary><span class="qn">09</span><span>How does the lumen method work?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p><b>N = (E × A) ÷ (Φ × UF × MF)</b>: luminaires needed for E lux over A m², with Φ lumens per luminaire, a utilisation factor and a maintenance factor. Target lux comes from IS 3646 and NBC 2016 Part 8.</p><p class="qlink"><a href="../../../learn/calculations/09/9-11/">Full card 9.11 · Lighting: lumen method →</a></p></div></details></li><li><details><summary><span class="qn">10</span><span>What are a DB, an SMDB and an MDB?</span><span class="pm" aria-hidden="true">+</span></summary><div class="qb"><p>The board hierarchy: <b>MDB</b> (main) in the LT room, <b>SMDB</b> (sub-main) per floor or plant, <b>DB</b> (final) per flat or area. Each outgoing way has a breaker between the load current and the cable rating.</p><p class="qlink"><a href="../../../learn/calculations/16/16-3/">Full card 16.3 · DB, SMDB and MDB →</a></p></div></details></li></ol><p class="small mut">Values quoted from codes change between editions. Check the current edition before you rely on a number.</p></main>
+<footer class="foot"><div class="wrap foot-in">
+<div><a class="wm" href="../../../">bimdocs</a><p>Architecture, structure, MEP and BIM, explained one card at a time. Plain English first, then the technical layer, with a diagram and sources on every page.</p>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div></div>
+<div><h5>Learn</h5><a href="../../../learn/architecture/">Architecture</a><a href="../../../learn/units/">Units and drawings</a><a href="../../../learn/calculations/">Calculations</a><a href="../../../bim/">BIM book</a><a href="../../../board/">Boards</a></div>
+<div><h5>Look up</h5><a href="../../../glossary/">Glossary</a><a href="../../../formulas/">Formulas and key numbers</a><a href="../../../references/">References</a><a href="../../../search/">Search</a></div>
+<div><h5>My learning</h5><a href="../../../me/">Saved and recent</a><a href="../../../me/#progress">Progress</a><a href="../../../new/">Latest additions</a></div>
+<div><h5>bimdocs</h5><a href="../../../start/">Start here</a><a href="../../../new/">What's new</a><a href="../../../about/">About</a><a href="../../../about/#mistakes">Report a mistake</a></div>
+</div><div class="wrap"><p class="note">Study notes, written to be checked. Values marked <span class="chk">Check</span> vary by code edition, city and project: confirm them against the current document before you use them on real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
+<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
+<div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../../assets/js/site.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/motion.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/adjust.js?v=f0c21cbd" defer></script>
+<script src="../../../assets/js/calc.js?v=f0c21cbd" defer></script>
+<script>(function(){var b=document.querySelector('[data-openall]');if(!b)return;
+b.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});
+D.forEach(function(d){d.open=o});b.textContent=o?'Hide all answers':'Show all answers'})})();</script>
+</body>
+</html>
