@@ -6,7 +6,7 @@
 @font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(../fonts/caveat-latin-600-normal.woff2) format("woff2")}
 
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#7c7c7c,#8e8e8e);--line:light-dark(#e4e4e4,#2c2c2c);--soft:light-dark(#f6f6f6,#181818);--card:light-dark(#ffffff,#161616);--acc:light-dark(#3a3a3a,#cfcfcf);--hand:"Caveat","Comic Sans MS",cursive;--serif:"Instrument Serif",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -344,3 +344,31 @@ html.intro .ph,html.intro .se,html.intro .lb{animation:none}
 
 /* read ticks */
 .cd.rd:not(.done)>.sk .no::after{content:"  ✓ Read";font-weight:600;color:var(--ok)}
+
+/* phone fixes: no heading over a tile, the series list fills its tile, the guide bar can be put away */
+.lr.more{display:flex;flex-direction:column}
+.lr.more ol{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;margin-top:.6em}
+#pathx{width:36px;height:36px!important;padding:0!important;border-radius:50%!important;background:none;color:var(--mute);font-size:20px;line-height:1;cursor:pointer}
+#pathx:hover{background:var(--soft);color:var(--ink)}
+#pathg{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:10;height:36px;padding:0 16px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font:500 13px Inter,sans-serif;box-shadow:0 6px 20px rgb(0 0 0 / .08);cursor:pointer}
+html.nopath #path{display:none}html.nopath #pathg{display:block}
+html.reading #pathg{display:none}
+/* the mini-map's hide button sits inside the mini-map's corner, not over the board */
+#mmx{right:20px;bottom:calc(88px + var(--mmh,84px) - 32px);min-width:24px;height:24px;padding:0 7px;font-size:12px;border-radius:12px}
+html.nopath #mm{bottom:64px}html.nopath #zc{bottom:64px}
+html.nopath #mmx{bottom:calc(64px + var(--mmh,84px) - 32px)}
+html.nomm #mmx{bottom:88px}html.nopath.nomm #mmx{bottom:64px}
+@media(max-width:640px){
+ #mmx{bottom:calc(84px + var(--mmh,56px) - 30px)}
+ html.nopath #mmx{bottom:calc(62px + var(--mmh,56px) - 30px)}
+ html.nopath #mm,html.nopath #zc{bottom:62px}
+ html.nomm #mmx{bottom:84px}html.nopath.nomm #mmx{bottom:62px}
+ #q{padding:0 12px}
+ #top{gap:6px}
+ #pathx{width:32px}
+}
+
+/* reading bar follows the theme */
+#pbar{background:var(--bg);color:var(--ink)}
+#pbar button{color:var(--ink)}
+#pnum{color:var(--mute)}

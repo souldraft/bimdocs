@@ -310,7 +310,7 @@ function draw() {
       if (o < 0.01 || sx > W || sy > Hh || sx + sw < 0 || sy + n.h * z < 0) { l.e.style.visibility = 'hidden'; continue; }
       const pad = Math.max(8, sw * 0.05), fs = clamp(sw * 0.1, 12, 22);
       sx += pad; sy += pad;
-      l.e.style.fontSize = fs + 'px'; l.e.style.width = (sw - 2 * pad) + 'px'; l.e.style.maxHeight = (n.h * z - 2 * pad) + 'px';
+      l.e.style.fontSize = fs + 'px'; l.e.style.width = (sw - 2 * pad) + 'px'; l.e.style.maxHeight = l.e.style.height = (n.h * z - 2 * pad) + 'px';
       l.e.classList.toggle('more', sw > 240);
     }
     else { const pw = n.parent.w * z; k = Math.min(1, sw / 900, SH * z * 0.62 / 40); o = ramp(pw, W * 0.28, W * 0.4) * ramp(k, 0.3, 0.4) * (1 - ramp(sw, W * 1.3, W * 2)); sx += Math.max(10, sw * 0.016); sy += Math.max(6, SH * z * 0.25); }
@@ -324,7 +324,12 @@ function draw() {
       const inside = vcx0 >= n.x && vcx0 <= n.x + n.w && vcy0 >= n.y && vcy0 <= n.y + n.h;
       if (sw > W * 0.6 && !inside) o = 0;
       if (stuck && co > 0.05) o = 0;
-      if (n.kind === 'session') { l.e.style.maxWidth = Math.max(0, (right - sx) / k) + 'px'; if (right - sx < 60) o = 0; if (stuck && o > 0.01 && n.parent.lbl) n.parent.lbl.style.visibility = 'hidden'; }
+      if (n.kind === 'session') { l.e.style.maxWidth = Math.max(0, (right - sx) / k) + 'px'; if (right - sx < 60) o = 0; }
+      if (o > 0.01) {   // hide the heading wherever a series tile is under it
+        const lw = l.e.offsetWidth * k, lh = l.e.offsetHeight * k, tiles = n.kind === 'session' ? n.kids : n.kids.flatMap(s => s.kids);
+        for (const s of tiles) { const [tx, ty2] = toS(s.x, s.y); if (tx < sx + lw && tx + s.w * z > sx && ty2 < sy + lh + 8 && ty2 + s.h * z > sy - 4) { o = 0; break; } }
+      }
+      if (n.kind === 'session' && stuck && o > 0.01 && n.parent.lbl) n.parent.lbl.style.visibility = 'hidden';
     }
     if (o < 0.01 || sx > W || sy > Hh || sx < -900 || sy < -400) { l.e.style.visibility = 'hidden'; continue; }
     l.e.style.visibility = 'visible'; l.e.style.opacity = o;
@@ -434,11 +439,19 @@ function next() {
   go(step + 1);
 }
 $('#next').onclick = () => { hideHint(); next(); };
+{ const pb = $('#path'), x = document.createElement('button'), g = document.createElement('button');
+  x.type = g.type = 'button'; x.id = 'pathx'; x.setAttribute('aria-label', 'Hide the guide bar'); x.innerHTML = '&times;';
+  g.id = 'pathg'; g.textContent = 'Guide'; g.setAttribute('aria-label', 'Show the guide bar');
+  pb.appendChild(x); document.body.appendChild(g);
+  const setP = off => { document.documentElement.classList.toggle('nopath', off); try { sessionStorage.setItem('bd-nopath', off ? '1' : ''); } catch (e) {} };
+  try { if (sessionStorage.getItem('bd-nopath')) setP(true); } catch (e) {}
+  x.onclick = () => setP(true); g.onclick = () => setP(false); }
 $('#prev').onclick = () => go(step - 1);
 
 /* ---------- search ---------- */
 const IDX = Object.values(nodes).filter(n => n.kind !== 'disc').map(n => ({ n, s: (n.title + ' ' + (n.n || '')).toLowerCase() }));
 const q = $('#q'), res = $('#res');
+{ const mq = matchMedia('(max-width:640px)'), ph = () => { q.placeholder = mq.matches ? 'Search' : 'Search this board'; }; ph(); mq.addEventListener && mq.addEventListener('change', ph); }
 let hits = [], hi = 0;
 const where = n => n.kind === 'phase' ? 'Phase' : n.kind === 'session' ? `Session in phase ${n.parent.n}` : n.kind === 'series' ? `${n.lab} in ${n.parent.title}` : `${n.full ? n.full.l : 'Coming soon'} in ${n.parent.short} ${n.parent.title}`;
 function renderRes() {

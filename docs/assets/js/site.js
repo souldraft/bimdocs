@@ -175,8 +175,8 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
 
 /* ---------- spotlight reading: the section you are reading is sharp, other sections are softly blurred ---------- */
 (function(){
-  if(EXPORT||H.classList.contains('nospot'))return;
-  var touch=matchMedia('(hover: none)').matches,groups=[],cur=-1,gid=0;
+  if(EXPORT||H.classList.contains('nospot')||matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches)return;
+  var touch=false,groups=[],cur=-1,gid=0;
   var HEAD=/^(H1|H2|H3|NAV)$/,SKIP='.eyebrow,.meta,.crumbs,.actions,.pnav,.related,.pk,nav,script,style';
   /* a unit is everything under one heading: a section's content (its heading stays sharp), the opening block of a page, or one tile on a series page */
   function add(els,owner){els=els.filter(function(e){return e&&e.nodeType===1&&!HEAD.test(e.tagName)&&!(e.matches&&e.matches(SKIP))});if(!els.length)return;
