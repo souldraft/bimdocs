@@ -723,3 +723,24 @@ html[data-theme=light] .tg{color:#141414}
 html[data-theme=light] .tg span{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12);box-shadow:0 10px 30px rgba(0,0,0,.1)}
 html[data-theme=light] .tg b{color:#666}
 html[data-theme=light] .cue{color:#666}html[data-theme=light] .cue i{background:linear-gradient(#111,transparent)}
+
+/* home hero bar fits a phone: Search turns into an icon button */
+.scene-top .srch svg{display:none}
+@media (max-width:700px){
+.scene-top{left:16px;right:16px;gap:7px}
+.scene-top .srch{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:10px;flex:none}
+.scene-top .srch span{display:none}.scene-top .srch svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor}
+.scene-top a.sq,.scene-top button.sq{width:38px;height:38px}
+}
+@media (max-width:360px){.scene-top{gap:5px}.wmbox{font-size:21px;padding:5px 9px 7px}.scene-top a.sq,.scene-top button.sq,.scene-top .srch{width:34px;height:34px}}
+/* tall screens wider than a phone (a phone in desktop-site view, a tablet upright): the words sit under the figure, not across it */
+@media (min-width:701px) and (max-aspect-ratio:3/4){
+#tags{display:none}
+#figwrap{left:50%;top:auto;bottom:44svh;height:40svh}
+#scene::before{left:50%}
+#floor{bottom:40%;height:26%}
+.say{left:6vw;right:6vw;bottom:6svh;max-width:none}
+.say h1,.say h2{font-size:clamp(44px,7vw,72px)}
+.say p{font-size:clamp(16px,2.2vw,20px);max-width:52ch}
+.cue{display:none}
+}

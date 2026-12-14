@@ -121,7 +121,7 @@ const addLabel = (node, cls, html, base) => {
   const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; e.dataset.id = node.id;
   e.style.fontSize = base + 'px'; labelsEl.append(e); L.push({ node, e, cls }); return e;
 };
-addLabel(disc, 'ld dc', `${esc(BD.title)}<small>${DATA.length} phases · ${Object.values(nodes).filter(n => n.kind === 'session').length} sessions · ${seriesCount} series · ${cardList.length} cards${cardCount > cardList.length ? ` · ${cardCount - cardList.length} coming soon` : ''}</small><em class="hw">${esc(BD.hand || '')}</em>`, 34);
+addLabel(disc, 'ld ldc', `${esc(BD.title)}<small>${DATA.length} phases · ${Object.values(nodes).filter(n => n.kind === 'session').length} sessions · ${seriesCount} series · ${cardList.length} cards${cardCount > cardList.length ? ` · ${cardCount - cardList.length} coming soon` : ''}</small><em class="hw">${esc(BD.hand || '')}</em>`, 34);
 disc.kids.forEach(ph => {
   const n = ph.kids.reduce((a, s) => a + s.kids.length, 0);
   ph.lbl = addLabel(ph, 'lp', `<span class="n">${ph.n}</span><span class="t">${esc(ph.title)}</span><span class="s">${esc(ph.sub)}</span><span class="c">${ph.kids.length} sessions · ${n} series<span class="pg"></span></span>`, 130);
@@ -142,7 +142,7 @@ const NOTES = (BD.notes || []).filter(n => nodes[n.on]).map(n => n.on === 'arch'
   ? { on: 'arch', side: WIDE, at: () => WIDE ? [WB.w + PG * 0.12, WB.h * 0.1] : [WB.w * 0.3, WB.h + PG * 0.1], t: n.t, a: WIDE ? 'l' : 'u', min: WIDE ? 0 : 1e9, max: 1.35 }
   : { on: n.on, side: !!n.side, at: () => { const r = R(n.on); return [r.x + r.w * n.fx, r.y + (r.kind === 'phase' ? PH : r.kind === 'session' ? SH : r.h) * n.fy]; }, t: n.t, a: n.a || '', min: n.min, max: n.max });
 NOTES.forEach(n => {
-  n.node = nodes[n.on]; n.e = document.createElement('div'); n.e.className = 'nt' + (n.side ? ' side' : '') + (n.on[0] === 'c' && !n.side ? ' in' : '');
+  n.node = nodes[n.on]; n.e = document.createElement('div'); n.e.className = 'nt' + (n.side ? ' nside' : '') + (n.on[0] === 'c' && !n.side ? ' in' : '');
   n.e.innerHTML = (n.a === 'u' ? ARW.u : '') + esc(n.t) + (n.a !== 'u' ? ARW[n.a] : '');
   if (n.a === 'l') n.e.innerHTML = ARW.l + esc(n.t);
   if (!n.a) n.e.textContent = n.t;

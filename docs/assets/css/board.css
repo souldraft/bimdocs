@@ -80,7 +80,7 @@ button{cursor:pointer}
 .qz.open .an{display:block}
 .qz.open button{display:none}
 .lb{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;transform-origin:0 0;will-change:transform,opacity}
-.lb.dc{cursor:default}
+.lb.ldc{cursor:default}
 .lp{width:5em}
 .lp.tiny .s{display:none}
 .sr.dim .cd{opacity:.32;transition:opacity .3s}
@@ -109,7 +109,7 @@ html:not(.wide).near #mm{opacity:0;pointer-events:none}
 #mm{transition:opacity .3s}
 .ld small{display:block;font:400 .3em/1.4 Inter,sans-serif;color:var(--mute);margin-top:.4em;max-width:30em}
 .nt{position:absolute;left:0;top:0;font:600 21px/1.15 var(--hand);color:var(--acc);max-width:260px;transform-origin:0 0;will-change:transform,opacity}
-.nt.side{max-width:168px}.nt.in{max-width:240px;font-size:19px}
+.nt.nside{max-width:168px}.nt.in{max-width:240px;font-size:19px}
 .nt svg{display:block;width:54px;height:40px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mm{position:fixed;right:16px;bottom:88px;width:184px;height:84px;border:1px solid var(--line);border-radius:12px;background:var(--bg);z-index:10;cursor:pointer;touch-action:none}
 #zc{position:fixed;left:16px;bottom:88px;display:flex;flex-direction:column;gap:6px;z-index:10}
@@ -338,3 +338,6 @@ html.intro .ph,html.intro .se,html.intro .lb{animation:none}
 #thb{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;flex:none;padding:0}
 #thb:hover{background:var(--soft)}
 @media(max-width:640px){#thb{width:30px;height:30px}}
+
+@media(min-width:641px){#sbox{flex:1 1 220px;width:auto;max-width:320px;min-width:120px}}
+@media(min-width:641px) and (max-width:1100px){#disc a{padding:5px 8px}#top{gap:10px}}

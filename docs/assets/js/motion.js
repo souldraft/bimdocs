@@ -5,7 +5,7 @@ if(d.body.classList.contains('export'))return;
 var MOT='';try{MOT=localStorage.getItem('bd-motion')||''}catch(e){}
 var SYS=matchMedia('(prefers-reduced-motion: reduce)').matches,RM=MOT==='off'||(MOT!=='on'&&SYS);
 /* a Motion switch beside the theme button: full motion, or calm (fades only). It overrides the system setting for this site. */
-var tb=d.querySelector('[data-themebtn]');
+var tb=d.querySelector('.tools [data-themebtn]');
 if(tb){var mb=d.createElement('button');mb.type='button';mb.className='ibtn mbtn';mb.setAttribute('aria-pressed',RM?'false':'true');
   mb.title=RM?'Motion is calm. Tap for full motion.':'Motion is on. Tap for calm motion.';mb.setAttribute('aria-label',mb.title);
   mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg>';
