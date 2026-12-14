@@ -372,3 +372,15 @@ html.nomm #mmx{bottom:88px}html.nopath.nomm #mmx{bottom:64px}
 #pbar{background:var(--bg);color:var(--ink)}
 #pbar button{color:var(--ink)}
 #pnum{color:var(--mute)}
+
+/* series names stay on their tiles at every zoom (14 Dec) */
+.lr .nn{display:none;font:600 1em/1.15 Inter,sans-serif;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.lr.tiny{pointer-events:none;font-family:Inter,sans-serif;line-height:1.18;letter-spacing:-.005em;color:var(--ink);overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.lr.tiny b,.lr.tiny small,.lr.tiny ol{display:none!important}
+.lr.tiny .nn{display:block;margin-bottom:.15em}
+.lr.tiny.min .tt{display:none}
+/* card number and title keep a readable size on the card while it is small */
+.cd>.sk .no{font-size:max(15px,calc(10px * var(--kz,1)))}
+.cd>.sk .nm{font-size:max(34px,calc(14px * var(--kz,1)))}
+.wide .cd>.sk .no{font-size:max(17px,calc(10px * var(--kz,1)))}
+.wide .cd>.sk .nm{font-size:max(46px,calc(14px * var(--kz,1)))}

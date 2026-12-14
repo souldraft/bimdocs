@@ -127,7 +127,7 @@ disc.kids.forEach(ph => {
   ph.lbl = addLabel(ph, 'lp', `<span class="n">${ph.n}</span><span class="t">${esc(ph.title)}</span><span class="s">${esc(ph.sub)}</span><span class="c">${ph.kids.length} sessions · ${n} series<span class="pg"></span></span>`, 130);
   ph.kids.forEach(se => {
     addLabel(se, 'ls', `<i>${esc(se.n)}</i>${esc(se.title)}`, 40);
-    se.kids.forEach(sr => { sr.lbl = addLabel(sr, 'lr', `<b>${esc(sr.lab)}</b>${esc(sr.title)}<small>${sr.soon ? 'Coming soon' : sr.kids.length + ' cards'}</small><ol>${sr.kids.map(c => `<li><span>${c.full ? esc(c.full.l.replace(/^Card /, '')) : '·'}</span>${esc(c.title)}</li>`).join('')}</ol>`, 16); });
+    se.kids.forEach(sr => { sr.lbl = addLabel(sr, 'lr', `<b>${esc(sr.lab)}</b><i class="nn">${esc(sr.short)}</i><span class="tt">${esc(sr.title)}</span><small>${sr.soon ? 'Coming soon' : sr.kids.length + ' cards'}</small><ol>${sr.kids.map(c => `<li><span>${c.full ? esc(c.full.l.replace(/^Card /, '')) : '·'}</span>${esc(c.title)}</li>`).join('')}</ol>`, 16); });
   });
 });
 
@@ -283,8 +283,9 @@ function draw() {
   const W = vw(), Hh = vh();
   if (!(isFinite(z) && z > 0 && isFinite(tx) && isFinite(ty))) { flight = null; z = zFit > 0 && isFinite(zFit) ? zFit : 0.02; tx = 0; ty = 0; setView(...fitRect(disc, 0.02)); }
   world.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  world.style.setProperty('--kz', (1 / z).toFixed(4));
   // series tiles: title, then cards, fade in as the tile grows on screen
-  const cs = CW * z, co = ramp(cs, 150, 190), lo = 1 - ramp(cs, 118, 148), bo = ramp(z, 0.5, 0.66);
+  const cs = CW * z, co = ramp(cs, 150, 190), lo = 1 - ramp(cs, 140, 168), bo = ramp(z, 0.5, 0.66);
   document.documentElement.classList.toggle('near', cs > 150);
   for (const s of seriesList) {
     const sw = s.w * z, [sx, sy] = toS(s.x, s.y);
@@ -306,9 +307,13 @@ function draw() {
     if (n.kind === 'disc') { o = 1 - ramp(z / zFit, 1.12, 1.45); k = 1; sx = 18; sy = 14; }
     else if (n.kind === 'phase') { o = ramp(sw, 50, 80) * (1 - ramp(sw, W * 1.1, W * 1.7)); k = clamp(sw / 1400, 0.26, 0.42); sx += Math.max(8, sw * 0.03); sy += Math.max(6, PH * z * 0.1); l.e.style.width = Math.min(sw * (k < 0.33 ? 0.94 : 0.6), 900 * k) / k + 'px'; l.e.classList.toggle('tiny', k < 0.33); }
     else if (n.kind === 'series') {
-      o = (WIDE ? ramp(sw, 95, 135) : ramp(sw, 70, 100)) * lo; k = 1;
+      // every series tile keeps its name at its top left at every zoom: number only when the tile is tiny,
+      // number and name in small type when it is small, the full label with card titles when there is room
+      const tiny = sw < (WIDE ? 115 : 85);
+      o = ramp(sw, 11, 16) * lo; k = 1;
       if (o < 0.01 || sx > W || sy > Hh || sx + sw < 0 || sy + n.h * z < 0) { l.e.style.visibility = 'hidden'; continue; }
-      const pad = Math.max(8, sw * 0.05), fs = clamp(sw * 0.1, 12, 22);
+      const pad = tiny ? clamp(sw * 0.08, 2, 7) : Math.max(8, sw * 0.05), fs = tiny ? clamp(sw * 0.16, 9, 12) : clamp(sw * 0.1, 12, 22);
+      l.e.classList.toggle('tiny', tiny); l.e.classList.toggle('min', sw < 36);
       sx += pad; sy += pad;
       l.e.style.fontSize = fs + 'px'; l.e.style.width = (sw - 2 * pad) + 'px'; l.e.style.maxHeight = l.e.style.height = (n.h * z - 2 * pad) + 'px';
       l.e.classList.toggle('more', sw > 240);
