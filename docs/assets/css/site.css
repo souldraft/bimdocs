@@ -23,7 +23,7 @@
 }
 html[data-theme=dark]{
   --bg:#0c0c0c;--fg:#ececec;--ink:#ececec;--mut:#a3a3a3;--mut2:#8c8c8c;--line:#262626;--line2:#3a3a3a;
-  --soft:#161616;--soft2:#1f1f1f;--paper:#f7f7f5;--hl:#ececec;--hlfg:#0c0c0c;--mark:#4a4320;color-scheme:dark
+  --soft:#161616;--soft2:#1f1f1f;--paper:#141414;--hl:#ececec;--hlfg:#0c0c0c;--mark:#4a4320;color-scheme:dark
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
@@ -574,7 +574,7 @@ html[data-lh=t]{--lhk:1.5}html[data-lh=n]{--lhk:1.65}html[data-lh=l]{--lhk:1.9}
 .adj-r{margin-top:12px;width:100%;border:1px solid var(--line);background:none;border-radius:9px;padding:8px;cursor:pointer;color:var(--fg)}
 .adj-r:hover,.adj-o button:hover:not([aria-checked=true]){background:var(--soft)}
 body.board #adj{top:62px;right:14px}
-@media (max-width:640px){#adj{left:10px;right:10px;width:auto;top:60px}.tools [data-themebtn]{display:none}}
+@media (max-width:640px){#adj{left:10px;right:10px;width:auto;top:60px}}
 /* how the codes compare */
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--r)}
 table.cmp{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
@@ -688,3 +688,38 @@ ul.learn li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;h
 .rlinks{margin:0;padding:10px 18px 14px 40px}.rlinks li{padding:5px 0}.rlinks a{color:var(--fg)}.rlinks small{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:6px}
 
 .me-r .rv{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.me-r .rv a{flex:1;border-bottom:0}
+
+/* ---------- light and dark: one switch on every page ---------- */
+.thb .th-s{display:none}.thb .th-m{display:grid;place-items:center}
+html[data-theme=dark] .thb .th-s{display:grid;place-items:center}html[data-theme=dark] .thb .th-m{display:none}
+.thb svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor}
+html.th-go,html.th-go body,html.th-go *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
+@media (prefers-reduced-motion:reduce){html.th-go,html.th-go *{transition:none!important}}
+/* diagrams are drawn black on white: in dark mode they turn white on black */
+html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb) img{filter:invert(.92) hue-rotate(180deg)}
+@media print{html[data-theme=dark] svg,html[data-theme=dark] img{filter:none!important}}
+/* home hero: a light version of the gold-thread scene */
+.scene-top button.sq{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#f0f0f0;background:rgba(255,255,255,.06);flex:none}
+.scene-top button.sq svg{width:20px;height:20px}
+@media (max-width:700px){.scene-top button.sq{width:38px;height:38px;border-radius:10px}.scene-top button.sq svg{width:18px;height:18px}}
+html[data-theme=light] #scene{background:radial-gradient(110% 85% at 52% 52%,#ffffff 0%,#f3f1ec 48%,#e4e0d7 100%);color:#141414}
+html[data-theme=light] #threads{filter:brightness(.62) saturate(1.5) contrast(1.15)}
+html[data-theme=light] #floor{opacity:.55;filter:invert(1)}
+html[data-theme=light] #scene::before{background:linear-gradient(transparent,rgba(60,60,60,.14) 40%,rgba(60,60,60,.14) 70%,transparent)}
+html[data-theme=light] #figwrap img{filter:drop-shadow(0 30px 30px rgba(0,0,0,.28))}
+html[data-theme=light] #figwrap::after{background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+html[data-theme=light] .wmbox{color:#111;border-color:rgba(0,0,0,.7)}
+html[data-theme=light] .scene-top a.sq,html[data-theme=light] .scene-top button.sq{color:#111;border-color:rgba(0,0,0,.18);background:rgba(255,255,255,.55)}
+html[data-theme=light] .scene-top a.lk{color:#222}
+html[data-theme=light] .scene-top button[data-search]{background:rgba(255,255,255,.65);border-color:rgba(0,0,0,.18);color:#111}
+html[data-theme=light] .say h1,html[data-theme=light] .say h2{color:#0e0e0e;text-shadow:0 1px 18px rgba(255,255,255,.9)}
+html[data-theme=light] .say p{color:#3a3a3a;text-shadow:0 1px 12px rgba(255,255,255,.95)}
+html[data-theme=light] .say .ey{color:#8a5a12}
+html[data-theme=light] .say p.fine{color:#4a4a4a}
+html[data-theme=light] .say .btn{background:#111;color:#fff;border-color:#111}
+html[data-theme=light] .say .btn.ghost{background:rgba(255,255,255,.6);color:#111;border-color:rgba(0,0,0,.25)}
+html[data-theme=light] .tg{color:#141414}
+html[data-theme=light] .tg span{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12);box-shadow:0 10px 30px rgba(0,0,0,.1)}
+html[data-theme=light] .tg b{color:#666}
+html[data-theme=light] .cue{color:#666}html[data-theme=light] .cue i{background:linear-gradient(#111,transparent)}

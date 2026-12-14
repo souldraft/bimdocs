@@ -40,7 +40,14 @@ sh.addEventListener('click',function(){armed=true;wake()});
 
 if(IX){$$('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!/^(https?:|#|mailto:|javascript:)/.test(h))a.setAttribute('href',U(h===''?'./':h))})}
 /* ---------- theme ---------- */
-$$('[data-themebtn]').forEach(function(b){b.addEventListener('click',function(){var t=H.dataset.theme==='dark'?'light':'dark';H.dataset.theme=t;try{localStorage.setItem('bd-theme',t)}catch(e){}})});
+function paintTheme(){var dk=H.dataset.theme==='dark';$$('[data-themebtn]').forEach(function(b){b.setAttribute('aria-label',dk?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',dk?'true':'false')});
+  var m=$('meta[name=theme-color]');m&&m.setAttribute('content',dk?'#0c0c0c':'#ffffff')}
+function setTheme(t,keep){H.classList.add('th-go');H.dataset.theme=t;if(keep)try{localStorage.setItem('bd-theme',t)}catch(e){}paintTheme();clearTimeout(setTheme.t);setTheme.t=setTimeout(function(){H.classList.remove('th-go')},450);if(window.bdThemeChanged)window.bdThemeChanged(t)}
+window.bdSetTheme=setTheme;
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-themebtn]');if(!b)return;var t=H.dataset.theme==='dark'?'light':'dark';setTheme(t,true);toast(t==='dark'?'Dark mode. Your choice is kept on this device.':'Light mode. Your choice is kept on this device.')});
+/* with no saved choice, follow the phone or computer when it switches */
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(q){var s=null;try{s=localStorage.getItem('bd-theme')}catch(e){}if(!s)setTheme(q.matches?'dark':'light',false)})}catch(e){}
+paintTheme();
 /* ---------- mobile menu ---------- */
 $$('[data-menu]').forEach(function(b){b.addEventListener('click',function(){d.body.classList.toggle('menu-open')})});
 

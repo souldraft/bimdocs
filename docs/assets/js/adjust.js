@@ -39,7 +39,7 @@
     if (b.classList.contains('adj-x')) { close(); return; }
     if (b.classList.contains('adj-r')) { S = {}; save(S); apply(); try { localStorage.removeItem('bd-pw'); } catch (x) {} H.style.removeProperty('--pw'); draw(); return; }
     var k = b.dataset.k, v = b.dataset.v; if (!k) return;
-    if (k === 'th') { H.dataset.theme = v; try { localStorage.setItem('bd-theme', v); } catch (x) {} }
+    if (k === 'th') { if (window.bdSetTheme) window.bdSetTheme(v, true); else { H.dataset.theme = v; try { localStorage.setItem('bd-theme', v); } catch (x) {} } }
     else { S[k] = v; save(S); apply(); }
     draw();
     var f = pop.querySelector('[data-k="' + k + '"][data-v="' + v + '"]'); f && f.focus();
