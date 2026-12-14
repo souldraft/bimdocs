@@ -1,4 +1,4 @@
-tools/
-site-src/
+/tools/
+/site-src/
 __pycache__/
 *.pyc
