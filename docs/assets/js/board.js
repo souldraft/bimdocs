@@ -118,7 +118,7 @@ seriesList.forEach(s => { s.h3 = els[s.id].querySelector('h3'); s.cds = els[s.id
 /* ---------- screen-space labels (semantic zoom) ---------- */
 const L = [];
 const addLabel = (node, cls, html, base) => {
-  const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; e.dataset.id = node.id;
+  const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; e.dataset.id = node.id; if (cls === 'lr') e.lang = 'en';
   e.style.fontSize = base + 'px'; labelsEl.append(e); L.push({ node, e, cls }); return e;
 };
 addLabel(disc, 'ld ldc', `${esc(BD.title)}<small>${DATA.length} phases · ${Object.values(nodes).filter(n => n.kind === 'session').length} sessions · ${seriesCount} series · ${cardList.length} cards${cardCount > cardList.length ? ` · ${cardCount - cardList.length} coming soon` : ''}</small><em class="hw">${esc(BD.hand || '')}</em>`, 34);
@@ -314,6 +314,7 @@ function draw() {
       if (o < 0.01 || sx > W || sy > Hh || sx + sw < 0 || sy + n.h * z < 0) { l.e.style.visibility = 'hidden'; continue; }
       const pad = tiny ? clamp(sw * 0.08, 2, 7) : Math.max(8, sw * 0.05), fs = tiny ? clamp(sw * 0.16, 9, 12) : clamp(sw * 0.1, 12, 22);
       l.e.classList.toggle('tiny', tiny); l.e.classList.toggle('min', sw < 36);
+      if (tiny) l.e.style.setProperty('--ln', Math.max(1, Math.floor((n.h * z - 2 * pad - fs * 1.4) / (fs * 1.18))));
       sx += pad; sy += pad;
       l.e.style.fontSize = fs + 'px'; l.e.style.width = (sw - 2 * pad) + 'px'; l.e.style.maxHeight = l.e.style.height = (n.h * z - 2 * pad) + 'px';
       l.e.classList.toggle('more', sw > 240);

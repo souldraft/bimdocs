@@ -379,6 +379,7 @@ html.nomm #mmx{bottom:88px}html.nopath.nomm #mmx{bottom:64px}
 .lr.tiny b,.lr.tiny small,.lr.tiny ol{display:none!important}
 .lr.tiny .nn{display:block;margin-bottom:.15em}
 .lr.tiny.min .tt{display:none}
+.lr.tiny:not(.min) .tt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ln,3);line-clamp:var(--ln,3);overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
 /* card number and title keep a readable size on the card while it is small */
 .cd>.sk .no{font-size:max(15px,calc(10px * var(--kz,1)))}
 .cd>.sk .nm{font-size:max(34px,calc(14px * var(--kz,1)))}
