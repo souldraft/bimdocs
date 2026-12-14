@@ -755,3 +755,11 @@ html[data-theme=light] .cue{color:#666}html[data-theme=light] .cue i{background:
 .dread b{color:var(--fg);font-weight:600}
 .rd>.done-dot{background:var(--mut)}
 .readmark{display:inline-block;font:500 11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+/* explain simpler: plain words only hides the technical sections */
+html[data-depth=plain] .card-page .art>section:is(#tech,#formula,#check,#mistakes),html[data-depth=plain] .card-page .art>.keylines{display:none}
+.depth button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+/* series quiz */
+.squiz .quiz{margin:0 0 14px}.sq-score{font-weight:600;margin:12px 0}
+/* one card as a PDF */
+body.one-card .xcover,body.one-card .xdoc>*:not(.only){display:none!important}

@@ -122,7 +122,10 @@ d.addEventListener('keydown',function(e){
 });
 
 /* ---------- export page: watermark and print ---------- */
-if(EXPORT){var go=$('[data-print]');go&&go.addEventListener('click',function(){window.print()});if(location.hash==='#print')setTimeout(function(){window.print()},700)}
+if(EXPORT){var go=$('[data-print]');go&&go.addEventListener('click',function(){window.print()});
+  var one=/^#card-/.test(location.hash)&&d.getElementById(location.hash.slice(1));
+  if(one){d.body.classList.add('one-card');one.classList.add('only');var t=$('h1',one);if(t)d.title=t.textContent+' (PDF) · bimdocs';var xf=$('.xfoot');if(xf&&t)xf.textContent='bimdocs.in · '+t.textContent;setTimeout(function(){window.print()},700)}
+  else if(location.hash==='#print')setTimeout(function(){window.print()},700)}
 
 /* ---------- card of the day ---------- */
 var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return r.json()}).then(function(L){var day=Math.floor((Date.now()+19800000)/864e5),c=L[day%L.length];
@@ -225,4 +228,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeuserconte
 (function(){var els=$$('[data-read]');if(!els.length)return;fetch(U(ROOT+'assets/boardids.json')).then(function(r){return r.json()}).then(function(B){var R=readMap(),L=learned();
   els.forEach(function(el){var ids=B[el.dataset.read]||[],n=0,l=0;ids.forEach(function(i){if(R[i]||L[i])n++;if(L[i])l++});
     el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
+
+/* ---------- explain simpler: plain words only, or the full detail ---------- */
+(function(){var bs=$$('[data-depth]');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}
+  var v0='full';try{v0=localStorage.getItem('bd-depth')||'full'}catch(e){}set(v0);
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.depth,1);toast(b.dataset.depth==='plain'?'Plain words only. The technical sections are folded away.':'Full detail.')})})})();
+/* ---------- series quiz score ---------- */
+(function(){var Z=$('[data-squiz]');if(!Z)return;var out=$('.sq-score',Z),rb=$('[data-squiz-reset]',Z);
+  function score(){var qs=$$('.q',Z),a=0,r=0;qs.forEach(function(q){if(q.classList.contains('answered')){a++;if($('.right.picked',q)||($('.right',q)&&!$('.wrong',q)))r++}});
+    if(!a){out.textContent='';rb.hidden=true;return}out.textContent=a<qs.length?r+' of '+a+' right so far.':r+' of '+qs.length+' right. '+(r===qs.length?'All of it stuck.':r>=qs.length-1?'Nearly all of it stuck.':'Worth a second read of the cards linked under the answers you missed.');rb.hidden=a<qs.length}
+  Z.addEventListener('click',function(e){if(e.target.closest('[data-o]'))setTimeout(score,0)});
+  rb.addEventListener('click',function(){$$('.q',Z).forEach(function(q){q.classList.remove('answered');$$('[data-o]',q).forEach(function(b){b.classList.remove('right','wrong')})});score()})})();
 })();
