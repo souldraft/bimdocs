@@ -7,36 +7,19 @@ function $(s,e){return (e||d).querySelector(s)}function $$(s,e){return [].slice.
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
 window.bdToast=toast;
 
-/* ---------- protection: deterrence against copying and screenshots ---------- */
+/* ---------- copy protection: copying text is turned off (no screenshot cover, no blur) ---------- */
 var EXPORT=d.body.classList.contains('export');
-var sh=d.createElement('div');sh.id='shield';sh.textContent='bimdocs';d.body.appendChild(sh);
-var shT,armed=false;function shield(ms){H.classList.add('shielded');clearTimeout(shT);armed=false;if(ms)shT=setTimeout(function(){armed=true},ms)}
-function unshield(){if(d.hasFocus&&!d.hasFocus())return;H.classList.remove('shielded')}
-function wake(){if(H.classList.contains('shielded')&&(armed||!shT)&&!d.hidden)unshield()}
 function editable(t){return t&&(t.closest&&t.closest('input,textarea,[contenteditable]'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){
   d.addEventListener(ev,function(e){if(editable(e.target))return;e.preventDefault();if(ev==='copy'||ev==='cut'){try{e.clipboardData&&e.clipboardData.setData('text/plain','')}catch(x){}toast('Copying is turned off on bimdocs.')}},true)});
 $$('img,svg').forEach(function(i){i.setAttribute('draggable','false')});
 d.addEventListener('keydown',function(e){
   var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
-  if(k==='printscreen'||e.keyCode===44){shield(1500);try{navigator.clipboard.writeText('')}catch(x){}e.preventDefault();return}
-  if(e.metaKey&&e.shiftKey&&/^[3456s]$/.test(k)){shield(2500);e.preventDefault();return}          /* macOS screenshot keys, Windows snip */
-  if(e.metaKey&&e.shiftKey){shield(1200)}
-  if(!EXPORT&&(k==='meta'||k==='os'||k==='super'||k==='hyper'||(e.shiftKey&&(e.metaKey||e.ctrlKey))||k==='printscreen'||k==='snapshot')){shield(800)}  /* the Windows or Command key goes down before the snip key, so the cover is up first */
   if(mod&&!editable(e.target)&&/^[acsux]$/.test(k)){e.preventDefault();return}
   if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast('Open a chapter and use Export PDF to save it.');return}
   if(k==='f12'||(mod&&e.shiftKey&&/^[ijc]$/.test(k))||(mod&&k==='u')){e.preventDefault()}
 },true);
-d.addEventListener('keyup',function(e){if(e.key==='PrintScreen'||e.keyCode===44){shield(1500);try{navigator.clipboard.writeText('')}catch(x){}}},true);
-if(!EXPORT){
-  window.addEventListener('blur',function(){shield();armed=true;shT=0});
-  d.addEventListener('mouseleave',function(){H.classList.add('spot-off')});d.addEventListener('mouseenter',function(){H.classList.remove('spot-off')});
-  d.addEventListener('visibilitychange',function(){if(d.hidden){shield();armed=true;shT=0}});
-  /* the cover comes down only when the window has focus again and the mouse or a finger moves */
-  ['pointermove','pointerdown','touchstart','wheel'].forEach(function(ev){d.addEventListener(ev,wake,{passive:true,capture:true})});
-  window.addEventListener('beforeprint',function(){shield()});window.addEventListener('afterprint',unshield);
-}
-sh.addEventListener('click',function(){armed=true;wake()});
+
 
 if(IX){$$('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&!/^(https?:|#|mailto:|javascript:)/.test(h))a.setAttribute('href',U(h===''?'./':h))})}
 /* ---------- theme ---------- */
@@ -173,7 +156,7 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
 })();
 
 
-/* ---------- spotlight reading: the section you are reading is sharp, other sections are softly blurred ---------- */
+/* ---------- section stepping: J, K or the arrow keys move from section to section (no blur) ---------- */
 (function(){
   if(EXPORT||H.classList.contains('nospot')||matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches)return;
   var touch=false,groups=[],cur=-1,gid=0;
@@ -194,7 +177,7 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
   function lit(g){if(g===cur)return;if(cur>=0&&groups[cur])groups[cur].els.forEach(function(e){e.classList.remove('lit')});cur=g;if(g>=0&&groups[g])groups[g].els.forEach(function(e){e.classList.add('lit')})}
   function roots(){return $$('article.art,main[data-spot],#pbody')}
   function live(){return groups.map(function(g,i){return i}).filter(function(i){var o=groups[i].owner;return o.isConnected&&!o.closest('[hidden]')})}
-  var r=roots();if(!r.length)return;H.classList.add('spot');r.forEach(scan);
+  var r=roots();if(!r.length)return;r.forEach(scan);
   var pb=$('#pbody');if(pb&&window.MutationObserver)new MutationObserver(function(){scan(pb);cur=-1}).observe(pb,{childList:true,subtree:true});
   function gOf(t){var e=t&&t.closest&&t.closest('[data-g]');return e?+e.getAttribute('data-g'):-1}
   d.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var g=gOf(e.target);if(g>=0)lit(g)},{passive:true});
@@ -212,8 +195,6 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
     var i=L.indexOf(cur),n=k==='ArrowDown'||k==='j'?i+1:i-1;if(i<0)n=0;n=Math.max(0,Math.min(L.length-1,n));
     e.preventDefault();lit(L[n]);groups[L[n]].owner.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   });
-  var seen=false;try{seen=localStorage.getItem('bd-spot-note')}catch(x){}
-  if(!seen&&groups.length){setTimeout(function(){toast(touch?'Spotlight reading: the section in the middle of the screen is the one in focus.':'Spotlight reading protects this content: move your mouse over a section to read it.');try{localStorage.setItem('bd-spot-note','1')}catch(x){}},900)}
 })();
 
 /* ---------- offline ---------- */
