@@ -88,7 +88,10 @@ addEventListener('scroll',hideTip,{passive:true});
 function learned(){try{return JSON.parse(localStorage.getItem('bd-learned')||'{}')}catch(e){return {}}}
 function setLearned(id,v){var L=learned();if(v)L[id]=Date.now();else delete L[id];try{localStorage.setItem('bd-learned',JSON.stringify(L))}catch(e){}paintLearned()}
 window.bdLearned=learned;
-function paintLearned(){var L=learned();$$('[data-card]').forEach(function(el){el.classList.toggle('done',!!L[el.dataset.card])});
+function readMap(){try{return JSON.parse(localStorage.getItem('bd-read')||'{}')}catch(e){return {}}}
+function markRead(ids){var R=readMap(),ch=0;ids.forEach(function(i){if(i&&!R[i]){R[i]=Date.now();ch=1}});if(ch){try{localStorage.setItem('bd-read',JSON.stringify(R))}catch(e){}}return ch}
+window.bdRead=readMap;window.bdMarkRead=markRead;
+function paintLearned(){var L=learned(),RD=readMap();$$('[data-card]').forEach(function(el){el.classList.toggle('done',!!L[el.dataset.card]);el.classList.toggle('rd',!!(RD[el.dataset.card]||L[el.dataset.card]))});
   $$('[data-mark]').forEach(function(b){var on=!!L[b.dataset.mark];b.classList.toggle('on',on);b.textContent=on?'Learned':'Mark as learned'});
   $$('[data-prog]').forEach(function(p){var ids=p.dataset.prog.split(','),n=0;ids.forEach(function(i){if(L[i])n++});p.querySelector('b').textContent=n;var bar=p.querySelector('i');if(bar)bar.style.width=(ids.length?100*n/ids.length:0)+'%'})}
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mark]');if(b){var on=!learned()[b.dataset.mark];setLearned(b.dataset.mark,on);toast(on?'Marked as learned.':'Unmarked.')}});
@@ -163,7 +166,7 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
   fetch(U(ROOT+'assets/stats.json')).then(function(r){return r.json()}).then(function(st){var L={};try{L=JSON.parse(localStorage.getItem('bd-learned')||'{}')}catch(e){}
     $('#me-prog').innerHTML=Object.keys(st.tracks).map(function(k){var n=Object.keys(L).filter(function(id){return id.indexOf(k+':')===0}).length,t=st.tracks[k],p=t?Math.round(n/t*100):0;
       return '<div class="row"><span>'+st.track_names[k]+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span>'+n+' of '+t+'</span></div>'}).join('')}).catch(function(){});
-  var c=$('[data-me-clear]');c&&c.addEventListener('click',function(){if(!confirm('Clear saved cards, recently viewed, progress and reviews on this device?'))return;['bd-saved','bd-recent','bd-learned','bd-rev'].forEach(function(k){try{localStorage.setItem(k,k==='bd-learned'||k==='bd-rev'?'{}':'[]')}catch(e){}});location.reload()});
+  var c=$('[data-me-clear]');c&&c.addEventListener('click',function(){if(!confirm('Clear saved cards, recently viewed, progress and reviews on this device?'))return;['bd-saved','bd-recent','bd-learned','bd-rev','bd-read'].forEach(function(k){try{localStorage.setItem(k,k==='bd-learned'||k==='bd-rev'||k==='bd-read'?'{}':'[]')}catch(e){}});location.reload()});
 })();
 
 
@@ -212,4 +215,14 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
 
 /* ---------- offline ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register(ROOT+'sw.js').catch(function(){})}
+
+/* ---------- read marks: a card counts as read once its page is opened; a BIM book section once you reach its end ---------- */
+(function(){if(EXPORT)return;var a=$('article.art[data-card]');if(a&&markRead([a.dataset.card]))paintLearned();
+  var secs=$$('section[data-card]');if(!secs.length||!a&&!/\/bim\//.test(location.pathname))return;
+  var tk=0;function chk(){tk=0;var h=innerHeight,got=[];secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom<h&&r.bottom>-2*h)got.push(x.dataset.card)});if(got.length&&markRead(got))paintLearned()}
+  addEventListener('scroll',function(){if(!tk)tk=setTimeout(chk,400)},{passive:true});chk()})();
+/* ---------- home: read so far on each board ---------- */
+(function(){var els=$$('[data-read]');if(!els.length)return;fetch(U(ROOT+'assets/boardids.json')).then(function(r){return r.json()}).then(function(B){var R=readMap(),L=learned();
+  els.forEach(function(el){var ids=B[el.dataset.read]||[],n=0,l=0;ids.forEach(function(i){if(R[i]||L[i])n++;if(L[i])l++});
+    el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
 })();

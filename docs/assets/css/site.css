@@ -744,3 +744,14 @@ html[data-theme=light] .cue{color:#666}html[data-theme=light] .cue i{background:
 .say p{font-size:clamp(16px,2.2vw,20px);max-width:52ch}
 .cue{display:none}
 }
+/* home: one main way in, written bars, honest counts, reading progress */
+.nav a.nav-start{color:var(--fg);border:1px solid var(--fg)}
+.nav a.nav-start:hover,.nav a.nav-start[aria-current=page]{background:var(--fg);color:var(--bg)}
+.dc .wpct{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.wbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.wbar i{display:block;height:100%;background:var(--fg);border-radius:4px}
+.four-h .cnote{font-size:13.5px;color:var(--mut);max-width:68ch;margin-top:8px}
+.dread{font:500 12px var(--mono);color:var(--mut);min-height:1em}
+.dread b{color:var(--fg);font-weight:600}
+.rd>.done-dot{background:var(--mut)}
+.readmark{display:inline-block;font:500 11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}

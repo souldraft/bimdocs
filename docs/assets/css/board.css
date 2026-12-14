@@ -341,3 +341,6 @@ html.intro .ph,html.intro .se,html.intro .lb{animation:none}
 
 @media(min-width:641px){#sbox{flex:1 1 220px;width:auto;max-width:320px;min-width:120px}}
 @media(min-width:641px) and (max-width:1100px){#disc a{padding:5px 8px}#top{gap:10px}}
+
+/* read ticks */
+.cd.rd:not(.done)>.sk .no::after{content:"  ✓ Read";font-weight:600;color:var(--ok)}

@@ -252,6 +252,13 @@ let lastSave = '', focusCard = null;
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
 const learnedCount = () => { const L = load('bd-learned', {}); return cardList.filter(c => L[c.full.i]).length; };
+const readCount = () => { const R = load('bd-read', {}), L = load('bd-learned', {}); return cardList.filter(c => R[c.full.i] || L[c.full.i]).length; };
+let readKey = '';
+function paintRead() {  // a tick on every card you have opened, here or on its own page
+  const R = load('bd-read', {}), L = load('bd-learned', {});
+  const k = Object.keys(R).length + '/' + Object.keys(L).length; if (k === readKey) return; readKey = k;
+  cardList.forEach(c => { const e = els[c.id]; if (e) e.classList.toggle('rd', !!(R[c.full.i] || L[c.full.i])); });
+}
 let lastCard = load(BK + 'last', ''); if (!nodes[lastCard]) lastCard = '';
 const html = document.documentElement;
 html.dataset.tab = ['s', 't', 'f', 'r'].includes(load(BK + 'tab', 's')) ? load(BK + 'tab', 's') : 's';
@@ -345,7 +352,7 @@ function draw() {
   drawLinks(lc, lc ? bo : 0);
   crumb(); mini();
   if (!flight && !restoring) saveSoon();
-  $('#prog').textContent = `${learnedCount()} of ${cardList.length} cards learned · ${seen.size} of ${seriesCount} series opened`;
+  $('#prog').textContent = `${readCount()} of ${cardList.length} cards read · ${learnedCount()} learned`; paintRead();
   const key = [...seen].join();
   if (key !== lastSave) { lastSave = key; try { localStorage.setItem(BK + 'seen', JSON.stringify([...seen])); } catch (e) {} }
 }
@@ -508,6 +515,7 @@ function openPage(c, fly = true) {
   if (!c || !c.full) return;
   const wasOpen = !!pageCard, cur0 = HS();
   pageCard = c; renderPage(c); pbody.scrollTop = 0;
+  if (window.bdMarkRead && window.bdMarkRead([c.full.i])) { readKey = ''; paintRead(); }
   pageEl.hidden = false; html.classList.add('reading');
   lastCard = c.id; store(BK + 'last', lastCard);
   if (!wasOpen) $('#pclose').focus({ preventScroll: true });
