@@ -758,6 +758,7 @@
       q('.tl-cres').innerHTML = cres;
     }
     host.addEventListener('input', run);
+    host.addEventListener('focusin', function (e) { var t = e.target; if (t && t.tagName === 'INPUT' && t.type === 'number') setTimeout(function () { try { t.select(); } catch (x) {} }, 0); });
     host.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.mode) {
