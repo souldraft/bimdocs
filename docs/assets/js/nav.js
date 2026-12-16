@@ -138,7 +138,9 @@ if(art){
   function renum(){if(!cardP)return;var k=0;$$('section[id]',art).forEach(function(s){var i=secs.indexOf(s);var n=$(':scope > h2 .no',s);if(!n||getComputedStyle(s).display==='none')return;k++;var t=(k<10?'0':'')+k,nm=secName(s,1)[1];n.textContent=t;
     if(i<0)return;var ra=rail&&$('a[data-i="'+i+'"]',rail);if(ra){ra.setAttribute('aria-label',t+' '+nm);var sp=$('span',ra);if(sp)sp.textContent=t+' '+nm}
     var ta=$('.rp-toc a[data-i="'+i+'"] .no',pill);if(ta)ta.textContent=t})}
-  renum();try{new MutationObserver(renum).observe(H,{attributes:true,attributeFilter:['data-depth']})}catch(e){}
+  /* in-page contents lists drop the links to sections that Plain mode hides */
+  function syncToc(){$$('.side a[href^="#"],.oncard a').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;(a.closest('li')||a).hidden=getComputedStyle(t).display==='none'})}
+  renum();syncToc();try{new MutationObserver(function(){renum();syncToc()}).observe(H,{attributes:true,attributeFilter:['data-depth']})}catch(e){}
   /* section strip: the same rail for phones and tablets, a thin bar under the header with one segment per section that fills as you read.
      A tap opens the section list. */
   var strip=null,segs=[];

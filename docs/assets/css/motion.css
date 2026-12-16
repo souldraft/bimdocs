@@ -39,3 +39,4 @@
 @media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.dc:hover{box-shadow:none}}
 html.mo-off .tile:hover{transform:none}
 @media print{.rprog,.bdw{display:none!important}}
+.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}

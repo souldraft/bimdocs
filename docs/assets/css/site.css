@@ -875,6 +875,9 @@ html.tb-s .top::before{opacity:1}
 .oncard span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:4px}
 .oncard a{color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
 .oncard a:hover,.oncard a:focus-visible{border-bottom-color:var(--fg)}
+html[data-depth=plain] .card-page .oncard a:is([href="#tech"],[href="#formula"],[href="#check"],[href="#mistakes"]){display:none}
+.pint{max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:900px){.lk-grid{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
@@ -916,6 +919,7 @@ html.tb-s .top::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.dc:hover{box-shadow:none}}
 html.mo-off .tile:hover{transform:none}
 @media print{.rprog,.bdw{display:none!important}}
+.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
 
 /* ---------- navigation (nav.js): drawer, phone bar, reading pill, clause rail, breadcrumb pill, next card, flip cards, focus ---------- */
 /* every move is transform or opacity, 0.3 s or less */
