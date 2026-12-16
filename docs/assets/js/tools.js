@@ -380,7 +380,7 @@
           R(0, 0, cw, ch, 'dsh') + R(a, 0, ow, oh, 'sf sk') + R(a + t, t, w, hh, 'ar') +
           '<text class="b" x="160" y="' + (Y - 10) + '" text-anchor="middle">' + f(w, 0) + ' × ' + f(hh, 0) + ' mm inside</text>' +
           '<text class="b" x="160" y="' + (Y + ch * s + 18).toFixed(1) + '" text-anchor="middle">' + foot + '</text>' +
-          '<text x="160" y="190" text-anchor="middle">orange: air · grey: insulation · dashed: clearance zone</text></svg>';
+          '<text class="lg" x="160" y="190" text-anchor="middle">orange air, grey insulation, dashed clearance</text></svg>';
       }
       function arv(w, hh) { var ar = Math.max(w, hh) / Math.min(w, hh); return [ar, ar <= 4 ? true : ar <= 8 ? 'warn' : false]; }
       function flow(Qs, dT) { return Qs / (1.2 * 1.005 * dT); }
@@ -395,13 +395,15 @@
         run: function (v) {
           var V = flow(v.Qs, v.dT), A = V / v.v, w = Math.ceil(A * 1e6 / v.h / 50) * 50, va = V / (w * v.h / 1e6);
           var De = 1.30 * Math.pow(w * v.h, 0.625) / Math.pow(w + v.h, 0.25), R = arv(w, v.h), ar = R[0];
-          var ow = w + 2 * v.t, oh = v.h + 2 * v.t;
+          var ow = w + 2 * v.t, oh = v.h + 2 * v.t, hiV = va > 10;
+          var st = R[1] === false ? false : R[1] === 'warn' || hiV ? 'warn' : true;
           return {
             main: ['Duct size', f(w, 0) + ' × ' + f(v.h, 0), 'mm'],
             stats: [['Air flow', V * 1000, 'L/s', 0], ['Actual velocity', va, 'm/s', 2], ['Round equivalent De', De, 'mm', 0], ['Aspect ratio', f(ar, 1) + ' : 1', '']],
-            status: [R[1], R[1] === true ? 'Works: ' + f(va, 2) + ' m/s at an aspect ratio of ' + f(ar, 1) + ' : 1.' :
-                     R[1] ? 'Works, but ' + f(ar, 1) + ' : 1 is above 4 : 1. A deeper duct uses less sheet and loses less pressure.' :
-                     'Aspect ratio ' + f(ar, 1) + ' : 1 is past 8 : 1, which most specifications avoid. Make the duct deeper.'],
+            status: [st, R[1] === false ? 'Aspect ratio ' + f(ar, 1) + ' : 1 is past 8 : 1, which most specifications avoid. Make the duct deeper.' :
+                     hiV ? f(va, 2) + ' m/s is high for low-velocity ductwork in occupied buildings. Check noise and pressure loss, or lower the target.' :
+                     R[1] === 'warn' ? 'Works, but ' + f(ar, 1) + ' : 1 is above 4 : 1. A deeper duct uses less sheet and loses less pressure.' :
+                     'Works: ' + f(va, 2) + ' m/s at an aspect ratio of ' + f(ar, 1) + ' : 1.'],
             steps: [
               STEP_V(v, V),
               'Area: A = V ÷ v = ' + f(V, 3) + ' ÷ ' + f(v.v) + ' = ' + u(A, 'm²', 4) + '.',
@@ -922,10 +924,10 @@
     h += '<div class="wb-grid"><div class="wb-l"><div class="wb-pre"></div><div class="tl-in"></div></div>';
     h += '<div class="wb-r" aria-live="polite"><div class="tl-main"><span class="ml"></span><b class="mv"></b><i class="mu"></i></div>' +
          '<p class="wb-v"><span class="vb"></span><span class="vt"></span></p><div class="tl-stats"></div><figure class="wb-fig" hidden></figure>' +
-         '<button type="button" class="btn ghost sm wb-copy" data-act="copy">Copy for Revit or an RFI</button></div></div>';
+         '<button type="button" class="btn ghost sm wb-copy" data-act="copy">Copy for Revit or an RFI</button></div>';
     h += '<div class="wb-acc"><details class="tl-d" open><summary>Show the working</summary><p class="small mut wb-si" hidden>The working is in SI units.</p><ol class="tl-steps"></ol></details>' +
          '<details class="tl-d"><summary>In BIM</summary><ul class="tl-bim"></ul></details>' +
-         '<details class="tl-d wb-chkd"><summary>Check someone else\'s numbers</summary><p class="small mut">Enter the answers you were given. Each is compared with the working, within 2%.</p><div class="tl-in tl-chkin"></div><ul class="tl-cres" aria-live="polite"></ul></details></div>';
+         '<details class="tl-d wb-chkd"><summary>Check someone else\'s numbers</summary><p class="small mut">Enter the answers you were given. Each is compared with the working, within 2%.</p><div class="tl-in tl-chkin"></div><ul class="tl-cres" aria-live="polite"></ul></details></div></div>';
     h += '<button type="button" class="wb-bar" aria-label="Back to the result"><span class="bl"></span><b class="bv"></b><span class="vb"></span></button>';
     host.classList.add('wb'); host.innerHTML = h;
     if (basis) { basis.classList.add('tl-d'); host.querySelector('.wb-acc').appendChild(basis); }
