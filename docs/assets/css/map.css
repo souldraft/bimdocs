@@ -172,3 +172,9 @@ html.mo-off .mw.glide{transition:none}
   .mb{break-inside:avoid}
   .mw{transform:scale(var(--ps,.32))!important}
 }
+/* round 1 fixes after the live check */
+.mjbar[hidden],.mprev[hidden],.mres[hidden]{display:none!important}
+.mzbig{z-index:4}
+.mzbig span{background:var(--bg);border:3px solid var(--fg);padding:10px 48px 22px}
+.mw[data-zl=far] .mb{opacity:.42}
+.mw[data-zl=far].dim .mb.on{opacity:1}
