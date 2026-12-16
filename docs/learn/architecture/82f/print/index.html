@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -45,7 +44,7 @@
 <p class="lede">Finding the critical path and float in a schedule.</p><div class="keylines"><span class="lbl">Key lines</span><div>EF = ES + D (forward pass)</div><div>LS = LF − D (backward pass)</div><div>Float TF = LS − ES; zero float is critical</div></div><section id="plain-F5.9"><h2><span class="no">01</span> In plain words</h2><p>Work forward to find the earliest finish, then backward for the latest start.</p><p>Tasks with no spare time form the critical path.</p><h3>Why it matters</h3><p>It shows which delays push back the whole project.</p></section><section id="tech-F5.9"><h2><span class="no">02</span> The technical layer</h2><p>Forward pass: <strong>EF = ES + D</strong>, each task starting at the largest EF of its predecessors. Backward pass: <strong>LS = LF − D</strong>. Total float <strong>TF = LS − ES</strong>; tasks with TF = 0 are <strong>critical</strong>.</p><p><strong>Example:</strong> A (5 days) then B (10) and C (4) in parallel, then D (3). B path: 5 + 10 + 3 = <strong>18 days</strong>, so A, B, D are critical. C has TF = 10 − 4 = <strong>6 days</strong>.</p></section><section id="formula-F5.9"><h2><span class="no">03</span> The formula</h2><div class="eq">EF = ES + D<br>LS = LF − D<br>TF = LS − ES</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">ES</td><td>Earliest start</td><td>day</td></tr><tr><td class="sym">EF</td><td>Earliest finish</td><td>day</td></tr><tr><td class="sym">LS</td><td>Latest start</td><td>day</td></tr><tr><td class="sym">LF</td><td>Latest finish</td><td>day</td></tr><tr><td class="sym">D</td><td>Activity duration</td><td>days</td></tr><tr><td class="sym">TF</td><td>Total float: days an activity can slip</td><td>days</td></tr></tbody></table></div><p>D is duration here, not diameter; float 0 means critical</p></section><section id="example-F5.9"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>A 5 days; B 3 and C 4 after A; D 2 after B and C.</li><li>A 0-5, C 5-9, B 5-8, D 9-11: <strong>11 days</strong>; critical A-C-D; B float <strong>1 day</strong>.</li><li>Activities: A 5 days; B 3 days and C 4 days, both after A; D 2 days after B and C.</li><li>Forward pass: A 0 to 5, B 5 to 8, C 5 to 9, D starts at the later of 8 and 9, so D runs 9 to 11. Project length = <strong>11 days</strong>.</li><li>Backward pass: D LS = 11 − 2 = 9; B LS = 9 − 3 = 6; C LS = 9 − 4 = 5. Float B = 6 − 5 = <strong>1 day</strong>; float C = 5 − 5 = 0, so the critical path is <strong>A-C-D</strong>.</li></ol></div></section><section id="mistakes-F5.9"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Taking the earliest finish of predecessors in the forward pass instead of the latest.</li><li>Assuming the critical path never changes when non-critical activities slip beyond their float.</li><li>Spending extra resources on activities that have plenty of float.</li></ul></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>Bureau of Indian Standards, SP 7:2016 National Building Code of India 2016 (Volumes 1 and 2) <span class="tag k">Standard</span></li><li>Ministry of Housing and Urban Affairs (India), Model Building Bye-Laws 2016 <span class="tag k">Website</span></li><li>B. N. Dutta, Estimating and Costing in Civil Engineering: Theory and Practice, UBS Publishers (current edition) <span class="mut small">(print book)</span> <span class="tag k">Book</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -55,15 +54,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

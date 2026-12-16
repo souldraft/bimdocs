@@ -45,7 +45,7 @@
     var f = pop.querySelector('[data-k="' + k + '"][data-v="' + v + '"]'); f && f.focus();
   });
   var btn;
-  function open() { draw(); pop.hidden = false; btn && btn.setAttribute('aria-expanded', 'true'); var f = pop.querySelector('[aria-checked=true]'); f && f.focus(); }
+  function open() { S = load(); draw(); pop.hidden = false; btn && btn.setAttribute('aria-expanded', 'true'); var f = pop.querySelector('[aria-checked=true]'); f && f.focus(); }
   function close() { if (pop.hidden) return; pop.hidden = true; btn && (btn.setAttribute('aria-expanded', 'false'), btn.focus()); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(); } }, true);
   document.addEventListener('pointerdown', function (e) { if (!pop.hidden && !pop.contains(e.target) && !(btn && btn.contains(e.target))) close(); });

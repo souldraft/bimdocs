@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -45,7 +44,7 @@
 <p class="lede">Roof outlets, rainwater pipes and harvesting volume.</p><div class="keylines"><span class="lbl">Key lines</span><div>N = A ÷ a (round up)</div><div>1 mm of rain on 1 m² = 1 litre</div><div>V = A × Rf × C</div></div><section id="plain-F2.9"><h2><span class="no">01</span> In plain words</h2><p>Larger roofs need more <abbr class="g" tabindex="0" data-t="Downpipe" data-d="Vertical pipe taking roof water down" data-u="learn/architecture/46/">downpipes</abbr>.</p><p>Each millimetre of rain on each square metre gives one litre of water.</p><h3>Why it matters</h3><p>Drainage and harvesting sizes come from these sums.</p></section><section id="tech-F2.9"><h2><span class="no">02</span> The technical layer</h2><p>Outlets: <strong>N = A ÷ a</strong>, where a is the area one pipe serves (a thumb rule for a 100 mm pipe is about 40 to 50 m²). Harvest: <strong>V = A × Rf × C</strong>, with <strong>Rf</strong> annual rainfall (mm) and <strong>C</strong> runoff coefficient (roof about 0.8).</p><p><strong>Example:</strong> a 220 m² terrace: N = 220 ÷ 50 = 4.4, so <strong>5 outlets</strong>. With about 800 mm of rain a year: V = 220 × 800 × 0.8 = <strong>140,800 L</strong>.</p></section><section id="formula-F2.9"><h2><span class="no">03</span> The formula</h2><div class="eq">N = A ÷ a (round up)<br>Q = i × A ÷ 3,600<br>V = A × Rf × C</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">N</td><td>Number of outlets / downpipes</td><td><span class=mut>no unit</span></td></tr><tr><td class="sym">A</td><td>Roof plan area</td><td>m²</td></tr><tr><td class="sym">a</td><td>Area one pipe can serve (40 to 50 for 100 mm, thumb rule)</td><td>m²</td></tr><tr><td class="sym">Q</td><td>Peak flow</td><td>litres/s</td></tr><tr><td class="sym">i</td><td>Rainfall intensity</td><td>mm/h</td></tr><tr><td class="sym">V</td><td>Rainwater per year</td><td>litres</td></tr><tr><td class="sym">Rf</td><td>Annual rainfall</td><td>mm</td></tr><tr><td class="sym">C</td><td>Runoff coefficient (roof about 0.8)</td><td><span class=mut>no unit</span></td></tr></tbody></table></div><p>1 mm of rain on 1 m² = 1 litre</p></section><section id="example-F2.9"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>Terrace 220 m²: N = 220 ÷ 50 = 4.4 → <strong>5 outlets</strong>.</li><li>Hyderabad about 800 mm a year: V = 220 × 800 × 0.8 = <strong>140,800 L</strong>.</li><li>A terrace is 300 m² and the design storm is 100 mm/h: Q = 100 × 300 ÷ 3,600 = 8.33 L/s.</li><li>At 50 m² per outlet: N = 300 ÷ 50 = 6 outlets.</li><li>With 900 mm annual rainfall and C = 0.8: V = 300 × 900 × 0.8 = <strong>2,16,000 L per year</strong>, so <strong>6 outlets</strong> drain the roof and that volume can be harvested.</li></ol></div></section><section id="mistakes-F2.9"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Providing only one outlet for a large roof, so one blockage floods it.</li><li>Mixing units, such as rainfall in m with area in m², and getting cubic metres while calling them litres.</li><li>Using a runoff coefficient of 1.0, which overstates the water a roof will yield.</li><li>Placing outlets at high points instead of at the low points of the roof falls.</li></ul></section><section id="check-F2.9"><h2><span class="no">06</span> Check before you use it</h2><div class="watch"><p><span class="chk">Check</span> Pipe sizing for design rainfall intensity is in IS 1742 and <abbr class="g" tabindex="0" data-t="NBC 2016" data-d="The National Building Code of India 2016, published by BIS: the model code for planning, structure, fire safety, services and more.">NBC 2016</abbr> Part 9; check the current editions.</p></div></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>BIS, IS 1200 (all parts) Method of measurement of building and civil engineering works <span class="tag k">Standard</span></li><li>B. N. Dutta, Estimating and Costing in Civil Engineering: Theory and Practice, UBS Publishers (current edition) <span class="mut small">(print book)</span> <span class="tag k">Book</span></li><li>Bureau of Indian Standards, SP 7:2016 National Building Code of India 2016 (Volumes 1 and 2) <span class="tag k">Standard</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -55,15 +54,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

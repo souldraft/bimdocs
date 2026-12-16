@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -39,7 +38,7 @@
 <p class="lede">How much a sloping drain carries, using Manning&#x27;s formula.</p><div class="keylines"><span class="lbl">Key lines</span><div>Q = (1 ÷ n) × A × R^(2/3) × S^(1/2)</div><div>R = A ÷ wetted perimeter; D ÷ 4 at half full</div><div>Steeper or larger pipes carry more</div></div><section id="plain-18.3"><h2><span class="no">01</span> In plain words</h2><p>Flow in a drain depends on its size, slope and roughness.</p><p>Manning&#x27;s formula links them.</p><h3>Why it matters</h3><p>Drains must carry peak flows without backing up.</p></section><section id="tech-18.3"><h2><span class="no">02</span> The technical layer</h2><p><strong>Q = (1 ÷ n) × A × R^(2/3) × S^(1/2)</strong>, with n the roughness (about 0.013 for smooth pipes), A the flow area, R the hydraulic radius and S the slope.</p><p><strong>Example:</strong> a 150 mm pipe half full at 1 in 100: A ≈ 0.00884 m², R = 0.0375 m. Q ≈ 76.9 × 0.00884 × 0.112 × 0.1 ≈ <strong>7.6 L/s</strong>, at about <strong>0.86 m/s</strong>.</p></section><section id="formula-18.3"><h2><span class="no">03</span> The formula</h2><div class="eq">Q = (1 ÷ n) × A × R^(2/3) × S^(1/2)<br>R = A ÷ wetted perimeter (= D ÷ 4 at half full)</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">Q</td><td>Flow</td><td>m³/s</td></tr><tr><td class="sym">n</td><td>Manning roughness</td><td>no unit</td></tr><tr><td class="sym">A</td><td>Flow area</td><td>m²</td></tr><tr><td class="sym">R</td><td>Hydraulic radius</td><td>m</td></tr><tr><td class="sym">S</td><td>Slope, 1 in 60 = 0.0167</td><td>no unit</td></tr></tbody></table></div><p>Too steep is also a fault: water runs ahead and leaves solids behind.</p></section><section id="example-18.3"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>100 mm PVC drain at 1 in 60, half full, Manning n = 0.011 (allowing for deposits).</li><li>A = π × 0.1² ÷ 8 = 0.00393 m², R = D ÷ 4 = 0.025 m. Q = (1 ÷ 0.011) × 0.00393 × 0.025^(2/3) × (1/60)^(1/2) = <strong>3.9 L/s</strong>.</li><li>Velocity = 3.9 ÷ 3.93 = <strong>1.0 m/s</strong>, above the self-cleansing speed. OK.</li><li>At 1 in 40 the same pipe carries about 4.8 L/s at 1.2 m/s.</li></ol></div></section><section id="mistakes-18.3"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Laying drains flat to clear a <abbr class="g" tabindex="0" data-t="Beam" data-d="Horizontal member that carries load by bending" data-u="learn/architecture/41/">beam</abbr>.</li><li>Connecting a WC to a waste-only stack.</li><li>Too steep a fall in short runs, which strands solids.</li></ul></section><section id="check-18.3"><h2><span class="no">06</span> Check before you use it</h2><div class="watch"><p><span class="chk">Check</span> Minimum slopes and pipe sizes are in IS 1742 and <abbr class="g" tabindex="0" data-t="NBC 2016" data-d="The National Building Code of India 2016, published by BIS: the model code for planning, structure, fire safety, services and more.">NBC 2016</abbr> Part 9; check the current editions.</p></div></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>Bureau of Indian Standards, SP 7:2016 National Building Code of India 2016 (Volumes 1 and 2) <span class="tag k">Standard</span></li><li>BIS, IS 1172:1993 Code of basic requirements for water supply, drainage and sanitation <span class="tag k">Standard</span></li><li>BIS, IS 1742:1983 Code of practice for building drainage <span class="tag k">Standard</span></li><li>CPHEEO, Manual on Water Supply and Treatment, Ministry of Housing and Urban Affairs (India) <span class="tag k">Website</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -49,15 +48,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

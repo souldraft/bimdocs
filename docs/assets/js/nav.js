@@ -1,0 +1,181 @@
+/* bimdocs navigation, written for this site:
+   contents drawer that pushes the page down, phone bar, reading pill, clause rail, shrinking breadcrumb,
+   next-chapter card, flip cards for Check yourself, focus mode, quick text size, and early loading of the next page.
+   Every movement is transform or opacity, 0.3 s or less, and none of it moves when motion is off. */
+(function(){
+var d=document,H=d.documentElement,B=d.body,ROOT=H.dataset.root||'';
+if(B.classList.contains('export')||B.classList.contains('board')||/\/print\//.test(location.pathname))return;
+function $(s,e){return (e||d).querySelector(s)}
+function $$(s,e){return [].slice.call((e||d).querySelectorAll(s))}
+function el(t,c,h){var x=d.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;return x}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function still(){return H.classList.contains('mo-off')}
+function toast(m){if(window.bdToast)window.bdToast(m)}
+function editable(t){return t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))}
+var ICO={
+  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  board:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+function svg(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'}
+var PATH=location.pathname.replace(/index\.html$/,'');
+function here(u){var a=d.createElement('a');a.href=ROOT+u;return a.pathname.replace(/index\.html$/,'')===PATH}
+
+/* ---------- scroll direction: the phone bar and the breadcrumb pill step aside while you read down ---------- */
+var lastY=scrollY,sdT=0;
+addEventListener('scroll',function(){if(sdT)return;sdT=requestAnimationFrame(function(){sdT=0;var y=scrollY,end=y+innerHeight>=d.documentElement.scrollHeight-8;
+  if(y>lastY+6&&y>140&&!end)H.classList.add('sd');else if(y<lastY-6||y<140||end)H.classList.remove('sd');lastY=y})},{passive:true});
+
+/* ---------- contents drawer: pushes the page down and lists every series and chapter ---------- */
+var top=$('.top'),dbtn=$('[data-drawer]'),drw=null,veil=null,C=null,tab=null;
+var DN=[['architecture','Architecture'],['structure','Structure'],['mep','MEP'],['bim','BIM']];
+function loadC(cb){if(C)return cb();fetch(ROOT+'assets/contents.json').then(function(r){return r.json()}).then(function(j){C=j;cb()}).catch(function(){C={};cb()})}
+function curTab(){var t='architecture';DN.forEach(function(x){(C[x[0]]||[]).forEach(function(e){if(PATH.indexOf(new URL(ROOT+e[2],location.href).pathname)===0)t=x[0]})});
+  if(/\/bim\//.test(PATH))t='bim';return t}
+function rowsFor(k,q){var L=C[k]||[];q=(q||'').toLowerCase().trim();
+  return L.filter(function(e){return !q||(e[0]+' '+e[1]).toLowerCase().indexOf(q)>-1}).map(function(e){
+    var cur=PATH.indexOf(new URL(ROOT+e[2],location.href).pathname)===0;
+    return '<li><a href="'+esc(ROOT+e[2])+'"'+(cur?' aria-current="page"':'')+'><span class="dk">'+esc(e[0])+'</span><span class="dt">'+esc(e[1])+'</span></a></li>'}).join('')}
+function drawC(){if(!drw)return;var q=$('#drq',drw).value,box=$('.drw-list',drw);
+  if(q.trim()){var h='';DN.forEach(function(x){var r=rowsFor(x[0],q);if(r)h+='<h3 class="drh">'+x[1]+'</h3><ol>'+r+'</ol>'});box.innerHTML=h||'<p class="mut small">No series or chapter has that in its name. Search looks inside the cards too.</p>';$$('.drw-tabs button',drw).forEach(function(b){b.setAttribute('aria-selected','false')});return}
+  $$('.drw-tabs button',drw).forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===tab?'true':'false')});
+  box.innerHTML='<ol>'+rowsFor(tab,'')+'</ol>'}
+function makeDrawer(){
+  drw=el('div','drw');drw.id='drw';drw.hidden=true;drw.setAttribute('role','dialog');drw.setAttribute('aria-label','Contents');
+  var main=$$('.top .nav a').map(function(a){return '<a href="'+esc(a.getAttribute('href'))+'"'+(a.hasAttribute('aria-current')?' aria-current="page"':'')+(a.target?' target="_blank" rel="noopener"':'')+'>'+esc(a.textContent)+'</a>'}).join('');
+  drw.innerHTML='<div class="drw-in">'+(main?'<nav class="drw-main" aria-label="Main">'+main+'</nav>':'')+
+    '<div class="drw-head"><h2 class="drw-t">Contents</h2><input id="drq" type="search" placeholder="Filter series and chapters" aria-label="Filter series and chapters" autocomplete="off"></div>'+
+    '<div class="drw-tabs" role="tablist">'+DN.map(function(x){return '<button type="button" role="tab" data-k="'+x[0]+'">'+x[1]+' <i></i></button>'}).join('')+'</div>'+
+    '<div class="drw-list" role="tabpanel"><p class="mut small">Loading the contents…</p></div></div>';
+  veil=el('div','drw-veil');veil.setAttribute('aria-hidden','true');
+  B.appendChild(veil);B.appendChild(drw);
+  drw.addEventListener('click',function(e){var b=e.target.closest('.drw-tabs button');if(b){tab=b.dataset.k;$('#drq',drw).value='';drawC();return}
+    if(e.target.closest('a'))closeD(true)});
+  $('#drq',drw).addEventListener('input',drawC);
+  veil.addEventListener('click',function(){closeD()});
+}
+function openD(){if(!drw)makeDrawer();var hb=top?Math.max(0,top.getBoundingClientRect().bottom):0;
+  drw.style.top=hb+'px';drw.style.maxHeight='calc(100dvh - '+(hb+(H.classList.contains('has-bbar')?64:0))+'px)';veil.style.top=hb+'px';
+  drw.hidden=false;loadC(function(){if(!tab)tab=curTab();$$('.drw-tabs button',drw).forEach(function(b){$('i',b).textContent=(C[b.dataset.k]||[]).length||''});drawC();
+    var a=$('.drw-list [aria-current]',drw);if(a)a.scrollIntoView({block:'center'});H.style.setProperty('--dh',drw.offsetHeight+'px')});
+  H.style.setProperty('--dh',drw.offsetHeight+'px');
+  requestAnimationFrame(function(){H.classList.add('drw-open')});
+  dbtn&&dbtn.setAttribute('aria-expanded','true');
+  var f=$('.drw-tabs [aria-selected=true]',drw)||$('.drw-tabs button',drw);f&&f.focus({preventScroll:true})}
+function closeD(nav){if(!drw||drw.hidden)return;H.classList.remove('drw-open');dbtn&&dbtn.setAttribute('aria-expanded','false');
+  var done=function(){if(!H.classList.contains('drw-open'))drw.hidden=true};if(still()||nav)done();else setTimeout(done,260);if(!nav&&dbtn)dbtn.focus({preventScroll:true})}
+function toggleD(){drw&&!drw.hidden&&H.classList.contains('drw-open')?closeD():openD()}
+if(dbtn){dbtn.setAttribute('aria-expanded','false');dbtn.setAttribute('aria-controls','drw');dbtn.addEventListener('click',toggleD)}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&drw&&!drw.hidden){closeD()}});
+addEventListener('pageshow',function(){if(drw){H.classList.remove('drw-open');drw.hidden=true}});
+
+/* ---------- phone bar: Home, Chapters, Search, Boards ---------- */
+var bb=el('nav','bbar');bb.setAttribute('aria-label','Quick links');
+bb.innerHTML='<a href="'+esc(ROOT||'./')+'"'+(here('')?' aria-current="page"':'')+'>'+svg('home')+'<span>Home</span></a>'+
+  '<button type="button" data-bb="drawer" aria-controls="drw">'+svg('list')+'<span>Chapters</span></button>'+
+  '<button type="button" data-bb="search">'+svg('search')+'<span>Search</span></button>'+
+  '<a href="'+esc(ROOT+'board/')+'"'+(PATH.indexOf(new URL(ROOT+'board/',location.href).pathname)===0?' aria-current="page"':'')+'>'+svg('board')+'<span>Boards</span></a>';
+B.appendChild(bb);H.classList.add('has-bbar');
+bb.addEventListener('click',function(e){var b=e.target.closest('[data-bb]');if(!b)return;
+  if(b.dataset.bb==='drawer')toggleD();else{var s=$('[data-search]');if(s)s.click();else location.href=ROOT+'search/'}});
+
+/* ---------- reading pages ---------- */
+var art=$('article.art');
+var secs=art?$$('section[id]',art).filter(function(s){return $(':scope > h2',s)&&s.id!=='refs'&&s.id!=='learn'}):[];
+var curSec=-1;
+function secName(s,num){var h=$(':scope > h2',s),n=$('.no',h),t=h.textContent.replace(n?n.textContent:'','').trim();return num?[n?n.textContent.trim():'',t]:t}
+function pct(){if(!art)return 0;var r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;return h>0?Math.min(1,Math.max(0,-r.top/h)):1}
+function which(){var y=innerHeight*.32,c=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y&&s.offsetParent!==null)c=i});return c}
+function jump(s){var smooth=!still();s.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+var depthBtns=$$('[data-depth]');
+var FS=['s','m','l','xl'];
+function readS(){try{return JSON.parse(get('bd-read')||'{}')||{}}catch(e){return {}}}
+function size(step){var S=readS(),i=FS.indexOf(S.fs||'m');i=Math.max(0,Math.min(FS.length-1,i+step));S.fs=FS[i];put('bd-read',JSON.stringify(S));H.dataset.fs=S.fs;
+  toast(['Small text','Normal text','Large text','Extra large text'][i]+'.');paintPill()}
+function focusMode(on){if(on===undefined)on=!H.classList.contains('focus');H.classList.toggle('focus',on);put('bd-focus',on?'1':'0');
+  toast(on?'Focus mode. Menus are hidden. Press F or Esc to leave.':'Menus are back.');paintPill()}
+function depth(){if(!depthBtns.length)return;var v=H.dataset.depth==='plain'?'full':'plain',b=depthBtns.filter(function(x){return x.dataset.depth===v})[0];b&&b.click();paintPill()}
+
+if(art){
+  B.classList.add('has-art');
+  /* expanding pill: where you are and how far, opens to the section list and the reading switches */
+  var label=(($('.eyebrow',art)||{}).textContent||'').split('·').pop().trim()||'This page';
+  var pw=el('div','rpw'),pill=el('div','rpill');
+  pill.innerHTML='<div class="rp-panel" id="rp-panel" hidden><p class="rp-h">On this page</p><ol class="rp-toc">'+secs.map(function(s,i){var n=secName(s,1);return '<li><a href="#'+s.id+'" data-i="'+i+'"><span class="no">'+esc(n[0])+'</span><span>'+esc(n[1])+'</span></a></li>'}).join('')+'</ol>'+
+    '<div class="rp-tools">'+(depthBtns.length?'<div class="rp-seg" role="group" aria-label="How much detail"><button type="button" data-rp="plain">Plain</button><button type="button" data-rp="full">Technical</button></div>':'')+
+    '<div class="rp-seg" role="group" aria-label="Text size"><button type="button" data-rp="a-" aria-label="Smaller text">A</button><button type="button" data-rp="a+" aria-label="Larger text" class="big">A+</button></div>'+
+    '<button type="button" class="rp-f" data-rp="focus" aria-pressed="false">Focus</button></div></div>'+
+    '<button type="button" class="rp-b" aria-expanded="false" aria-controls="rp-panel"><span class="rp-l">'+esc(label)+'</span><span class="rp-dot" aria-hidden="true">·</span><span class="rp-p">0%</span><span class="rp-c">'+svg('up')+'</span></button>';
+  pw.appendChild(pill);B.appendChild(pw);
+  var rpb=$('.rp-b',pill),rpp=$('.rp-panel',pill),rpPct=$('.rp-p',pill);
+  var paintPill=function(){$$('[data-rp=plain],[data-rp=full]',pill).forEach(function(b){b.setAttribute('aria-pressed',(H.dataset.depth||'full')===b.dataset.rp?'true':'false')});
+    $('[data-rp=focus]',pill).setAttribute('aria-pressed',H.classList.contains('focus')?'true':'false');
+    var S=readS(),i=FS.indexOf(S.fs||'m');$('[data-rp="a-"]',pill).disabled=i<=0;$('[data-rp="a+"]',pill).disabled=i>=FS.length-1;
+    $$('.rp-toc a',pill).forEach(function(a,i){a.toggleAttribute('aria-current',i===curSec)})};
+  var openP=function(o){rpp.hidden=!o;rpb.setAttribute('aria-expanded',o?'true':'false');pill.classList.toggle('open',o);if(o){paintPill();var c=$('.rp-toc [aria-current]',pill);c&&c.scrollIntoView({block:'nearest'})}};
+  rpb.addEventListener('click',function(){openP(rpp.hidden)});
+  pill.addEventListener('click',function(e){var a=e.target.closest('.rp-toc a');if(a){e.preventDefault();openP(false);jump(secs[+a.dataset.i]);return}
+    var b=e.target.closest('[data-rp]');if(!b)return;var k=b.dataset.rp;
+    if(k==='a-')size(-1);else if(k==='a+')size(1);else if(k==='focus')focusMode();else if(H.dataset.depth!==k&&(k!=='full'||H.dataset.depth==='plain'))depth()});
+  d.addEventListener('pointerdown',function(e){if(!rpp.hidden&&!pill.contains(e.target))openP(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rpp.hidden){openP(false);rpb.focus()}});
+
+  /* clause rail: one tick per section on the left edge; the current one grows longer */
+  var rail=null;
+  if(secs.length>1){rail=el('nav','rail');rail.setAttribute('aria-label','Sections');
+    rail.innerHTML=secs.map(function(s,i){var n=secName(s,1);return '<a href="#'+s.id+'" data-i="'+i+'" aria-label="'+esc((n[0]?n[0]+' ':'')+n[1])+'"><i></i><span>'+esc((n[0]?n[0]+' ':'')+n[1])+'</span></a>'}).join('');
+    B.appendChild(rail);rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();jump(secs[+a.dataset.i])})}
+
+  /* next chapter card: peeks up from the bottom near the end of the page */
+  var nxa=$('.pnav a[rel=next]',art),nxc=null,nxGone=false,pnavIn=false;
+  if(nxa){var sm=$('small',nxa),k=sm?sm.textContent.replace(/[→←]/g,'').trim():'Next',t=nxa.textContent.replace(sm?sm.textContent:'','').trim();
+    nxc=el('div','nxc');nxc.innerHTML='<a href="'+esc(nxa.getAttribute('href'))+'" rel="next"><small>Next · '+esc(k)+'</small><b>'+esc(t)+'</b><span class="nx-go">'+svg('arrow')+'</span></a><button type="button" class="nx-x" aria-label="Hide the next chapter card">'+svg('x')+'</button>';
+    B.appendChild(nxc);$('.nx-x',nxc).addEventListener('click',function(){nxGone=true;nxc.classList.remove('on')});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){pnavIn=es[0].isIntersecting;tick()}).observe(nxa.parentNode)}
+
+  var tk=0,tick=function(){tk=0;var p=pct();rpPct.textContent=Math.round(p*100)+'%';pw.classList.toggle('on',scrollY>220);
+    var c=which();if(c!==curSec){curSec=c;rail&&$$('a',rail).forEach(function(a,i){a.classList.toggle('on',i===c)});if(!rpp.hidden)paintPill()}
+    if(nxc){var show=!nxGone&&!pnavIn&&p>.82;nxc.classList.toggle('on',show);H.classList.toggle('nx-on',show)}};
+  addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();paintPill();
+  depthBtns.forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){paintPill();tick()},0)})});
+
+  /* the focus switch: a way back when the menus are hidden */
+  var fx=el('button','fexit',svg('x')+'<span>Leave focus</span>');fx.type='button';B.appendChild(fx);fx.addEventListener('click',function(){focusMode(false)});
+  d.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&H.classList.contains('focus')&&!$('.modal.on')&&(!drw||drw.hidden)&&rpp.hidden){focusMode(false);return}
+    if(editable(e.target)||e.ctrlKey||e.metaKey||e.altKey||$('.modal.on'))return;
+    if(e.key==='f'){e.preventDefault();focusMode()}else if(e.key==='-'){size(-1)}else if(e.key==='='||e.key==='+'){size(1)}else if(e.key==='p'&&depthBtns.length){depth()}});
+}else{H.classList.remove('focus')}
+
+/* ---------- shrinking breadcrumb: the trail becomes a small pill once it scrolls away ---------- */
+var cr=$('.crumbs');
+if(cr&&'IntersectionObserver' in window){var cp=el('nav','cpill');cp.setAttribute('aria-label','You are here');
+  var parts=$$('a,span:not(.sep)',cr);cp.innerHTML=parts.map(function(x,i){var t=esc(x.textContent.trim());return (i?'<span class="sep" aria-hidden="true">›</span>':'')+(x.tagName==='A'?'<a href="'+esc(x.getAttribute('href'))+'">'+t+'</a>':'<span aria-current="page">'+t+'</span>')}).join('');
+  B.appendChild(cp);new IntersectionObserver(function(es){var e=es[0];cp.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)},{rootMargin:'-60px 0px 0px 0px'}).observe(cr)}
+
+/* ---------- flip cards: Check yourself questions turn over to show the answer ---------- */
+function back(q,picked){var k=q.dataset.k,r=$('[data-o="'+k+'"]',q),ok=picked===r,w=$('.why',q);
+  var b=el('div','qback','<p class="qv">'+(ok?'Right.':'Not quite.')+'</p><p class="qa"><span>Answer</span>'+esc(r?r.textContent:'')+'</p>'+(w?'<div class="qw">'+w.innerHTML+'</div>':'')+'<button type="button" class="qturn">See the question again</button>');
+  q.appendChild(b);var f=el('button','qturn qfront','Turn the card over');f.type='button';q.appendChild(f);return b}
+function turn(q,to){if(still()){q.classList.toggle('flipped',to);return}
+  q.classList.add('fl-a');setTimeout(function(){q.classList.remove('fl-a');q.classList.toggle('flipped',to);q.classList.add('fl-b');setTimeout(function(){q.classList.remove('fl-b')},170)},130)}
+d.addEventListener('click',function(e){
+  var o=e.target.closest&&e.target.closest('.quiz [data-o]');
+  if(o){var q=o.closest('.q');if(!q||$('.qback',q)||!q.classList.contains('answered'))return;back(q,o);setTimeout(function(){turn(q,true)},380);return}
+  var t=e.target.closest&&e.target.closest('.qturn');if(t){var q2=t.closest('.q');turn(q2,!q2.classList.contains('flipped'));return}
+  if(e.target.closest&&e.target.closest('[data-squiz-reset]'))$$('.quiz .q').forEach(function(q){q.classList.remove('flipped');$$('.qback,.qfront',q).forEach(function(x){x.remove()})})});
+
+/* ---------- load the next page early: speculation rules where the browser has them, a prefetch hint otherwise ---------- */
+var save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+if(!save){var nx=$('a[rel=next]');
+  if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sr=el('script');sr.type='speculationrules';
+    sr.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:'a[rel=next], a[rel=prev]'},eagerness:'eager'},{source:'document',where:{and:[{href_matches:'/*'},{not:{selector_matches:'[target=_blank], [data-export], [href*="/print/"]'}}]},eagerness:'moderate'}]});
+    d.head.appendChild(sr)}
+  else if(nx){var pl=el('link');pl.rel='prefetch';pl.href=nx.href;d.head.appendChild(pl)}}
+})();

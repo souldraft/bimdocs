@@ -1,49 +1,41 @@
 
-/* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ---------- */
+/* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
+   Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
 .rprog i{display:block;height:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
 .mo .rise .lr{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.mo .rise .lr>span{display:inline-block;transform:translate3d(0,105%,0);transition:transform .8s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * 55ms)}
+.mo .rise .lr>span{display:inline-block;transform:translate3d(0,100%,0);transition:transform .28s cubic-bezier(.2,.75,.15,1);transition-delay:calc(min(var(--i),8) * 28ms)}
 .mo .rise.in .lr>span{transform:none}
-.mo .bf{opacity:0;filter:blur(8px);transform:translate3d(0,8px,0);transition:opacity .8s ease,filter .8s ease,transform .8s ease;transition-delay:.2s}
-.mo .bf.in{opacity:1;filter:none;transform:none}
-.mo .st{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 70ms)}
+.mo .bf{opacity:0;transform:translate3d(0,8px,0);transition:opacity .26s ease,transform .28s cubic-bezier(.2,.75,.15,1);transition-delay:.06s}
+.mo .bf.in{opacity:1;transform:none}
+.mo .st{opacity:0;transform:translate3d(0,14px,0);transition:opacity .24s ease,transform .28s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 35ms)}
 .mo .st.in{opacity:1;transform:none}
-.mo .dcs .st{transform:translate3d(0,-40px,0)}
+.mo .dcs .st{transform:translate3d(0,-28px,0) rotate(var(--dr,0deg));transition:opacity .22s ease,transform .3s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 50ms)}
 .mo .dcs .st.in{transform:rotateX(var(--rx)) rotateY(var(--ry))}
-.mo svg.drawing .dl{transition:stroke-dashoffset 1.5s cubic-bezier(.4,.1,.2,1)}
+/* diagrams draw their own lines: the one move that is not transform or opacity, kept to 0.3 s */
+.mo svg.drawing .dl{transition:stroke-dashoffset .3s cubic-bezier(.4,.1,.2,1)}
 .mo svg.drawn .dl{stroke-dashoffset:0!important}
-.mo svg.drawing text{opacity:0;transition:opacity .6s ease .7s}
+.mo svg.drawing text{opacity:0;transition:opacity .2s ease .12s}
 .mo svg.drawn text{opacity:1}
-/* frame grow on hover */
+/* frame grows on hover */
 .tile{position:relative}
-.tile::after{content:"";position:absolute;inset:-5px;border:1px solid var(--fg);border-radius:calc(var(--r) + 4px);opacity:0;transform:scale(.97);transition:opacity .25s,transform .35s cubic-bezier(.2,.75,.15,1);pointer-events:none}
+.tile::after{content:"";position:absolute;inset:-5px;border:1px solid var(--fg);border-radius:calc(var(--r) + 4px);opacity:0;transform:scale(.97);transition:opacity .18s,transform .22s cubic-bezier(.2,.75,.15,1);pointer-events:none}
 .tile:hover::after{opacity:1;transform:none}
 .tile:hover{transform:translateY(-2px)}
-/* backdrop word */
+/* backdrop word behind page headers */
 [data-backdrop]{position:relative;overflow:hidden;isolation:isolate}
 .bdw{position:absolute;right:-2%;top:50%;margin-top:-.55em;font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);z-index:-1;pointer-events:none;will-change:transform;letter-spacing:-.02em}
 /* discipline cards become a drag strip on narrow screens */
 @media (max-width:900px){.dcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}.dcs .dc{flex:0 0 78%;scroll-snap-align:center;min-height:500px}}
 .dcs.dragging{cursor:grabbing;scroll-snap-type:none}
-@media (prefers-reduced-motion:reduce){.rprog{display:none}.tile:hover{transform:none}}
-@media print{.rprog,.bdw{display:none!important}}
-
-/* ---------- motion v2: bigger, clearer moves ---------- */
-.mo .st{transform:translate3d(0,46px,0) scale(.965);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 90ms)}
-.mo .dcs .st{transform:translate3d(0,-160px,0) rotate(var(--dr,0deg)) scale(.9);transition:opacity .5s ease,transform 1.05s cubic-bezier(.34,1.45,.5,1);transition-delay:calc(var(--i,0) * 140ms)}
-.mo .dcs .st.in{transform:rotateX(var(--rx)) rotateY(var(--ry))}
-.mo .rise .lr>span{transform:translate3d(0,110%,0) rotate(4deg);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * 70ms)}
-.mo .rise.in .lr>span{transform:none}
-.mo .bf{filter:blur(12px);transform:translate3d(0,14px,0) scale(.98);transition:opacity 1s ease,filter 1s ease,transform 1s ease;transition-delay:.25s}
+/* a line draws itself under each section heading */
 .dr{position:relative}
 .dline{position:absolute;left:0;right:0;bottom:-14px;height:1px;background:var(--fg);transform:scaleX(1);transform-origin:0 50%;pointer-events:none}
-.mo .dline{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.65,.05,.2,1) .2s}
+.mo .dline{transform:scaleX(0);transition:transform .3s cubic-bezier(.65,.05,.2,1) .08s}
 .mo .dr.in .dline{transform:scaleX(1)}
-.dc{transition:transform .35s cubic-bezier(.2,.75,.15,1),box-shadow .35s}
+.dc{transition:transform .25s cubic-bezier(.2,.75,.15,1)}
 .dc:hover{box-shadow:0 26px 60px rgb(0 0 0 / .16)}
 .mbtn[aria-pressed=false]{opacity:.55}
-/* calm motion: fades only, no movement (chosen with the switch, or by the system setting) */
-.mo-lite .st,.mo-lite .dcs .st,.mo-lite .bf,.mo-lite .rise .lr>span{transform:none!important;filter:none!important;transition:opacity .6s ease!important}
-.mo-lite .dline{transform:none;transition:none}
-@media (prefers-reduced-motion:reduce){.dc:hover{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.dc:hover{box-shadow:none}}
+html.mo-off .tile:hover{transform:none}
+@media print{.rprog,.bdw{display:none!important}}

@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -45,7 +44,7 @@
 <p class="lede">Shuttering area for columns, beams and slabs.</p><div class="keylines"><span class="lbl">Key lines</span><div>Column: 2 × (a + b) × h</div><div>Beam: (2D + b) × L, sides and soffit</div><div>Slab: the soffit area</div></div><section id="plain-F4.9"><h2><span class="no">01</span> In plain words</h2><p>Formwork is measured as the concrete surface it touches.</p><p>Count every face that needs a board.</p><h3>Why it matters</h3><p>Formwork is priced and planned per square metre.</p></section><section id="tech-F4.9"><h2><span class="no">02</span> The technical layer</h2><p><abbr class="g" tabindex="0" data-t="Column" data-d="Vertical member carrying load in compression" data-u="learn/architecture/41/">Column</abbr>: <strong>Af = 2 × (a + b) × h</strong>. <abbr class="g" tabindex="0" data-t="Beam" data-d="Horizontal member that carries load by bending" data-u="learn/architecture/41/">Beam</abbr>: <strong>Af = (2 × D + b) × L</strong> for two sides and the <abbr class="g" tabindex="0" data-t="Soffit" data-d="Underside of a beam, slab or overhang" data-u="learn/architecture/45/">soffit</abbr> (reduce D by the <abbr class="g" tabindex="0" data-t="Slab" data-d="Flat horizontal plate of concrete forming a floor or roof" data-u="learn/architecture/45/">slab</abbr> depth where the slab sits on it). Slab: <strong>Af = soffit area</strong>.</p><p><strong>Example:</strong> a 230 × 450 column, 3.0 m high: 2 × 0.68 × 3.0 = <strong>4.08 m²</strong>. A 230 × 450 beam, 4.0 m: (0.9 + 0.23) × 4.0 = <strong>4.52 m²</strong>.</p></section><section id="formula-F4.9"><h2><span class="no">03</span> The formula</h2><div class="eq">column: Af = 2 × (a + b) × h<br>beam: Af = (2 × D + b) × L<br>slab: Af = soffit area</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">Af</td><td>Formwork contact area</td><td>m²</td></tr><tr><td class="sym">a, b</td><td>Column sides (or beam width b)</td><td>m</td></tr><tr><td class="sym">h</td><td>Column height</td><td>m</td></tr><tr><td class="sym">D</td><td>Beam depth below slab</td><td>m</td></tr><tr><td class="sym">L</td><td>Beam length</td><td>m</td></tr></tbody></table></div><p>Formwork is measured on faces that touch concrete; slab-covered beam tops are excluded</p></section><section id="example-F4.9"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>Column 0.23 × 0.45 × 3.0: Af = 2 × 0.68 × 3.0 = <strong>4.08 m²</strong>.</li><li>Beam 0.23 wide, 0.30 below slab, 4 m: Af = (0.6 + 0.23) × 4 = <strong>3.32 m²</strong>.</li><li>10 columns 300 × 600 mm, height 3.2 m: each Af = 2 × (0.30 + 0.60) × 3.2 = 5.76 m²; total = 57.6 m².</li><li>6 beams 300 mm wide, 450 mm below the slab, clear <abbr class="g" tabindex="0" data-t="Span" data-d="Distance between supports" data-u="learn/architecture/42/">span</abbr> 5.0 m: each Af = (2 × 0.45 + 0.30) × 5.0 = 6.0 m²; total = 36.0 m².</li><li>Total for columns and beams = 57.6 + 36.0 = <strong>93.6 m²</strong>.</li></ol></div></section><section id="mistakes-F4.9"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Measuring the full beam depth including the slab thickness, so the slab zone is counted twice.</li><li>Forgetting slab edge formwork around the perimeter and openings.</li><li>Using the column centre-to-centre span for beams instead of the clear span between column faces.</li><li>Measuring the top surface of a slab, which needs no formwork.</li></ul></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>B. N. Dutta, Estimating and Costing in Civil Engineering: Theory and Practice, UBS Publishers (current edition) <span class="mut small">(print book)</span> <span class="tag k">Book</span></li><li>BIS, IS 1200 (all parts) Method of measurement of building and civil engineering works <span class="tag k">Standard</span></li><li>BIS, IS 456:2000 Plain and reinforced concrete: code of practice <span class="tag k">Standard</span></li><li>BIS, IS 2502:1963 Code of practice for bending and fixing of bars for concrete reinforcement <span class="tag k">Standard</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -55,15 +54,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

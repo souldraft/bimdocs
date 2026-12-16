@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -45,7 +44,7 @@
 <p class="lede">Checking whether a room will sound clear, with Sabine&#x27;s formula.</p><div class="keylines"><span class="lbl">Key lines</span><div>RT60 = 0.161 × V ÷ A</div><div>A = Σ(S × α), including people</div><div>Add absorption to shorten RT60</div></div><section id="plain-F3.9"><h2><span class="no">01</span> In plain words</h2><p>Big hard rooms ring for a long time.</p><p>Absorbent ceilings and people shorten the ring.</p><h3>Why it matters</h3><p>Classrooms and halls need clear speech.</p></section><section id="tech-F3.9"><h2><span class="no">02</span> The technical layer</h2><p><strong>RT60 = 0.161 × V ÷ A</strong>, where V is room volume (m³) and <strong>A = Σ(S × α)</strong> the total absorption (m²) of each surface area S times its coefficient α.</p><p><strong>Example:</strong> classroom 8 × 7 × 3.2 m: V = 179 m³, A = 21 with students: RT60 ≈ <strong>1.37 s</strong> (too long). An absorbent ceiling (α 0.7 on 56 m²) raises A to 59: RT60 ≈ <strong>0.49 s</strong> (good).</p></section><section id="formula-F3.9"><h2><span class="no">03</span> The formula</h2><div class="eq">RT60 = 0.161 × V ÷ A<br>A = Σ(S × α)</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">RT60</td><td>Time for sound to fall by 60 dB</td><td>s</td></tr><tr><td class="sym">0.161</td><td>Sabine constant (metric)</td><td>s/m</td></tr><tr><td class="sym">V</td><td>Room volume</td><td>m³</td></tr><tr><td class="sym">A</td><td>Total absorption</td><td>m² sabins</td></tr><tr><td class="sym">S</td><td>Area of each surface</td><td>m²</td></tr><tr><td class="sym">α</td><td>Alpha: absorption coefficient of that surface (0 to 1)</td><td><span class=mut>no unit</span></td></tr></tbody></table></div><p>A here is absorption, not area; α is absorption, not solar altitude</p></section><section id="example-F3.9"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>Classroom 8 × 7 × 3.2: V = 179 m³. Hard room plus 40 students: A = 21.</li><li>RT60 = 0.161 × 179 ÷ 21 = <strong>1.37 s</strong> (too long).</li><li>Ceiling α 0.7 on 56 m²: A = 59 → RT60 = <strong>0.49 s</strong> (good).</li><li>Lecture room 10 m × 8 m × 3.5 m: V = 280 m³, and 0.161 × 280 = 45.08.</li><li>Floor 80 m² × 0.02 = 1.6, <abbr class="g" tabindex="0" data-t="Plaster" data-d="Smooth finish coat on walls" data-u="learn/architecture/64/">plaster</abbr> ceiling 80 × 0.02 = 1.6, walls 126 m² × 0.03 = 3.78, 50 students × 0.45 = 22.5; A = 29.48 m².</li><li>RT60 = 45.08 ÷ 29.48 = <strong>1.53 s</strong>, too long for speech.</li><li>Change the ceiling to tiles with α 0.70: A = 29.48 − 1.6 + 56 = 83.88 m², so RT60 = 45.08 ÷ 83.88 = <strong>0.54 s</strong>, good for a lecture room.</li></ol></div></section><section id="mistakes-F3.9"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Forgetting the absorption of the audience and seats, which is often the largest single term.</li><li>Using absorption coefficients at the wrong frequency, so the hall is fine at 1,000 Hz but boomy at 125 Hz.</li><li>Putting all the absorption on the ceiling and leaving parallel hard side walls that create flutter echo.</li><li>Using Sabine for a very dead room such as a recording studio, where Eyring gives a more reliable answer.</li></ul></section><section id="check-F3.9"><h2><span class="no">06</span> Check before you use it</h2><div class="watch"><p><span class="chk">Check</span> Target reverberation times by room use are in IS 2526; check the current edition.</p></div></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>Steven V. Szokolay, Introduction to Architectural Science: The Basis of Sustainable Design, 3rd ed., Routledge, 2014 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li><li>CIBSE Guide A: Environmental Design, 8th ed., Chartered Institution of Building Services Engineers, 2015 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li><li>Norbert Lechner, Heating, Cooling, Lighting: Sustainable Design Methods for Architects, 4th ed., Wiley, 2014 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -55,15 +54,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

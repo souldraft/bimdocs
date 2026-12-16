@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -39,7 +38,7 @@
 <p class="lede">The detailing rules that let RCC frames bend without breaking.</p><div class="keylines"><span class="lbl">Key lines</span><div>Hooks bent 135° with an extension of 6d, at least 65 mm</div><div>Columns at least 300 mm; ΣMc ≥ 1.4 ΣMb at each joint</div><div>Standard: IS 13920:2016, required in Zones III, IV and V</div></div><section id="plain-15.3"><h2><span class="no">01</span> In plain words</h2><p>Good detailing makes a frame bend and stay standing in a big quake.</p><p><abbr class="g" tabindex="0" data-t="Column" data-d="Vertical member carrying load in compression" data-u="learn/architecture/41/">Columns</abbr> must stay stronger than the <abbr class="g" tabindex="0" data-t="Beam" data-d="Horizontal member that carries load by bending" data-u="learn/architecture/41/">beams</abbr> they hold.</p><h3>Why it matters</h3><p>Most quake damage in <abbr class="g" tabindex="0" data-t="RCC" data-d="Reinforced cement concrete" data-u="learn/architecture/65/">RCC</abbr> comes from poor detailing, not low strength.</p></section><section id="tech-15.3"><h2><span class="no">02</span> The technical layer</h2><p>Ties and stirrups end in <strong>135° hooks</strong> with extension <strong>max(6d, 65 mm)</strong>. Closer spacing is needed near beam ends and column ends. <strong>Strong column, weak beam:</strong> <strong>ΣMc ≥ 1.4 ΣMb</strong>, so beams yield first.</p><p><strong>Example:</strong> 8 mm ties need hook extensions of max(48, 65) = <strong>65 mm</strong>. If beams framing into a <abbr class="g" tabindex="0" data-t="Joint" data-d="Gap or connection between two parts" data-u="learn/architecture/52/">joint</abbr> have ΣMb = 300 kNm, the columns need <strong>ΣMc ≥ 420 kNm</strong>.</p></section><section id="formula-15.3"><h2><span class="no">03</span> The formula</h2><div class="eq">hook extension = max(6d, 65 mm)<br>ΣMc ≥ 1.4 ΣMb</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">d</td><td>Diameter of the stirrup or tie bar</td><td>mm</td></tr><tr><td class="sym">ΣMc</td><td>Sum of column moment capacities at a joint</td><td>kN·m</td></tr><tr><td class="sym">ΣMb</td><td>Sum of beam moment capacities at the joint</td><td>kN·m</td></tr></tbody></table></div><p>Strong column, weak beam: damage goes to the beams, which a building can survive, not to the columns, which it cannot.</p></section><section id="example-15.3"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>8 mm stirrup hook extension: 6 × 8 = 48 mm, less than 65 mm, so use <strong>65 mm</strong>.</li><li>At a joint, beams on both sides have 120 kN·m each: ΣMb = 240 kN·m, so the columns above and below must give ΣMc ≥ 1.4 × 240 = <strong>336 kN·m</strong>.</li><li>Our Hyderabad block is in Zone II, where IS 13920 is not compulsory; the same block in Chennai (Zone III) must follow it.</li><li>A 3.0 m clear height column 400 mm deep: confining length is the largest of 400 mm, 3,000 ÷ 6 = 500 mm and 450 mm, so 500 mm at each end.</li></ol></div></section><section id="mistakes-15.3"><h2><span class="no">05</span> Common mistakes</h2><ul><li>90° hooks on column ties.</li><li>Lapping column bars just above the floor <abbr class="g" tabindex="0" data-t="Slab" data-d="Flat horizontal plate of concrete forming a floor or roof" data-u="learn/architecture/45/">slab</abbr> in a seismic zone.</li><li>Strong beams and weak columns, often from deep architectural beams over slim columns.</li></ul></section><section id="check-15.3"><h2><span class="no">06</span> Check before you use it</h2><div class="watch"><p><span class="chk">Check</span> Spacing and confinement rules are in IS 13920:2016; check the current edition.</p></div></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>BIS, IS 1893 (Part 1):2016 Criteria for earthquake resistant design of structures <span class="tag k">Standard</span></li><li>BIS, IS 13920:2016 Ductile design and detailing of reinforced concrete structures subjected to seismic forces: code of practice <span class="tag k">Standard</span></li><li>Pankaj Agarwal and Manish Shrikhande, Earthquake Resistant Design of Structures, PHI Learning, 2006 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -49,15 +48,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

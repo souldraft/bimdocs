@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <link rel="preload" href="../../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex">
 </head>
 <body class="export">
@@ -40,7 +39,7 @@
 <p class="lede">Strength of one bolt in shear and of a fillet weld per millimetre.</p><div class="keylines"><span class="lbl">Key lines</span><div>Bolt shear per plane: Vdsb = fub Anb ÷ (√3 × 1.25)</div><div>Fillet weld throat = 0.7 × leg size</div><div>Weld design stress fwd = fu ÷ (√3 γmw)</div></div><section id="plain-14.4"><h2><span class="no">01</span> In plain words</h2><p>Bolts fail by shearing across their threads.</p><p>Welds fail along their thinnest section, the throat.</p><h3>Why it matters</h3><p>Connections are where most steel failures start.</p></section><section id="tech-14.4"><h2><span class="no">02</span> The technical layer</h2><p><strong>Vdsb = fub × Anb ÷ (√3 × γmb)</strong>, γmb = 1.25, with <strong>Anb</strong> the net tensile area through the threads. Fillet weld: <strong>throat = 0.7 × s</strong>, <strong>fwd = fu ÷ (√3 × γmw)</strong>, γmw = 1.25 for shop welds.</p><p><strong>Example:</strong> <abbr class="g" tabindex="0" data-t="M20" data-d="A concrete grade in Indian practice: characteristic 28-day cube strength of 20 N/mm². IS 456 sets M20 as the lowest grade for reinforced concrete.">M20</abbr> bolt, grade 4.6 (fub 400), Anb ≈ 245 mm²: Vdsb ≈ <strong>45 kN</strong> per shear plane. A 6 mm fillet on fu 410 steel: throat 4.2 mm, fwd ≈ 189 MPa, strength ≈ <strong>0.80 kN per mm</strong> of weld.</p></section><section id="formula-14.4"><h2><span class="no">03</span> The formula</h2><div class="eq">Vdsb = fub × Anb ÷ (√3 × γmb)<br>throat = 0.7 × s<br>fwd = fu ÷ (√3 × γmw)</div><div class="tbl"><table><thead><tr><th>Symbol</th><th>What it means</th><th>Unit</th></tr></thead><tbody><tr><td class="sym">fub</td><td>Ultimate strength of the bolt</td><td>N/mm²</td></tr><tr><td class="sym">Anb</td><td>Net tensile area of the bolt</td><td>mm²</td></tr><tr><td class="sym">γmb</td><td>Bolt factor, 1.25</td><td>no unit</td></tr><tr><td class="sym">s</td><td>Fillet weld size (leg)</td><td>mm</td></tr><tr><td class="sym">fwd</td><td>Design stress of the weld</td><td>N/mm²</td></tr><tr><td class="sym">γmw</td><td>1.25 shop, 1.5 site</td><td>no unit</td></tr></tbody></table></div><p>Grade 4.6 means fub = 400 N/mm² and a yield of 0.6 × 400 = 240 N/mm².</p></section><section id="example-14.4"><h2><span class="no">04</span> Examples</h2><div class="wex"><ol><li>M20 bolt, grade 4.6 (fub = 400 N/mm²), threads in the shear plane, Anb = 245 mm²: Vdsb = 400 ÷ 1.732 × 245 ÷ 1.25 = <strong>45.3 kN</strong> per shear plane.</li><li>A 200 kN brace end needs 200 ÷ 45.3 = 4.4, so <strong>5 bolts</strong> in single shear (<abbr class="g" tabindex="0" data-t="Bearing" data-d="Length of a beam or lintel resting on its support" data-u="learn/architecture/44/">bearing</abbr> still to check).</li><li>6 mm shop fillet weld, fu = 410 N/mm²: throat 4.2 mm, strength 410 ÷ (1.732 × 1.25) = 189 N/mm², so 4.2 × 189 = <strong>0.79 kN per mm</strong>. 200 kN needs about <strong>254 mm</strong> of weld.</li><li>Five M20 bolts at 2.5d = 50 mm pitch need a plate at least about 4 × 50 + 2 × 33 = 266 mm long.</li></ol></div></section><section id="mistakes-14.4"><h2><span class="no">05</span> Common mistakes</h2><ul><li>Using the shank area when the threads are in the shear plane.</li><li>Using the shop weld factor for a site weld.</li><li>Specifying a 10 mm fillet weld on an 8 mm plate.</li></ul></section><section id="check-14.4"><h2><span class="no">06</span> Check before you use it</h2><div class="watch"><p><span class="chk">Check</span> Field welds use a higher γmw, and bearing on the plate is also checked; see <abbr class="g" tabindex="0" data-t="IS 800" data-d="IS 800:2007, the Indian standard code of practice for general construction in steel.">IS 800</abbr>:2007 Section 10.</p></div></section></article><section class="art xcard"><h1>References</h1><ol class="reflist"><li>BIS, IS 800:2007 General construction in steel: code of practice <span class="tag k">Standard</span></li><li>BIS, SP 6 (Part 1):1964 Handbook for structural engineers: structural steel sections <span class="tag k">Standard</span></li><li>N. Subramanian, Design of Steel Structures, Oxford University Press, 2008 <span class="mut small">(print book)</span> <span class="tag k">Book</span></li></ol></section></main>
 
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -50,15 +49,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>

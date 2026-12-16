@@ -20,9 +20,8 @@
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=c7293f7d">
-<link rel="stylesheet" href="../../../assets/css/motion.css?v=c7293f7d">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=2b64f06d">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 
 </head>
 <body class="">
@@ -34,7 +33,7 @@
 <a class="ibtn sqo" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="Shiva on LinkedIn (opens a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a><a class="ibtn sqo" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="Shiva on GitHub (opens a new tab)" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
 <button class="sbtn" type="button" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
 <button class="ibtn" type="button" data-adjust aria-label="Reading settings: text size, line width, spacing, theme" title="Reading settings"><span class="aa">Aa</span></button><button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
-<button class="ibtn menu-btn" type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Contents: every series and chapter" title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></div></header>
 <main id="main" class="wrap" data-spot>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../learn/">Learn</a><span class="sep">/</span><a href="../../../learn/architecture/">Architecture</a><span class="sep">/</span><span>Sheet F1</span></nav>
@@ -52,13 +51,13 @@
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="wm" href="../../../">bimdocs</a><p>Architecture, structure, MEP and BIM, explained one card at a time. Plain English first, then the technical layer, with a diagram and sources on every page.</p>
 <div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div></div>
-<div><h5>Learn</h5><a href="../../../learn/architecture/">Architecture</a><a href="../../../learn/units/">Units and drawings</a><a href="../../../learn/calculations/">Calculations</a><a href="../../../bim/">BIM book</a><a href="../../../board/">Boards</a></div>
-<div><h5>Look up</h5><a href="../../../glossary/">Glossary</a><a href="../../../formulas/">Formulas and key numbers</a><a href="../../../references/">References</a><a href="../../../search/">Search</a></div>
-<div><h5>My learning</h5><a href="../../../me/">Saved and recent</a><a href="../../../me/#progress">Progress</a><a href="../../../new/">Latest additions</a></div>
-<div><h5>bimdocs</h5><a href="../../../start/">Start here</a><a href="../../../new/">What's new</a><a href="../../../about/">About</a><a href="../../../about/#mistakes">Report a mistake</a></div>
+<div><h2 class="fh">Learn</h2><a href="../../../learn/architecture/">Architecture</a><a href="../../../learn/units/">Units and drawings</a><a href="../../../learn/calculations/">Calculations</a><a href="../../../bim/">BIM book</a><a href="../../../board/">Boards</a></div>
+<div><h2 class="fh">Look up</h2><a href="../../../glossary/">Glossary</a><a href="../../../formulas/">Formulas and key numbers</a><a href="../../../references/">References</a><a href="../../../search/">Search</a></div>
+<div><h2 class="fh">My learning</h2><a href="../../../me/">Saved and recent</a><a href="../../../me/#progress">Progress</a><a href="../../../new/">Latest additions</a></div>
+<div><h2 class="fh">bimdocs</h2><a href="../../../start/">Start here</a><a href="../../../new/">What's new</a><a href="../../../about/">About</a><a href="../../../about/#mistakes">Report a mistake</a></div>
 </div><div class="wrap"><p class="note">Study notes, written to be checked. Values marked <span class="chk">Check</span> vary by code edition, city and project: confirm them against the current document before you use them on real work. © 2026 bimdocs.</p></div></footer>
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
-<input id="sq" type="search" placeholder="Search cards, chapters, terms and formulas" autocomplete="off" aria-label="Search">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
 <div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
 <div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
@@ -68,15 +67,19 @@
 <li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
 <li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
 <li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../assets/js/site.js?v=c7293f7d" defer></script>
-<script src="../../../assets/js/motion.js?v=c7293f7d" defer></script>
-<script src="../../../assets/js/adjust.js?v=c7293f7d" defer></script>
-<script src="../../../assets/js/calc.js?v=c7293f7d" defer></script>
+<script src="../../../assets/js/site.js?v=2b64f06d" defer></script>
+<script src="../../../assets/js/motion.js?v=2b64f06d" defer></script>
+<script src="../../../assets/js/adjust.js?v=2b64f06d" defer></script>
+<script src="../../../assets/js/nav.js?v=2b64f06d" defer></script>
+<script src="../../../assets/js/calc.js?v=2b64f06d" defer></script>
 
 </body>
 </html>
