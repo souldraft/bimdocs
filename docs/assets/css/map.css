@@ -159,7 +159,7 @@ html.mo-off .mw.glide{transition:none}
   .mzoom [data-fs]{display:none}
   .mprev{left:8px!important;right:8px;top:auto!important;bottom:64px;width:auto}
   .mjbar{bottom:60px}
-  .mhint{bottom:auto;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}
+  .mhint{bottom:66px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}
 }
 /* A1 PDF */
 @media print{

@@ -198,6 +198,6 @@ var xmn=$('[data-mmenu]');xmn&&xmn.addEventListener('click',function(e){e.stopPr
 /* ---- start */
 addEventListener('storage',function(e){if(e.key==='bd-learned')ticks()});
 ticks();if(!restore()){var v0=size();if(v0.w<760){var k0=clampK(.5);S.k=k0;S.x=6;S.y=mhH()+8;fitted=0;apply()}else fit()}
-(function(){var h=$('#mhint');if(!h)return;if(matchMedia('(pointer:coarse)').matches)h.textContent='Drag to move \u00b7 pinch to zoom \u00b7 tap a box to open it';if(size().w<760)h.style.top=(mhH()+8)+'px'})();
+(function(){var h=$('#mhint');if(!h)return;if(matchMedia('(pointer:coarse)').matches)h.textContent='Drag to move \u00b7 pinch to zoom \u00b7 tap a box to open it'})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden)ticks()});
 })();
