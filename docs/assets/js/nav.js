@@ -132,6 +132,12 @@ if(art){
   if(secs.length>1){rail=el('nav','rail');rail.setAttribute('aria-label','Sections');
     rail.innerHTML=secs.map(function(s,i){var n=secName(s,1);return '<a href="#'+s.id+'" data-i="'+i+'" aria-label="'+esc((n[0]?n[0]+' ':'')+n[1])+'"><i></i><span>'+esc((n[0]?n[0]+' ':'')+n[1])+'</span></a>'}).join('');
     B.appendChild(rail);rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();jump(secs[+a.dataset.i])})}
+  /* card pages number the sections you can see, so Plain mode reads 01, 02, 03 with no gaps where Technical sections are hidden */
+  var cardP=B.classList.contains('card-page');
+  function renum(){if(!cardP)return;var k=0;secs.forEach(function(s,i){var n=$(':scope > h2 .no',s);if(!n||getComputedStyle(s).display==='none')return;k++;var t=(k<10?'0':'')+k,nm=secName(s,1)[1];n.textContent=t;
+    var ra=rail&&$('a[data-i="'+i+'"]',rail);if(ra){ra.setAttribute('aria-label',t+' '+nm);var sp=$('span',ra);if(sp)sp.textContent=t+' '+nm}
+    var ta=$('.rp-toc a[data-i="'+i+'"] .no',pill);if(ta)ta.textContent=t})}
+  renum();try{new MutationObserver(renum).observe(H,{attributes:true,attributeFilter:['data-depth']})}catch(e){}
   /* section strip: the same rail for phones and tablets, a thin bar under the header with one segment per section that fills as you read.
      A tap opens the section list. */
   var strip=null,segs=[];
