@@ -2,7 +2,7 @@
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
-.rprog i{display:block;height:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+.rprog i{display:block;height:100%;background:rgb(var(--glow));transform-origin:0 50%;transform:scaleX(0)}
 .mo .rise .lr{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .mo .rise .lr>span{display:inline-block;transform:translate3d(0,100%,0);transition:transform .28s cubic-bezier(.2,.75,.15,1);transition-delay:calc(min(var(--i),8) * 28ms)}
 .mo .rise.in .lr>span{transform:none}
@@ -40,4 +40,4 @@
 @media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.dc:hover{box-shadow:none}}
 html.mo-off .tile:hover{transform:none}
 @media print{.rprog,.bdw{display:none!important}}
-.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}

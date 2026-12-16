@@ -895,11 +895,16 @@ html[data-theme=dark] .page-h[data-backdrop]::before{background:radial-gradient(
 .btn:not(.ghost):hover{opacity:1;box-shadow:0 10px 28px -10px rgb(var(--glow) / .75)}
 .btn.ghost:hover{box-shadow:0 8px 24px -14px rgb(var(--glow) / .7)}
 @media print{.page-h[data-backdrop]::before,.glow,.hx-stick::after{display:none}}
+/* diagrams: a calmer size on wide screens, and warm ink in dark mode to match the coffee page */
+@media (min-width:621px){.fig .sheet svg{max-height:380px}}
+html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{filter:invert(1) hue-rotate(180deg) sepia(.22)}
+/* calculators: the title in the same serif as every other page */
+.wrap[style*="820px"]>h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.02;letter-spacing:-.02em;margin-top:6px}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
-.rprog i{display:block;height:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+.rprog i{display:block;height:100%;background:rgb(var(--glow));transform-origin:0 50%;transform:scaleX(0)}
 .mo .rise .lr{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .mo .rise .lr>span{display:inline-block;transform:translate3d(0,100%,0);transition:transform .28s cubic-bezier(.2,.75,.15,1);transition-delay:calc(min(var(--i),8) * 28ms)}
 .mo .rise.in .lr>span{transform:none}
@@ -937,7 +942,7 @@ html[data-theme=dark] .page-h[data-backdrop]::before{background:radial-gradient(
 @media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.dc:hover{box-shadow:none}}
 html.mo-off .tile:hover{transform:none}
 @media print{.rprog,.bdw{display:none!important}}
-.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 
 /* ---------- navigation (nav.js): drawer, phone bar, reading pill, clause rail, breadcrumb pill, next card, flip cards, focus ---------- */
 /* every move is transform or opacity, 0.3 s or less */
