@@ -65,7 +65,7 @@ html.mo-off .mw.glide{transition:none}
 .mw[data-zl=near] .mb .md,.mw[data-zl=close] .mb .md{display:-webkit-box}
 .mw[data-zl=near] .mb b,.mw[data-zl=close] .mb b{-webkit-line-clamp:1}
 .mw[data-zl=far] .mb{border-width:3px}
-.mw[data-zl=far] .mb b{font-size:24px;line-height:1.1}
+.mw[data-zl=far] .mb b{font-size:32px;line-height:1.1}
 .mw[data-zl=far] .mb .mk,.mw[data-zl=far] .mlab,.mw[data-zl=far] .msh i{opacity:0}
 .mw[data-zl=far] .mzbig{opacity:1}
 .mw[data-zl=far] .msh b{font-size:40px}
@@ -159,7 +159,7 @@ html.mo-off .mw.glide{transition:none}
   .mzoom [data-fs]{display:none}
   .mprev{left:8px!important;right:8px;top:auto!important;bottom:64px;width:auto}
   .mjbar{bottom:60px}
-  .mhint{display:none}
+  .mhint{bottom:auto;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}
 }
 /* A1 PDF */
 @media print{
