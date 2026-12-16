@@ -267,11 +267,11 @@ abbr.g{text-decoration:underline dotted var(--mut2);text-underline-offset:3px;cu
 .az a:hover{background:var(--soft)}
 .filter{width:100%;max-width:420px;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;font:15px var(--sans);background:var(--bg);color:var(--fg);margin:0 0 18px}
 dl.gl{margin:0}
-dl.gl div{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--line)}
+dl.gl>div{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--line)}
 dl.gl dt{font-weight:600}
 dl.gl dd{margin:0}
 dl.gl dd .tech{color:var(--mut);font-size:14.5px;margin-top:4px}
-@media (max-width:700px){dl.gl div{grid-template-columns:1fr;gap:4px}}
+@media (max-width:700px){dl.gl>div{grid-template-columns:1fr;gap:4px}}
 .letter{font-family:var(--serif);font-size:40px;margin:30px 0 4px}
 .flist .f{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
 .flist .f .eqs{font-family:var(--mono);font-size:14px;line-height:1.75}
@@ -900,6 +900,12 @@ html[data-theme=dark] .page-h[data-backdrop]::before{background:radial-gradient(
 html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{filter:invert(1) hue-rotate(180deg) sepia(.22)}
 /* calculators: the title in the same serif as every other page */
 .wrap[style*="820px"]>h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.02;letter-spacing:-.02em;margin-top:6px}
+/* What's new: one rule under the heading, and lines short enough to read */
+.page-h+.news li:first-child,.page-h+ul.news>li:first-child{border-top:0}
+.news li>span,.news li>div{max-width:72ch}
+/* every heading block holds its own rule, and short pages do not jump sideways when the scrollbar comes and goes */
+.page-h{position:relative}
+html{scrollbar-gutter:stable}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
@@ -943,6 +949,7 @@ html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{fil
 html.mo-off .tile:hover{transform:none}
 @media print{.rprog,.bdw{display:none!important}}
 .bdw{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+@media (max-width:620px){.bdw{display:none}}
 
 /* ---------- navigation (nav.js): drawer, phone bar, reading pill, clause rail, breadcrumb pill, next card, flip cards, focus ---------- */
 /* every move is transform or opacity, 0.3 s or less */
