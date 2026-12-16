@@ -343,34 +343,35 @@ html.intro .ph,html.intro .se,html.intro .lb{animation:none}
 @media (max-width:760px){#blist{left:8px;right:8px;width:auto;top:64px}}
 
 /* phones: the list fills the screen under the header and the map is one tap away */
-#blist.page{left:0;right:0;top:56px;bottom:0;width:auto;border:0;border-radius:0;box-shadow:none;z-index:15}
-#blist.page .bl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px 10px}
-#blist.page .bl-t h2{font:400 32px/1 var(--serif);letter-spacing:-.01em;margin:0}
-#blist.page .bl-t p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+html.blpage #blist{left:0;right:0;top:56px;bottom:0;width:auto;border:0;border-radius:0;box-shadow:none;z-index:15}
+html.blpage #blist .bl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px 10px}
+html.blpage #blist .bl-t h2{font:400 32px/1 var(--serif);letter-spacing:-.01em;margin:0}
+html.blpage #blist .bl-t p{margin:6px 0 0;font-size:13px;color:var(--mut)}
 .bl-seg{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:999px;padding:3px}
 .bl-seg button{height:36px;min-width:56px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
 .bl-seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-#blist.page .bl-new:not([hidden]){display:flex;align-items:center;gap:6px;margin:0 16px 10px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px}
-#blist.page .bl-new a{flex:1;padding:8px 0;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35}
-#blist.page .bl-new b{font-weight:600;margin-right:4px}
-#blist.page .bl-nx{width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:10px}
-#blist.page #blx{display:none}
-#blist.page .bl-h{padding:0 16px 10px;border-bottom:1px solid var(--line)}
-#blist.page .bl-b{padding:0 16px calc(24px + var(--bb,0px))}
-#blist.page section{margin:0}
-#blist.page h3{position:sticky;top:0;z-index:1;margin:0;padding:14px 0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
-#blist.page h3 button{font-size:22px;line-height:1.15}
-#blist.page h3 .bn{font-size:28px;line-height:1;min-width:22px}
-#blist.page h4{margin:16px 0 0}
-#blist.page .bl-s{padding:12px 0;min-height:56px;grid-template-columns:76px 1fr}
-#blist.page .bl-s:hover{background:none}
-#blist.page .bl-s:active{background:var(--soft)}
-#blist.page .bl-tt{font-size:16px;font-weight:500}
-#blist.page .bl-c{font-size:13px}
-#blist.page .bl-m{display:grid;place-items:center;flex:none;width:44px;border:0;background:none;color:var(--mut);cursor:pointer}
-#blist.page .bl-m svg{width:20px;height:20px}
+html.blpage #blist .bl-new:not([hidden]){display:flex;align-items:center;gap:6px;margin:0 16px 10px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px}
+html.blpage #blist .bl-new a{flex:1;padding:8px 0;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35}
+html.blpage #blist .bl-new b{font-weight:600;margin-right:4px}
+html.blpage #blist .bl-nx{width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:10px}
+html.blpage #blist #blx{display:none}
+html.blpage #blist .bl-h{padding:0 16px 10px;border-bottom:1px solid var(--line)}
+html.blpage #blist .bl-b{padding:0 16px calc(24px + var(--bb,0px))}
+html.blpage #blist section{margin:0}
+html.blpage #blist h3{position:sticky;top:0;z-index:1;margin:0;padding:14px 0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+html.blpage #blist h3 button{font-size:22px;line-height:1.15}
+html.blpage #blist h3 .bn{font-size:28px;line-height:1;min-width:22px}
+html.blpage #blist h4{margin:16px 0 0}
+html.blpage #blist .bl-s{padding:12px 0;min-height:56px;grid-template-columns:76px 1fr}
+html.blpage #blist .bl-s:hover{background:none}
+html.blpage #blist .bl-s:active{background:var(--soft)}
+html.blpage #blist .bl-tt{font-size:16px;font-weight:500}
+html.blpage #blist .bl-c{font-size:13px}
+html.blpage #blist .bl-m{display:grid;place-items:center;flex:none;width:44px;border:0;background:none;color:var(--mut);cursor:pointer}
+html.blpage #blist .bl-m svg{width:20px;height:20px}
 html.blpage :is(#zc,#mm,#mmx,#path,#pathg,#crumb,#hint){display:none!important}
-@media (max-width:380px){#blist.page .bl-s{grid-template-columns:64px 1fr}#blist.page .bl-t h2{font-size:28px}.bl-seg button{min-width:50px;padding:0 11px}}
+html.blpage #blist{display:flex}
+@media (max-width:380px){html.blpage #blist .bl-s{grid-template-columns:64px 1fr}html.blpage #blist .bl-t h2{font-size:28px}.bl-seg button{min-width:50px;padding:0 11px}}
 
 
 #thb{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;flex:none;padding:0}

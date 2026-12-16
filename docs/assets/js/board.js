@@ -739,31 +739,8 @@ let listCtl = null;
   const PHONE = matchMedia('(max-width:640px)');
   const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'listb'; btn.textContent = 'List'; btn.setAttribute('aria-label', 'Show the board as a list'); btn.setAttribute('aria-expanded', 'false');
   zc.appendChild(btn);
-  const box = document.createElement('div'); box.id = 'blist'; box.hidden = true; box.setAttribute('aria-label', 'Board as a list');
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const pinIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
-  const sessions = Object.values(nodes).filter(n => n.kind === 'session').length;
-  const first = (() => { const p = PATH[0] && nodes[PATH[0][0]]; let n = p; while (n && n.kind !== 'series') n = n.parent; return n; })();
-  const surl = s => SER[s.n] && SER[s.n].u ? ROOTP + SER[s.n].u : '';
-  let h = `<div class="bl-top"><div class="bl-t"><h2>${esc(BD.title)}</h2><p>${DATA.length} phases · ${seriesCount} series · ${cardList.length} cards</p></div>
-<div class="bl-seg" role="group" aria-label="How to show the board"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="map" aria-pressed="false">Map</button></div></div>`;
-  if (first && surl(first)) h += `<p class="bl-new" hidden><a href="${esc(surl(first))}"><b>New here?</b> Start with ${esc(first.lab)}, ${esc(first.title)}</a><button type="button" class="bl-nx" aria-label="Hide this tip">&times;</button></p>`;
-  h += '<div class="bl-h"><input type="search" id="blq" placeholder="Filter series and cards" aria-label="Filter series and cards" autocomplete="off"><button type="button" id="blx" aria-label="Close the list">&times;</button></div><div class="bl-b">';
-  disc.kids.forEach(p => {
-    h += `<section data-k="${p.id}"><h3><button type="button" data-go="${p.id}"><span class="bn">${p.n}</span><span class="bt">${esc(p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</button></h3>`;
-    p.kids.forEach(s => {
-      h += `<h4>${esc(s.title)}</h4><ul>`;
-      s.kids.forEach(b => {
-        const words = (b.title + ' ' + b.lab + ' ' + b.kids.map(c => c.title).join(' ')).toLowerCase(), u = surl(b);
-        const meta = b.soon ? 'Coming soon' : `${b.kids.length} cards<span class="bl-rd" data-s="${b.id}"></span>`;
-        h += `<li data-w="${esc(words)}"><${u ? `a href="${esc(u)}"` : 'span'} class="bl-s" data-go="${b.id}"><span class="bl-n">${esc(b.lab || b.n)}</span><span class="bl-tt">${esc(b.title)}</span><span class="bl-c">${meta}</span></${u ? 'a' : 'span'}>`
-          + `<button type="button" class="bl-m" data-go="${b.id}" aria-label="Show ${esc(b.lab)} on the map" title="Show on the map">${pinIco}</button></li>`;
-      });
-      h += '</ul>';
-    });
-    h += '</section>';
-  });
-  box.innerHTML = h + '<p class="bl-none" hidden>No series or card has that in its name.</p></div>'; document.body.appendChild(box);
+  const box = $('#blist'); if (!box) return;
+  html.classList.remove('bllite', 'blpage');   // the light list had the page until now: this script takes it over
   const q = box.querySelector('#blq'), seg = box.querySelectorAll('.bl-seg button'), tip = box.querySelector('.bl-new');
   const pref = v => { try { if (v) localStorage.setItem('bd-bview', v); return localStorage.getItem('bd-bview') || ''; } catch (e) { return ''; } };
   const progress = () => {   // how many cards of each series you have read, from this device only
@@ -804,11 +781,13 @@ let listCtl = null;
   ['#fit', '#next', '#prev', '#bname', '#pathg'].forEach(s => { const e = $(s); e && e.addEventListener('click', leave); });
   listCtl = {
     leave,
+    go(id) { open(false); flyTo(id, 0.04); },
     first: () => PHONE.matches && pref('') !== 'map',
     boot(restored) { if (PHONE.matches && !restored && pref('') !== 'map') open(true, true); },
     change() { if (asPage && !PHONE.matches) open(false); }
   };
   PHONE.addEventListener && PHONE.addEventListener('change', () => listCtl.change());
+  window.bdListLeave = leave;
   addEventListener('pageshow', e => { if (e.persisted && !box.hidden) progress(); });
 })();
 
@@ -856,6 +835,8 @@ function boot() {
   } else { setView(...v); try { history.replaceState({ bd: 1, id: '', page: '', v: v, d: 0 }, ''); } catch (e) {} }
   showStep(); draw();
   listCtl && listCtl.boot(restored);
+  const I = window.bdBoardIntent; window.bdBoardIntent = null;   // what was tapped on the light list before the map had loaded
+  if (I && listCtl) { if (I.go && nodes[I.go]) listCtl.go(I.go); else if (I.search) { listCtl.leave(); const sq = $('#q'); sq && sq.focus(); } }
 }
 addEventListener('resize', () => {
   if (vw() < 2 || vh() < 2) return;
