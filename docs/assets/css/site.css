@@ -875,6 +875,7 @@ html.tb-s .top::before{opacity:1}
 .oncard span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:4px}
 .oncard a{color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
 .oncard a:hover,.oncard a:focus-visible{border-bottom-color:var(--fg)}
+.page-h+.oncard{border-top:0;margin-top:-18px}
 html[data-depth=plain] .card-page .oncard a:is([href="#tech"],[href="#formula"],[href="#check"],[href="#mistakes"]){display:none}
 .pint{max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (min-width:900px){.lk-grid{grid-template-columns:repeat(3,1fr)}}
@@ -911,6 +912,7 @@ html[data-depth=plain] .card-page .oncard a:is([href="#tech"],[href="#formula"],
 /* a line draws itself under each section heading */
 .dr{position:relative}
 .dline{position:absolute;left:0;right:0;bottom:-14px;height:1px;background:var(--fg);transform:scaleX(1);transform-origin:0 50%;pointer-events:none}
+.page-h .dline{bottom:-1px}
 .mo .dline{transform:scaleX(0);transition:transform .3s cubic-bezier(.65,.05,.2,1) .08s}
 .mo .dr.in .dline{transform:scaleX(1)}
 .dc{transition:transform .25s cubic-bezier(.2,.75,.15,1)}

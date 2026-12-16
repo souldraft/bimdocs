@@ -52,7 +52,7 @@ vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingC
   if(pad){fitted=0;S.x-=dx;S.y-=dy;apply()}else{zoomAt(S.k*Math.exp(-dy*(e.ctrlKey?.012:.0016)),e.clientX-r.left,e.clientY-r.top)}hint()},{passive:false});
 vp.addEventListener('dblclick',function(e){if(e.target.closest('.mb'))return;var r=vp.getBoundingClientRect();zoomAt(S.k*1.8,e.clientX-r.left,e.clientY-r.top,1)});
 /* ---- keyboard */
-shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;var v=size(),st=80;
+shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea')&&e.key!=='Escape')return;var v=size(),st=80;
   if(e.key==='+'||e.key==='='){zoomAt(S.k*1.25,v.w/2,v.h/2,1)}else if(e.key==='-'||e.key==='_'){zoomAt(S.k/1.25,v.w/2,v.h/2,1)}
   else if(e.key==='f'||e.key==='F'){fit(1)}else if(e.key==='0'){zoomAt(1,v.w/2,v.h/2,1)}
   else if(e.key==='ArrowLeft'){S.x+=st;apply(1)}else if(e.key==='ArrowRight'){S.x-=st;apply(1)}else if(e.key==='ArrowUp'){S.y+=st;apply(1)}else if(e.key==='ArrowDown'){S.y-=st;apply(1)}
