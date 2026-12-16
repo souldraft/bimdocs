@@ -319,21 +319,59 @@ html.reading.wide #mmx,html.reading:not(.wide) #mmx,html:not(.wide).near #mmx{di
 #page .related li span{display:block;margin-bottom:3px}
 #page .related a{display:block;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;max-width:100%}
 html.intro .ph,html.intro .se,html.intro .lb{animation:none}
-/* list view of the board */
+/* list view of the board: a panel beside the map on wide screens, the main view on phones */
 #zc button#listb{font-size:12px;font-weight:500}#zc button#listb.on{background:var(--fg);color:var(--bg)}
 #blist{position:fixed;left:72px;bottom:88px;top:76px;width:min(420px,calc(100vw - 88px));z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
 #blist[hidden]{display:none}
+#blist .bl-top,#blist .bl-new,#blist .bl-m{display:none}
 #blist .bl-h{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
-#blist input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:var(--bg);color:var(--fg)}
+#blist input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--fg)}
 #blist #blx{border:0;background:none;font-size:22px;width:36px;cursor:pointer;color:var(--fg)}
-#blist .bl-b{overflow:auto;padding:4px 14px 18px}
-#blist h3{margin:16px 0 4px}#blist h3 button{border:0;background:none;padding:0;font:400 20px var(--serif);color:var(--fg);cursor:pointer;text-align:left}
-#blist h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+#blist .bl-b{overflow:auto;overscroll-behavior:contain;padding:4px 14px 18px}
+#blist h3{margin:16px 0 4px}
+#blist h3 button{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;border:0;background:none;padding:0;font:400 20px var(--serif);color:var(--fg);cursor:pointer;text-align:left;width:100%}
+#blist h3 small{grid-column:2;font:400 12.5px/1.35 Inter,sans-serif;color:var(--mut);margin-top:2px}
+#blist h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
 #blist ul{list-style:none;margin:0;padding:0}
-#blist li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;font:inherit;font-size:14.5px;color:var(--fg);cursor:pointer}
-#blist li button:hover{background:var(--soft)}
-#blist li span{font:500 11px var(--mono);color:var(--mut);margin-right:8px}#blist li i{font-style:normal;color:var(--mut);font-size:12.5px}
-@media (max-width:620px){#blist{left:8px;right:8px;width:auto;top:64px;bottom:80px}}
+#blist li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+#blist .bl-s{flex:1;min-width:0;display:grid;grid-template-columns:72px 1fr;column-gap:8px;align-items:baseline;padding:9px 2px;color:var(--fg);text-decoration:none;cursor:pointer}
+#blist .bl-s:hover{background:var(--soft)}
+#blist .bl-n{font:500 11px var(--mono);color:var(--mut);letter-spacing:.02em}
+#blist .bl-tt{font-size:14.5px;line-height:1.35}
+#blist .bl-c{grid-column:2;font-size:12.5px;color:var(--mut);margin-top:1px}
+#blist .bl-none{color:var(--mut);font-size:14px;margin:18px 0}
+@media (max-width:760px){#blist{left:8px;right:8px;width:auto;top:64px}}
+
+/* phones: the list fills the screen under the header and the map is one tap away */
+#blist.page{left:0;right:0;top:56px;bottom:0;width:auto;border:0;border-radius:0;box-shadow:none;z-index:15}
+#blist.page .bl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px 10px}
+#blist.page .bl-t h2{font:400 32px/1 var(--serif);letter-spacing:-.01em;margin:0}
+#blist.page .bl-t p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.bl-seg{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.bl-seg button{height:36px;min-width:56px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
+.bl-seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#blist.page .bl-new:not([hidden]){display:flex;align-items:center;gap:6px;margin:0 16px 10px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px}
+#blist.page .bl-new a{flex:1;padding:8px 0;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35}
+#blist.page .bl-new b{font-weight:600;margin-right:4px}
+#blist.page .bl-nx{width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:10px}
+#blist.page #blx{display:none}
+#blist.page .bl-h{padding:0 16px 10px;border-bottom:1px solid var(--line)}
+#blist.page .bl-b{padding:0 16px calc(24px + var(--bb,0px))}
+#blist.page section{margin:0}
+#blist.page h3{position:sticky;top:0;z-index:1;margin:0;padding:14px 0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+#blist.page h3 button{font-size:22px;line-height:1.15}
+#blist.page h3 .bn{font-size:28px;line-height:1;min-width:22px}
+#blist.page h4{margin:16px 0 0}
+#blist.page .bl-s{padding:12px 0;min-height:56px;grid-template-columns:76px 1fr}
+#blist.page .bl-s:hover{background:none}
+#blist.page .bl-s:active{background:var(--soft)}
+#blist.page .bl-tt{font-size:16px;font-weight:500}
+#blist.page .bl-c{font-size:13px}
+#blist.page .bl-m{display:grid;place-items:center;flex:none;width:44px;border:0;background:none;color:var(--mut);cursor:pointer}
+#blist.page .bl-m svg{width:20px;height:20px}
+html.blpage :is(#zc,#mm,#mmx,#path,#pathg,#crumb,#hint){display:none!important}
+@media (max-width:380px){#blist.page .bl-s{grid-template-columns:64px 1fr}#blist.page .bl-t h2{font-size:28px}.bl-seg button{min-width:50px;padding:0 11px}}
+
 
 #thb{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;flex:none;padding:0}
 #thb:hover{background:var(--soft)}
@@ -385,3 +423,26 @@ html.nomm #mmx{bottom:88px}html.nopath.nomm #mmx{bottom:64px}
 .cd>.sk .nm{font-size:max(34px,calc(14px * var(--kz,1)))}
 .wide .cd>.sk .no{font-size:max(17px,calc(10px * var(--kz,1)))}
 .wide .cd>.sk .nm{font-size:max(46px,calc(14px * var(--kz,1)))}
+
+/* phone bar on the boards: the map's controls sit above it, and it steps aside while a card is open */
+#dbt{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;flex:none;padding:0}
+#dbt:hover{background:var(--soft)}
+#dbt svg{width:17px;height:17px}
+#dbt[aria-expanded=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.board .lr .nn{white-space:nowrap}
+@media(max-width:640px){.ld small{font-size:.46em}}
+@media(max-width:760px){
+ #dbt{display:none}
+ html.has-bbar{--bb:calc(60px + env(safe-area-inset-bottom))}
+ html.has-bbar #path,html.has-bbar #pathg{bottom:calc(var(--bb) + 10px)}
+ html.has-bbar #zc,html.has-bbar #mm{bottom:calc(var(--bb) + 76px)}
+ html.has-bbar #mmx{bottom:calc(var(--bb) + 76px + var(--mmh,56px) - 30px)}
+ html.has-bbar.nomm #mmx{bottom:calc(var(--bb) + 76px)}
+ html.has-bbar.nopath #zc,html.has-bbar.nopath #mm{bottom:calc(var(--bb) + 12px)}
+ html.has-bbar.nopath #mmx{bottom:calc(var(--bb) + 12px + var(--mmh,56px) - 30px)}
+ html.has-bbar.nopath.nomm #mmx{bottom:calc(var(--bb) + 12px)}
+ html.has-bbar .board .toast,html.has-bbar body.board .toast{bottom:calc(var(--bb) + 16px)}
+ html.has-bbar #blist:not(.page){bottom:calc(var(--bb) + 12px)}
+ html.reading .bbar,html.focus .bbar{display:none}
+ html.has-bbar body.board{padding-bottom:0}
+}

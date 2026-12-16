@@ -814,7 +814,7 @@ html.drw-open .drw{opacity:1;transform:none}
 .drw-veil{position:fixed;left:0;right:0;bottom:0;top:60px;z-index:38;background:rgb(0 0 0 / .18);opacity:0;pointer-events:none;transition:opacity .22s ease}
 html.drw-open .drw-veil{opacity:1;pointer-events:auto}
 body:not(.board) main,.foot{transition:transform .28s cubic-bezier(.2,.75,.15,1)}
-html.drw-open main,html.drw-open .foot{transform:translate3d(0,min(var(--dh,0px),45vh),0)}
+html.drw-open body:not(.board) main,html.drw-open .foot{transform:translate3d(0,min(var(--dh,0px),45vh),0)}
 
 /* phone bar */
 .bbar{display:none}
@@ -940,3 +940,23 @@ html.mo-off ::view-transition-group(*),html.mo-off ::view-transition-old(*),html
 html.drw-open :is(.rpw,.nxc,.rail,.cpill){opacity:0!important;pointer-events:none!important}
 /* plain mode: the section list and rail drop the sections that are folded away */
 html[data-depth=plain] :is(.rp-toc,.rail) a[href="#tech"],html[data-depth=plain] .card-page :is(.rp-toc,.rail) a:is([href="#formula"],[href="#check"],[href="#mistakes"]){display:none}
+
+/* section strip (phones and tablets): one segment per section under the header, each fills as you read it; a tap opens the section list */
+.srail{display:none}
+@media (max-width:1099px){
+  .srail{position:absolute;left:0;right:0;top:100%;display:flex;gap:3px;height:18px;padding:0 10px;margin:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .srail.on{opacity:1;pointer-events:auto}
+  .srail span{flex:1;position:relative;height:3px;margin-top:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+  .srail span.on{background:color-mix(in srgb,var(--fg) 30%,var(--line2))}
+  .srail i{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+  .srail:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+  html.has-srail .rprog{display:none}
+}
+html.drw-open .srail,html.focus .srail{opacity:0!important;pointer-events:none!important}
+html[data-depth=plain] .srail span[data-h=tech],html[data-depth=plain] .card-page .srail span:is([data-h=formula],[data-h=check],[data-h=mistakes]){display:none}
+@media print{.srail{display:none!important}}
+
+/* page drop where the browser has no view transitions: a short fade in on arrival, a quicker fade out on leaving */
+html.pd main,html.pd .foot{animation:pd-in .26s cubic-bezier(.2,.75,.15,1) backwards}
+@keyframes pd-in{from{opacity:0;transform:translate3d(0,-12px,0)}}
+html.pd-out main,html.pd-out .foot{opacity:0;transform:translate3d(0,6px,0);transition:opacity .13s ease,transform .13s ease}

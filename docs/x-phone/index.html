@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>phone check</title>
+<style>body{margin:0;font:13px sans-serif;background:#ddd}.row{display:flex;gap:14px;padding:10px;align-items:flex-start}.f{display:flex;flex-direction:column;gap:4px}iframe{border:1px solid #888;background:#fff}</style></head>
+<body><div class="row" id="r"></div><script>
+var u=new URLSearchParams(location.search).get('u')||'/',r=document.getElementById('r');
+[390,360].forEach(function(w){var d=document.createElement('div');d.className='f';d.innerHTML='<b>'+w+' px</b><iframe width="'+w+'" height="780" src="'+u+'"></iframe>';r.appendChild(d)});
+</script></body></html>

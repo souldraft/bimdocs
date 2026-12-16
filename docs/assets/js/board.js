@@ -22,7 +22,7 @@ const SW = 2 * SP + SCOLS * TW + (SCOLS - 1) * SG, PW = 2 * SW + SEG + 2 * PP;
 const PCOLS = 3;
 const SPAN = PCOLS * (PW + PG);                       // whole width of the course, in world units
 const PH = clamp(Math.round(96 * SPAN / Math.max(320, innerWidth)), 2400, 16000); // room for a phase's title at overview
-const TOPM = Math.round(30 * SPAN / Math.max(320, innerWidth));                   // room above the phases for the course title
+const TOPM = Math.round((WIDE ? 30 : 118) * SPAN / Math.max(320, innerWidth));                   // room above the phases for the course title
 const nodes = {};
 const disc = { id: 'arch', kind: 'disc', title: BD.title, kids: [] };
 nodes.arch = disc;
@@ -310,7 +310,7 @@ function draw() {
       // every series tile keeps its name at its top left at every zoom: number only when the tile is tiny,
       // number and name in small type when it is small, the full label with card titles when there is room
       const tiny = sw < (WIDE ? 115 : 85);
-      o = ramp(sw, 11, 16) * lo; k = 1;
+      o = ramp(sw, 18, 24) * lo; k = 1;
       if (o < 0.01 || sx > W || sy > Hh || sx + sw < 0 || sy + n.h * z < 0) { l.e.style.visibility = 'hidden'; continue; }
       const pad = tiny ? clamp(sw * 0.08, 2, 7) : Math.max(8, sw * 0.05), fs = tiny ? clamp(sw * 0.16, 9, 12) : clamp(sw * 0.1, 12, 22);
       l.e.classList.toggle('tiny', tiny); l.e.classList.toggle('min', sw < 36);
@@ -450,7 +450,7 @@ $('#next').onclick = () => { hideHint(); next(); };
   g.id = 'pathg'; g.textContent = 'Guide'; g.setAttribute('aria-label', 'Show the guide bar');
   pb.appendChild(x); document.body.appendChild(g);
   const setP = off => { document.documentElement.classList.toggle('nopath', off); try { sessionStorage.setItem('bd-nopath', off ? '1' : ''); } catch (e) {} };
-  try { if (sessionStorage.getItem('bd-nopath')) setP(true); } catch (e) {}
+  try { const v = sessionStorage.getItem('bd-nopath'); if (v || (v === null && innerWidth <= 640)) setP(true); } catch (e) {}
   x.onclick = () => setP(true); g.onclick = () => setP(false); }
 $('#prev').onclick = () => go(step - 1);
 
@@ -469,7 +469,7 @@ q.addEventListener('input', () => {
   hits = v.length < 2 ? [] : IDX.filter(x => x.s.includes(v)).sort((a, b) => (b.n.full ? 1 : 0) - (a.n.full ? 1 : 0)).slice(0, 8);
   renderRes();
 });
-const pick = i => { const h = hits[i]; if (!h) return; hits = []; renderRes(); q.blur(); flyTo(h.n.id); };
+const pick = i => { const h = hits[i]; if (!h) return; hits = []; renderRes(); q.blur(); flyTo(h.n.id); listCtl && listCtl.leave(); };
 q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); renderRes(); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); renderRes(); e.preventDefault(); }
@@ -730,39 +730,84 @@ stage.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault()
 $('#zin').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] / k / 2, y: v[1] - vh() / z / k / 2, w: v[2] / k, h: vh() / z / k }, 0); };
 $('#zout').onclick = () => { const v = viewNow(), k = 3; flyTo({ x: v[0] - v[2] * k / 2, y: v[1] - vh() / z * k / 2, w: v[2] * k, h: vh() / z * k }, 0); };
 $('#fit').onclick = () => flyTo('arch', 0.02);
-/* list view: the same board as a plain outline, with a filter box. One click flies to the series on the map */
+/* list view: the same board as a plain outline, with a filter box.
+   On a phone it is the main view: phases, sessions and series as readable rows, with the map one tap away.
+   On a wider screen it is a panel beside the map, and a row flies to that series on the map. */
+let listCtl = null;
 (() => {
   const zc = $('#zc'); if (!zc) return;
+  const PHONE = matchMedia('(max-width:640px)');
   const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'listb'; btn.textContent = 'List'; btn.setAttribute('aria-label', 'Show the board as a list'); btn.setAttribute('aria-expanded', 'false');
   zc.appendChild(btn);
-  const box = document.createElement('div'); box.id = 'blist'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Board as a list');
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  let h = '<div class="bl-h"><input type="search" id="blq" placeholder="Filter series and cards" aria-label="Filter series and cards" autocomplete="off"><button type="button" id="blx" aria-label="Close the list">&times;</button></div><div class="bl-b">';
+  const box = document.createElement('div'); box.id = 'blist'; box.hidden = true; box.setAttribute('aria-label', 'Board as a list');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const pinIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
+  const sessions = Object.values(nodes).filter(n => n.kind === 'session').length;
+  const first = (() => { const p = PATH[0] && nodes[PATH[0][0]]; let n = p; while (n && n.kind !== 'series') n = n.parent; return n; })();
+  const surl = s => SER[s.n] && SER[s.n].u ? ROOTP + SER[s.n].u : '';
+  let h = `<div class="bl-top"><div class="bl-t"><h2>${esc(BD.title)}</h2><p>${DATA.length} phases · ${seriesCount} series · ${cardList.length} cards</p></div>
+<div class="bl-seg" role="group" aria-label="How to show the board"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="map" aria-pressed="false">Map</button></div></div>`;
+  if (first && surl(first)) h += `<p class="bl-new" hidden><a href="${esc(surl(first))}"><b>New here?</b> Start with ${esc(first.lab)}, ${esc(first.title)}</a><button type="button" class="bl-nx" aria-label="Hide this tip">&times;</button></p>`;
+  h += '<div class="bl-h"><input type="search" id="blq" placeholder="Filter series and cards" aria-label="Filter series and cards" autocomplete="off"><button type="button" id="blx" aria-label="Close the list">&times;</button></div><div class="bl-b">';
   disc.kids.forEach(p => {
-    h += `<section data-k="${p.id}"><h3><button type="button" data-go="${p.id}">${p.n}. ${esc(p.title)}</button></h3>`;
+    h += `<section data-k="${p.id}"><h3><button type="button" data-go="${p.id}"><span class="bn">${p.n}</span><span class="bt">${esc(p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</button></h3>`;
     p.kids.forEach(s => {
       h += `<h4>${esc(s.title)}</h4><ul>`;
       s.kids.forEach(b => {
-        const words = (b.title + ' ' + b.kids.map(c => c.title).join(' ')).toLowerCase();
-        h += `<li data-w="${esc(words)}"><button type="button" data-go="${b.id}"><span>${esc(b.lab || b.n)}</span>${esc(b.title)}${b.soon ? ' <i>soon</i>' : ` <i>${b.kids.length} cards</i>`}</button></li>`;
+        const words = (b.title + ' ' + b.lab + ' ' + b.kids.map(c => c.title).join(' ')).toLowerCase(), u = surl(b);
+        const meta = b.soon ? 'Coming soon' : `${b.kids.length} cards<span class="bl-rd" data-s="${b.id}"></span>`;
+        h += `<li data-w="${esc(words)}"><${u ? `a href="${esc(u)}"` : 'span'} class="bl-s" data-go="${b.id}"><span class="bl-n">${esc(b.lab || b.n)}</span><span class="bl-tt">${esc(b.title)}</span><span class="bl-c">${meta}</span></${u ? 'a' : 'span'}>`
+          + `<button type="button" class="bl-m" data-go="${b.id}" aria-label="Show ${esc(b.lab)} on the map" title="Show on the map">${pinIco}</button></li>`;
       });
       h += '</ul>';
     });
     h += '</section>';
   });
-  box.innerHTML = h + '</div>'; document.body.appendChild(box);
-  const q = box.querySelector('#blq');
-  const open = v => { box.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.classList.toggle('on', v); if (v) setTimeout(() => q.focus(), 30); };
-  btn.onclick = () => open(box.hidden);
+  box.innerHTML = h + '<p class="bl-none" hidden>No series or card has that in its name.</p></div>'; document.body.appendChild(box);
+  const q = box.querySelector('#blq'), seg = box.querySelectorAll('.bl-seg button'), tip = box.querySelector('.bl-new');
+  const pref = v => { try { if (v) localStorage.setItem('bd-bview', v); return localStorage.getItem('bd-bview') || ''; } catch (e) { return ''; } };
+  const progress = () => {   // how many cards of each series you have read, from this device only
+    const Rd = load('bd-read', {}), Ln = load('bd-learned', {});
+    box.querySelectorAll('.bl-rd').forEach(e => { const s = nodes[e.dataset.s], n = s ? s.kids.filter(c => c.full && (Rd[c.full.i] || Ln[c.full.i])).length : 0; e.textContent = n ? ` · ${n} read` : ''; });
+  };
+  let asPage = false;
+  // page: the list fills the screen under the header (phones). Panel: it opens beside the map (wider screens)
+  const open = (v, page) => {
+    asPage = !!(v && page); box.hidden = !v; html.classList.toggle('blpage', asPage); box.classList.toggle('page', asPage);
+    btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.classList.toggle('on', v && !asPage);
+    seg.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (asPage ? 'list' : 'map') ? 'true' : 'false'));
+    if (asPage) box.setAttribute('role', 'region'); else box.setAttribute('role', 'dialog');
+    if (v) { progress(); if (tip) { let x = ''; try { x = localStorage.getItem('bd-tipx') || ''; } catch (e) {} tip.hidden = !!x || !!lastCard; } }
+    if (v && !asPage) setTimeout(() => q.focus(), 30);
+  };
+  const toMap = () => { if (asPage) pref('map'); open(false); };
+  btn.onclick = () => { if (PHONE.matches) { pref('list'); open(true, true); } else open(box.hidden); };
   box.querySelector('#blx').onclick = () => open(false);
-  box.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; open(false); flyTo(g.dataset.go, 0.04); });
-  box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); open(false); btn.focus(); } });
+  seg.forEach(b => b.onclick = () => { if (b.dataset.v === 'map') { toMap(); flyTo('arch', 0.02); } else { pref('list'); open(true, true); } });
+  tip && tip.querySelector('.bl-nx').addEventListener('click', () => { tip.hidden = true; try { localStorage.setItem('bd-tipx', '1'); } catch (e) {} });
+  box.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (!g) return;
+    if (asPage && g.tagName === 'A') return;          // on a phone, a series row opens that series as a readable page
+    e.preventDefault(); open(false); flyTo(g.dataset.go, 0.04);
+  });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !asPage) { e.stopPropagation(); open(false); btn.focus(); } });
   q.addEventListener('input', () => {
     const v = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     box.querySelectorAll('li').forEach(li => { li.hidden = v.length && !v.every(w => li.dataset.w.indexOf(w) >= 0); });
     box.querySelectorAll('ul').forEach(ul => { const any = [...ul.children].some(li => !li.hidden); ul.hidden = !any; ul.previousElementSibling.hidden = !any; });
-    box.querySelectorAll('section').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('li')].some(li => !li.hidden); });
+    let anyS = false; box.querySelectorAll('section').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('li')].some(li => !li.hidden); anyS = anyS || !sec.hidden; });
+    box.querySelector('.bl-none').hidden = anyS;
   });
+  // leave the list when something else moves the map: a search pick, the guide, the Map button
+  const leave = () => { if (asPage) open(false); };
+  ['#fit', '#next', '#prev', '#bname', '#pathg'].forEach(s => { const e = $(s); e && e.addEventListener('click', leave); });
+  listCtl = {
+    leave,
+    boot(restored) { if (PHONE.matches && !restored && pref('') !== 'map') open(true, true); },
+    change() { if (asPage && !PHONE.matches) open(false); }
+  };
+  PHONE.addEventListener && PHONE.addEventListener('change', () => listCtl.change());
+  addEventListener('pageshow', e => { if (e.persisted && !box.hidden) progress(); });
 })();
 
 $('#bname').onclick = () => flyTo('arch', 0.02);
@@ -792,12 +837,13 @@ function boot() {
   const okV = x => x && Array.isArray(x) && x.length === 3 && x.every(isFinite) && x[2] > 0 && x[2] <= v[2] * 2.5 && x[2] >= WB.w / 400
     && x[0] >= -WB.w * 0.1 && x[0] <= WB.w * 1.1 && x[1] >= -WB.h * 0.1 && x[1] <= WB.h * 1.1;
   if (back && back.v && !okV(back.v)) { back.v = null; if (back.page && nodes[back.page]) back.v = fitRect(nodes[back.page], 0.04); }
+  let restored = false;
   if (back && back.v && back.v.every(isFinite)) {
-    setView(...back.v);
+    restored = true; setView(...back.v);
     if (back.page && nodes[back.page]) { restoring = true; openPage(nodes[back.page], false); restoring = false; }
     if (!st) { try { history.replaceState({ bd: 1, id: '', page: back.page || '', v: back.v, d: 0 }, ''); } catch (e) {} }
   } else if (nodes[h0]) {  // a shared address opens that place
-    const n = nodes[h0]; setView(...fitRect(n, n.kind === 'card' ? 0.04 : 0.06));
+    restored = true; const n = nodes[h0]; setView(...fitRect(n, n.kind === 'card' ? 0.04 : 0.06));
     if (n.full && n.kind === 'card') { restoring = true; openPage(n, false); restoring = false; }
     try { history.replaceState({ bd: 1, id: h0, page: n.full && n.kind === 'card' ? h0 : '', v: viewNow(), d: 0 }, ''); } catch (e) {}
   } else if (!reduce) {
@@ -807,6 +853,7 @@ function boot() {
     setTimeout(() => flyTo('arch', 0.02), 120); setTimeout(() => html.classList.remove('intro'), 2600);
   } else { setView(...v); try { history.replaceState({ bd: 1, id: '', page: '', v: v, d: 0 }, ''); } catch (e) {} }
   showStep(); draw();
+  listCtl && listCtl.boot(restored);
 }
 addEventListener('resize', () => {
   if (vw() < 2 || vh() < 2) return;

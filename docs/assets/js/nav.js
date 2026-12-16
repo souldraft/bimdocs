@@ -4,7 +4,8 @@
    Every movement is transform or opacity, 0.3 s or less, and none of it moves when motion is off. */
 (function(){
 var d=document,H=d.documentElement,B=d.body,ROOT=H.dataset.root||'';
-if(B.classList.contains('export')||B.classList.contains('board')||/\/print\//.test(location.pathname))return;
+if(B.classList.contains('export')||/\/print\//.test(location.pathname))return;
+var BOARD=B.classList.contains('board');
 function $(s,e){return (e||d).querySelector(s)}
 function $$(s,e){return [].slice.call((e||d).querySelectorAll(s))}
 function el(t,c,h){var x=d.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;return x}
@@ -33,7 +34,7 @@ addEventListener('scroll',function(){if(sdT)return;sdT=requestAnimationFrame(fun
   if(y>lastY+6&&y>140&&!end)H.classList.add('sd');else if(y<lastY-6||y<140||end)H.classList.remove('sd');lastY=y})},{passive:true});
 
 /* ---------- contents drawer: pushes the page down and lists every series and chapter ---------- */
-var top=$('.top'),dbtn=$('[data-drawer]'),drw=null,veil=null,C=null,tab=null;
+var top=$('.top')||$('#top'),dbtn=$('[data-drawer]'),drw=null,veil=null,C=null,tab=null;
 var DN=[['architecture','Architecture'],['structure','Structure'],['mep','MEP'],['bim','BIM']];
 function loadC(cb){if(C)return cb();fetch(ROOT+'assets/contents.json').then(function(r){return r.json()}).then(function(j){C=j;cb()}).catch(function(){C={};cb()})}
 function curTab(){var t='architecture';DN.forEach(function(x){(C[x[0]]||[]).forEach(function(e){if(PATH.indexOf(new URL(ROOT+e[2],location.href).pathname)===0)t=x[0]})});
@@ -83,7 +84,7 @@ bb.innerHTML='<a href="'+esc(ROOT||'./')+'"'+(here('')?' aria-current="page"':''
   '<a href="'+esc(ROOT+'board/')+'"'+(PATH.indexOf(new URL(ROOT+'board/',location.href).pathname)===0?' aria-current="page"':'')+'>'+svg('board')+'<span>Boards</span></a>';
 B.appendChild(bb);H.classList.add('has-bbar');
 bb.addEventListener('click',function(e){var b=e.target.closest('[data-bb]');if(!b)return;
-  if(b.dataset.bb==='drawer')toggleD();else{var s=$('[data-search]');if(s)s.click();else location.href=ROOT+'search/'}});
+  if(b.dataset.bb==='drawer')toggleD();else{var s=$('[data-search]'),bq=$('#q');closeD(true);if(s)s.click();else if(BOARD&&bq){if(window.bdListLeave)window.bdListLeave();bq.focus()}else location.href=ROOT+'search/'}});
 
 /* ---------- reading pages ---------- */
 var art=$('article.art');
@@ -131,6 +132,13 @@ if(art){
   if(secs.length>1){rail=el('nav','rail');rail.setAttribute('aria-label','Sections');
     rail.innerHTML=secs.map(function(s,i){var n=secName(s,1);return '<a href="#'+s.id+'" data-i="'+i+'" aria-label="'+esc((n[0]?n[0]+' ':'')+n[1])+'"><i></i><span>'+esc((n[0]?n[0]+' ':'')+n[1])+'</span></a>'}).join('');
     B.appendChild(rail);rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();jump(secs[+a.dataset.i])})}
+  /* section strip: the same rail for phones and tablets, a thin bar under the header with one segment per section that fills as you read.
+     A tap opens the section list. */
+  var strip=null,segs=[];
+  if(secs.length>1&&top){strip=el('button','srail');strip.type='button';strip.setAttribute('aria-label','Sections on this page: open the list');strip.setAttribute('aria-controls','rp-panel');
+    strip.innerHTML=secs.map(function(s){return '<span data-h="'+esc(s.id)+'"><i></i></span>'}).join('');
+    top.appendChild(strip);segs=$$('i',strip);H.classList.add('has-srail');strip.addEventListener('click',function(){openP(true);var c=$('.rp-toc [aria-current]',pill)||$('.rp-toc a',pill);c&&c.focus({preventScroll:true})})}
+
 
   /* next chapter card: peeks up from the bottom near the end of the page */
   var nxa=$('.pnav a[rel=next]',art),nxc=null,nxGone=false,pnavIn=false;
@@ -140,7 +148,8 @@ if(art){
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){pnavIn=es[0].isIntersecting;tick()}).observe(nxa.parentNode)}
 
   var tk=0,tick=function(){tk=0;var p=pct();rpPct.textContent=Math.round(p*100)+'%';pw.classList.toggle('on',scrollY>220);
-    var c=which();if(c!==curSec){curSec=c;rail&&$$('a',rail).forEach(function(a,i){a.classList.toggle('on',i===c)});if(!rpp.hidden)paintPill()}
+    if(strip){strip.classList.toggle('on',scrollY>220);var ry=innerHeight*.32;secs.forEach(function(s,i){var r=s.getBoundingClientRect(),f=r.height>0?Math.min(1,Math.max(0,(ry-r.top)/r.height)):0;segs[i].style.transform='scaleX('+f.toFixed(3)+')'})}
+    var c=which();if(c!==curSec){curSec=c;rail&&$$('a',rail).forEach(function(a,i){a.classList.toggle('on',i===c)});strip&&$$('span',strip).forEach(function(a,i){a.classList.toggle('on',i===c)});if(!rpp.hidden)paintPill()}
     if(nxc){var show=!nxGone&&!pnavIn&&p>.82;nxc.classList.toggle('on',show);H.classList.toggle('nx-on',show)}};
   addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();paintPill();
   depthBtns.forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){paintPill();tick()},0)})});
@@ -170,6 +179,16 @@ d.addEventListener('click',function(e){
   if(o){var q=o.closest('.q');if(!q||$('.qback',q)||!q.classList.contains('answered'))return;back(q,o);setTimeout(function(){turn(q,true)},380);return}
   var t=e.target.closest&&e.target.closest('.qturn');if(t){var q2=t.closest('.q');turn(q2,!q2.classList.contains('flipped'));return}
   if(e.target.closest&&e.target.closest('[data-squiz-reset]'))$$('.quiz .q').forEach(function(q){q.classList.remove('flipped');$$('.qback,.qfront',q).forEach(function(x){x.remove()})})});
+
+/* ---------- page drop where the browser has no view transitions (Firefox, older Safari): the page fades in on arrival
+   (CSS, html.pd) and fades out quickly when you follow a link on this site. Skipped when motion is off. ---------- */
+if(H.classList.contains('pd')){
+  addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||still())return;
+    if((a.target&&a.target!=='_self')||a.hasAttribute('download')||a.hasAttribute('data-export')||/\/print\//.test(a.pathname))return;
+    if(a.origin!==location.origin||(a.pathname===location.pathname&&a.search===location.search)||!/^https?:$/.test(a.protocol))return;
+    e.preventDefault();H.classList.add('pd-out');var go=a.href;setTimeout(function(){location.href=go},130)});
+  addEventListener('pageshow',function(){H.classList.remove('pd-out')})}
 
 /* ---------- load the next page early: speculation rules where the browser has them, a prefetch hint otherwise ---------- */
 var save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
