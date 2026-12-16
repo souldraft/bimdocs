@@ -907,6 +907,25 @@ html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{fil
 .page-h{position:relative}
 html{scrollbar-gutter:stable}
 
+/* print, all pages: no selection highlight, nothing wider than the page, tags readable in black and white */
+@media print{
+  ::selection{background:transparent!important;color:inherit!important;text-shadow:none!important}
+  ::-moz-selection{background:transparent!important;color:inherit!important}
+  .wmk,.xfoot,.xbar{-webkit-user-select:none;user-select:none}
+  html,body{width:auto!important;min-width:0!important;overflow:visible!important}
+  body.export .xdoc,body.export .xcover,body.export .xcard{width:auto!important;max-width:100%!important;overflow:visible!important}
+  body.export .xdoc :is(p,li,h1,h2,h3,h4,dd,dt,td,th,a,figcaption,.eq,.watch,.thumb,.lede){overflow-wrap:anywhere;word-break:normal;white-space:normal}
+  body.export .xdoc :is(img,svg,table,.tbl,.fig,.sheet,.eq,.watch,.thumb,.quiz){max-width:100%!important;box-sizing:border-box}
+  body.export .xdoc pre,body.export .xdoc code{white-space:pre-wrap;overflow-wrap:anywhere}
+  body.export .xdoc .tbl{overflow:visible}
+  body.export .xdoc .tbl table{min-width:0!important;width:100%;table-layout:auto}
+  body.export .reflist li{padding:3pt 0 3pt 26pt;font-size:9.5pt;break-inside:avoid}
+  body.export .reflist li::before{top:3pt;color:#000}
+  body.export .reflist .k,body.export .chk,body.export .tag{color:#000!important;background:none!important;border-color:#000!important}
+  body.export .watch,body.export .thumb{background:none!important;border-color:#000!important}
+  body.export .glow,body.export [data-tip]::after{display:none!important}
+}
+
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
