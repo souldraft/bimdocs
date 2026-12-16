@@ -27,6 +27,7 @@
 
   /* threads */
   let threads = [], dust = [], pulses = [];
+  const tagShift = [];
   function build() {
     const n = small() ? 46 : 96;
     threads = [];
@@ -104,7 +105,8 @@
     const tagPos = [];
     for (const t of threads) {
       const [hx, hy] = hands[t.side];
-      const [ex, ey] = endPoint(t, hx, hy, time);
+      let [ex, ey] = endPoint(t, hx, hy, time);
+      if (t.tag >= 0) { tagPos[t.tag] = [ex, ey]; const sh = tagShift[t.tag]; if (sh) { ex += sh[0]; ey += sh[1]; } }
       const dx = ex - hx, dy = ey - hy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
       const tense = .5 + .5 * Math.sin(time * t.sp * .7 + t.ph);           // threads go slack and taut, as if pulled
       const a1 = Math.sin(time * t.sp + t.ph) * t.amp * (1 - tense * .8) * (1 - gather * .7);
@@ -116,7 +118,6 @@
       ctx.strokeStyle = t.z > .6 ? '#ffe6b8' : '#f3c98a';
       ctx.globalAlpha = (t.tag >= 0 ? .85 : .22 + .5 * t.z) * (0.6 + .4 * tense); ctx.lineWidth = t.w * (t.tag >= 0 ? 1.1 : .8); ctx.stroke();
       t.p = [p0, p1, p2, p3];
-      if (t.tag >= 0) tagPos[t.tag] = [ex, ey];
       // light pulses travel from the far end to the hand: research being pulled in
       if (!reduce && Math.random() < (small() ? .008 : .014)) pulses.push({ t, u: 1, v: rnd(.25, .6) });
     }
@@ -130,18 +131,60 @@
     // topic tags sit at the ends of the labelled threads
     const to = 1 - clamp((sprog - .2) / .3, 0, 1);
     tagsEl.style.opacity = to; tagsEl.style.visibility = to < .02 ? 'hidden' : 'visible';
-    tagsEl.querySelectorAll('.tg').forEach((e, k) => {
-      const p = tagPos[k]; if (!p) return;
-      const hw = e.offsetWidth / 2 + 10, hh = e.offsetHeight / 2 + 10;
-      const x = clamp(p[0], hw, W - hw), y = clamp(p[1], hh + 70, H - hh);
-      e.style.transform = `translate(${(x - hw + 10).toFixed(1)}px,${(y - hh + 10).toFixed(1)}px)`;
-    });
+    if (to > .02) placeTags(tagPos);
     // headline steps with the scroll
     document.querySelectorAll('.say').forEach(e => {
       const a = +e.dataset.a, b = +e.dataset.b, o = clamp(Math.min((sprog - a) / .08, (b - sprog) / .08), 0, 1);
       e.style.opacity = o; e.style.transform = `translateY(${(1 - o) * 16}px)`; e.style.visibility = o < .02 ? 'hidden' : 'visible';
     });
     if (!reduce) requestAnimationFrame(frame);
+  }
+  /* keep every topic tag clear of the headline block, the top bar, the figure and the other tags */
+  const sr = () => scene.getBoundingClientRect();
+  function keepOut() {
+    const r = sr(), out = [], pad = 14;
+    const push = (q, p = pad) => { if (q.width && q.height) out.push([q.left - r.left - p, q.top - r.top - p, q.right - r.left + p, q.bottom - r.top + p]); };
+    const top = $('.scene-top'); if (top) push(top.getBoundingClientRect(), 8);
+    document.querySelectorAll('.say').forEach(e => {
+      if (e.style.visibility === 'hidden') return;
+      for (const c of e.children) { const g = document.createRange(); g.selectNodeContents(c); push(g.getBoundingClientRect()); }
+    });
+    const q = img.getBoundingClientRect();
+    if (q.width) push({ left: q.left + q.width * .3, right: q.right - q.width * .3, top: q.top + q.height * .08, bottom: q.bottom - q.height * .1, width: 1, height: 1 }, 0);
+    return out;
+  }
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  function placeTags(tagPos) {
+    const out = keepOut(), placed = [];
+    tagsEl.querySelectorAll('.tg').forEach((e, k) => {
+      const p = tagPos[k]; if (!p) return;
+      const w = e.offsetWidth, h = e.offsetHeight, hw = w / 2, hh = h / 2;
+      const fit = (x, y) => [clamp(x, hw + 10, W - hw - 10), clamp(y, hh + 10, H - hh - 10)];
+      const box = (x, y) => [x - hw, y - hh, x + hw, y + hh];
+      const free = (x, y) => { const b = box(x, y); return !out.some(o => hit(b, o)) && !placed.some(o => hit(b, o)); };
+      let [x, y] = fit(p[0], p[1]), ok = free(x, y);
+      if (!ok) {
+        // try the nearest clear spot: just above, below, left or right of whatever it would cover
+        const cands = [];
+        for (const o of [...out, ...placed]) {
+          if (!hit(box(x, y), o)) continue;
+          cands.push([x, o[1] - hh - 2], [x, o[3] + hh + 2], [o[0] - hw - 2, y], [o[2] + hw + 2, y]);
+        }
+        let best = null, bd = 1e9;
+        for (const c of cands) {
+          const [cx, cy] = fit(c[0], c[1]);
+          if (!free(cx, cy)) continue;
+          const d = Math.hypot(cx - x, cy - y);
+          if (d < bd) { bd = d; best = [cx, cy]; }
+        }
+        if (best && bd < Math.max(W, H) * .35) { [x, y] = best; ok = true; }
+      }
+      if (!ok) { e.style.visibility = 'hidden'; e.tabIndex = -1; tagShift[k] = null; return; }
+      e.style.visibility = ''; e.removeAttribute('tabindex');
+      tagShift[k] = [x - p[0], y - p[1]];
+      placed.push(box(x, y).map((v, i) => v + (i < 2 ? -8 : 8)));
+      e.style.transform = `translate(${(x - hw).toFixed(1)}px,${(y - hh).toFixed(1)}px)`;
+    });
   }
   function onScroll() {
     const r = scene.parentElement.getBoundingClientRect(), span = r.height - innerHeight;
