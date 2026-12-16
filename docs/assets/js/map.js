@@ -42,7 +42,7 @@ vp.addEventListener('pointerdown',function(e){if(e.button&&e.pointerType==='mous
   hint()});
 vp.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(P);
   if(ids.length===2&&pinch){var a=P[ids[0]],b=P[ids[1]],r=vp.getBoundingClientRect();zoomAt(pinch.k*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);moved=99;return}
-  if(start){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&Math.hypot(dx,dy)<6)return;fitted=0;if(!moved){vp.classList.add('drag');try{vp.setPointerCapture(e.pointerId)}catch(_){}}moved=1;S.x=start.sx+dx;S.y=start.sy+dy;apply()}});
+  if(start){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&Math.hypot(dx,dy)<6)return;fitted=0;if(!moved){w.classList.remove('glide');vp.classList.add('drag');try{vp.setPointerCapture(e.pointerId)}catch(_){}}moved=1;S.x=start.sx+dx;S.y=start.sy+dy;apply()}});
 function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pinch=null;if(!Object.keys(P).length){start=null;vp.classList.remove('drag')}else{var id=Object.keys(P)[0];start={x:P[id].x,y:P[id].y,sx:S.x,sy:S.y}}}
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
@@ -54,13 +54,12 @@ function zoomSmooth(k,cx,cy){fitted=0;k=clampK(k);if(!mo()){zoomAt(k,cx,cy);retu
     if(Math.abs(d)<.003){zoomAt(Z.tk,Z.cx,Z.cy);Z.run=0;return}
     zoomAt(Math.exp(a+d*.28),Z.cx,Z.cy);requestAnimationFrame(tick)})()}
 function zbase(){return Z.run?Z.tk:S.k}
-/* a trackpad scroll moves the map; a pinch, Ctrl + scroll or a mouse wheel zooms by about 10% a notch, toward the pointer */
-vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingClientRect(),dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*400:e.deltaY,dx=e.deltaMode===1?e.deltaX*16:e.deltaX;
-  var pad=!e.ctrlKey&&!e.metaKey&&e.deltaMode===0&&(dx!==0||dy%1!==0||Math.abs(dy)<40);
-  if(pad){fitted=0;S.x-=dx;S.y-=dy;apply();hint();return}
+/* scrolling always moves the map (Shift + scroll moves it sideways); only a pinch, or Ctrl or Cmd + scroll, zooms, toward the pointer */
+vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingClientRect(),u=e.deltaMode===1?16:e.deltaMode===2?400:1,dy=e.deltaY*u,dx=e.deltaX*u;
+  if(!e.ctrlKey&&!e.metaKey){if(e.shiftKey&&!dx){dx=dy;dy=0}if(Z.run)Z.tk=S.k;fitted=0;S.x-=dx;S.y-=dy;apply();hint();return}
   var cx=e.clientX-r.left,cy=e.clientY-r.top,f;
-  if(e.ctrlKey&&e.deltaMode===0&&Math.abs(dy)<40){f=Math.exp(Math.max(-.1,Math.min(.1,-dy*.01)));fitted=0;zoomAt(S.k*f,cx,cy)}  /* trackpad pinch: follows the fingers */
-  else{f=dy<0?1.1:1/1.1;zoomSmooth(zbase()*f,cx,cy)}  /* one wheel notch: 10% */
+  if(e.deltaMode===0&&Math.abs(dy)<40){f=Math.exp(Math.max(-.1,Math.min(.1,-dy*.01)));if(Z.run)Z.tk=S.k;fitted=0;zoomAt(S.k*f,cx,cy)}  /* trackpad pinch: follows the fingers */
+  else{f=dy<0?1.1:1/1.1;zoomSmooth(zbase()*f,cx,cy)}  /* one Ctrl + wheel notch: 10% */
   hint()},{passive:false});
 vp.addEventListener('dblclick',function(e){if(e.target.closest('.mb'))return;var r=vp.getBoundingClientRect();zoomSmooth(Math.min(zbase()*1.4,Math.max(1,zbase())),e.clientX-r.left,e.clientY-r.top)});
 /* ---- keyboard */
@@ -73,7 +72,7 @@ shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea
 $$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var v=size(),z=b.dataset.zoom;if(z==='fit')fit(1);else if(z==='100')zoomSmooth(1,v.w/2,(v.h+mhH())/2);else zoomSmooth(zbase()*(z>0?1.2:1/1.2),v.w/2,(v.h+mhH())/2)})});
 var fsb=$('[data-fs]');fsb&&fsb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(shell.requestFullscreen)shell.requestFullscreen()});
 document.addEventListener('fullscreenchange',function(){setTimeout(function(){apply()},60)});
-addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(function(){if(fitted)fit();else apply()},120)});
+var lastW=size().w;addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(function(){var v=size(),wc=Math.abs(v.w-lastW)>40;lastW=v.w;if(fitted&&wc&&!start&&!Z.run)fit();else apply()},150)});
 /* ---- hint */
 function hint(){var h=$('#mhint');if(h&&!h.classList.contains('gone')){h.classList.add('gone')}}
 setTimeout(hint,6000);
