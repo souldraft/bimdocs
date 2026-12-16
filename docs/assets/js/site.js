@@ -40,9 +40,18 @@ function loadIdx(cb){if(IDX)return cb();fetch(ROOT+'assets/search-index.json').t
 var FD='',FY='';
 function lst(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function rows(L){return L.map(function(e){return '<a href="'+U(ROOT+e.u)+'"><span class="k">'+(e.k||'')+'</span><b>'+String(e.t).replace(/</g,'&lt;')+'</b></a>'}).join('')}
-function idle(){var S=lst('bd-saved').slice(0,5),R=lst('bd-recent').slice(0,6),h='';if(S.length)h+='<h6>Saved</h6>'+rows(S);if(R.length)h+='<h6>Recently viewed</h6>'+rows(R);sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
+var FDN={architecture:'Architecture',structure:'Structure',mep:'MEP',bim:'BIM'},FYN={card:'cards',series:'series',chapter:'chapters',term:'terms',tool:'calculators'};
+function pass(e){if(!e)return false;if(FY&&e.y!==FY)return false;if(FD&&e.d!==FD&&!(FY==='term'&&e.y==='term'))return false;return true}
+function byU(u){if(!IDX)return null;if(!byU.m){byU.m={};IDX.forEach(function(e){byU.m[e.u]=e})}return byU.m[u]||null}
+function fname(){var a=[];if(FD)a.push(FDN[FD]||FD);if(FY)a.push(FYN[FY]||FY);return a.join(' ')}
+function idle(){if((FD||FY)&&!IDX){loadIdx(idle);return}
+  var f=function(L){return (FD||FY)?L.filter(function(x){return pass(byU(x.u))}):L},S=f(lst('bd-saved')).slice(0,5),R=f(lst('bd-recent')).slice(0,6),h='';
+  if(S.length)h+='<h6>Saved</h6>'+rows(S);if(R.length)h+='<h6>Recently viewed</h6>'+rows(R);
+  if(!h&&(FD||FY))h='<p class="hint">Nothing you saved or viewed recently is in '+fname()+'. Type to search all of '+fname()+'.</p>';
+  else if(h&&(FD||FY))h='<p class="hint fl">Showing only '+fname()+'.</p>'+h;
+  sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
 function openS(){if(!sm)return;sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
-$$('.sf button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});if(g.dataset.fg==='d')FD=b.dataset.f;else FY=b.dataset.f;var v=sq.value;if(v.trim())loadIdx(function(){run(v)});sq.focus()})});
+$$('.sf button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});if(g.dataset.fg==='d')FD=b.dataset.f;else FY=b.dataset.f;var v=sq.value;if(v.trim())loadIdx(function(){run(v)});else idle();sq.focus()})});
 function closeS(){sm&&sm.classList.remove('on')}
 function norm(s){return (s||'').toLowerCase()}
 /* jump box: a card, chapter, series or section number goes straight there */
@@ -75,11 +84,11 @@ function jumps(q){var iso=isoJump(q);if(iso)return iso;var m=q.match(/^(card|car
     out.push(e)});
   return out.slice(0,8)}
 function run(q){q=norm(q).trim();if(!q){idle();return}var J=jumps(q),ws=q.split(/\s+/);hits=[];
-  for(var i=0;i<IDX.length;i++){var e=IDX[i],tt=norm(e.t),bb=norm(e.b),sc=0,ok=true;if((FD&&e.d!==FD)||(FY&&e.y!==FY))continue;
+  for(var i=0;i<IDX.length;i++){var e=IDX[i],tt=norm(e.t),bb=norm(e.b),sc=0,ok=true;if(!pass(e))continue;
     for(var j=0;j<ws.length;j++){var w=ws[j];if(tt.indexOf(w)>=0)sc+=tt.indexOf(w)===0?6:4;else if(bb.indexOf(w)>=0)sc+=1;else{ok=false;break}}
     if(ok){if(tt===q)sc+=10;hits.push([sc,e])}}
   hits.sort(function(a,b){return b[0]-a[0]});hits=hits.slice(0,40).map(function(h){return h[1]}).filter(function(e){return J.indexOf(e)<0});var jh=J.map(function(e,i){return '<a href="'+(e.here?e.u:U(ROOT+e.u))+'" class="jump'+(i?'':' sel')+'"><span class="k">'+(e.here?'On this page':'Go to')+'</span><b>'+String(e.t).replace(/</g,'&lt;')+'</b><small>'+String(e.here?e.s:e.k+' · '+(e.s||'')).replace(/</g,'&lt;')+'</small></a>'}).join('');sel=0;
-  sr.innerHTML=(J.length||hits.length)?jh+hits.map(function(e,i){return '<a href="'+U(ROOT+e.u)+'" class="'+(i||J.length?'':'sel')+'"><span class="k">'+e.k+'</span><b>'+e.t.replace(/</g,'&lt;')+'</b><small>'+(e.s||'').replace(/</g,'&lt;')+'</small></a>'}).join(''):'<p class="hint">Nothing found. Try fewer or simpler words.</p>'}
+  sr.innerHTML=(J.length||hits.length)?jh+hits.map(function(e,i){return '<a href="'+U(ROOT+e.u)+'" class="'+(i||J.length?'':'sel')+'"><span class="k">'+e.k+'</span><b>'+e.t.replace(/</g,'&lt;')+'</b><small>'+(e.s||'').replace(/</g,'&lt;')+'</small></a>'}).join(''):'<p class="hint">'+((FD||FY)?'Nothing found in '+fname()+'. Try fewer words, or pick All and Any type.':'Nothing found. Try fewer or simpler words.')+'</p>'}
 if(sq){sq.addEventListener('input',function(){var v=sq.value;loadIdx(function(){run(v)})});
   sq.addEventListener('keydown',function(e){var as=$$('a',sr);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;as[sel].classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as[sel].classList.add('sel');as[sel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&as[sel]){var h=as[sel].getAttribute('href');if(h.charAt(0)==='#'){closeS();location.hash=h}else location.href=as[sel].href}})}
   if(sr)sr.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')closeS()})

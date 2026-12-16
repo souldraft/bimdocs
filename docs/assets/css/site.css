@@ -629,7 +629,7 @@ ul.learn li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;h
 .me-l small{color:var(--mut);white-space:nowrap}
 .me-p{display:grid;gap:10px;max-width:640px}.me-p .row{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;font-size:15px}
 .me-p .bar{height:6px;background:var(--soft2);border-radius:3px;overflow:hidden}.me-p .bar i{display:block;height:100%;background:var(--fg)}
-.sf{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 2px 4px}.sfg{display:flex;flex-wrap:wrap;gap:4px}
+.sf{display:flex;flex-direction:column;gap:6px;padding:10px 14px 6px;border-bottom:1px solid var(--line)}.sfg{display:flex;flex-wrap:wrap;gap:6px}.sres .hint.fl{padding:8px 14px 0;font-size:13px}
 .sf button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
 .sf button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .sres h6{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 4px 4px}
