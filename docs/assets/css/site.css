@@ -1140,3 +1140,12 @@ html:has(.rpw.on) .toast{bottom:76px}
 /* QA: Plain on book and delivery chapters folds the technical layer and the comparison tables, wherever they sit */
 html[data-depth=plain] .art:has(.chap-body) :is(#tech,#compare,#roles){display:none}
 html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]),html[data-depth=plain] .srail span:is([data-h=compare],[data-h=roles]){display:none}
+/* chapter lists (BIM book, Project delivery): one row per chapter, so a part with two chapters leaves no empty boxes */
+.grid.chap{display:block;border-top:1px solid var(--line)}
+.grid.chap .tile{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:24px;row-gap:4px;align-items:baseline;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 10px;background:none;transform:none!important}
+.grid.chap .tile::after{display:none}
+.grid.chap .tile:hover{background:var(--soft)}
+.grid.chap .tile .n{grid-column:1;grid-row:1 / span 2;align-self:start;padding-top:3px;justify-content:flex-start;align-items:center;gap:10px}
+.grid.chap .tile :is(h2,h3){grid-column:2;font-size:17px}
+.grid.chap .tile p{grid-column:2;max-width:78ch}
+@media (max-width:620px){.grid.chap .tile{grid-template-columns:1fr;padding:14px 4px}.grid.chap .tile>*{grid-column:1!important;grid-row:auto!important}.grid.chap .tile .n{padding:0}}

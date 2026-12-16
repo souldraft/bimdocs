@@ -171,11 +171,7 @@ if(art){
     if(e.key==='f'){e.preventDefault();focusMode()}else if(e.key==='-'){size(-1)}else if(e.key==='='||e.key==='+'){size(1)}else if(e.key==='p'&&depthBtns.length){depth()}});
 }else{H.classList.remove('focus')}
 
-/* ---------- shrinking breadcrumb: the trail becomes a small pill once it scrolls away ---------- */
-var cr=$('.crumbs');
-if(cr&&'IntersectionObserver' in window){var cp=el('nav','cpill');cp.setAttribute('aria-label','You are here');
-  var parts=$$('a,span:not(.sep)',cr);cp.innerHTML=parts.map(function(x,i){var t=esc(x.textContent.trim());return (i?'<span class="sep" aria-hidden="true">›</span>':'')+(x.tagName==='A'?'<a href="'+esc(x.getAttribute('href'))+'">'+t+'</a>':'<span aria-current="page">'+t+'</span>')}).join('');
-  B.appendChild(cp);new IntersectionObserver(function(es){var e=es[0];cp.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<120)},{rootMargin:'-60px 0px 0px 0px'}).observe(cr)}
+/* the breadcrumb no longer turns into a floating pill: it covered the text, and the card bar at the foot plus the series list already say where you are */
 
 /* ---------- flip cards: Check yourself questions turn over to show the answer ---------- */
 function back(q,picked){var k=q.dataset.k,r=$('[data-o="'+k+'"]',q),ok=picked===r,w=$('.why',q);
