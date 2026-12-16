@@ -167,7 +167,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.2}
 
 /* card reading page */
 .read{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
-@media (max-width:1020px){.read{grid-template-columns:1fr;gap:0}.side{display:none}}
+@media (max-width:1020px){.read{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}}
 .art{max-width:var(--read)}
 .art h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1.02;margin:6px 0 14px;letter-spacing:-.02em}
 .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);align-items:center;margin-bottom:26px}
@@ -734,8 +734,8 @@ html[data-theme=light]{color-scheme:only light}
 @media(max-width:640px){
  .tbl table{min-width:0;width:100%;table-layout:auto}
  .tbl th,.tbl td{overflow-wrap:anywhere;word-break:normal;vertical-align:top}
- .tbl td:first-child,.tbl th:first-child{white-space:nowrap}
- .tbl td:last-child,.tbl th:last-child{white-space:nowrap}
+ .tbl .symt td:first-child,.tbl .symt th:first-child{white-space:nowrap}
+ .tbl .symt td:last-child,.tbl .symt th:last-child{white-space:nowrap}
 }
 /* the hero words stop before the figure's left fist at every desktop size, so text never runs over the arm */
 @media (min-width:701px) and (min-aspect-ratio:3/4){.say{max-width:min(560px,40vw,max(240px,calc(47.7vw - min(76vh,880px) * .264 - 12px)))}}

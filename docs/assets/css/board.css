@@ -334,9 +334,9 @@ html.intro .ph,html.intro .se,html.intro .lb{animation:none}
 #blist h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
 #blist ul{list-style:none;margin:0;padding:0}
 #blist li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
-#blist .bl-s{flex:1;min-width:0;display:grid;grid-template-columns:72px 1fr;column-gap:8px;align-items:baseline;padding:9px 2px;color:var(--fg);text-decoration:none;cursor:pointer}
+#blist .bl-s{flex:1;min-width:0;display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:8px;align-items:baseline;padding:9px 2px;color:var(--fg);text-decoration:none;cursor:pointer}
 #blist .bl-s:hover{background:var(--soft)}
-#blist .bl-n{font:500 11px var(--mono);color:var(--mut);letter-spacing:.02em}
+#blist .bl-n{font:500 11px var(--mono);color:var(--mut);letter-spacing:.02em;overflow-wrap:anywhere}
 #blist .bl-tt{font-size:14.5px;line-height:1.35}
 #blist .bl-c{grid-column:2;font-size:12.5px;color:var(--mut);margin-top:1px}
 #blist .bl-none{color:var(--mut);font-size:14px;margin:18px 0}
@@ -362,7 +362,7 @@ html.blpage #blist h3{position:sticky;top:0;z-index:1;margin:0;padding:14px 0 10
 html.blpage #blist h3 button{font-size:22px;line-height:1.15}
 html.blpage #blist h3 .bn{font-size:28px;line-height:1;min-width:22px}
 html.blpage #blist h4{margin:16px 0 0}
-html.blpage #blist .bl-s{padding:12px 0;min-height:56px;grid-template-columns:76px 1fr}
+html.blpage #blist .bl-s{padding:12px 0;min-height:56px;grid-template-columns:96px minmax(0,1fr)}
 html.blpage #blist .bl-s:hover{background:none}
 html.blpage #blist .bl-s:active{background:var(--soft)}
 html.blpage #blist .bl-tt{font-size:16px;font-weight:500}
