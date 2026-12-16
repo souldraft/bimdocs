@@ -121,7 +121,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .anat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:a}
 .anat div{border-top:2px solid var(--fg);padding-top:12px}
 .anat div::before{counter-increment:a;content:counter(a,decimal-leading-zero);font:500 12px var(--mono);color:var(--mut)}
-.anat h4{margin:6px 0 4px;font-size:16px}
+.anat :is(h3,h4){margin:6px 0 4px;font-size:16px}
 .anat p{margin:0;font-size:14px;color:var(--mut)}
 @media (max-width:760px){.anat{grid-template-columns:1fr 1fr}}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
