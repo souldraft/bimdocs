@@ -234,7 +234,7 @@ td.sym{font-family:var(--mono);white-space:nowrap;font-weight:500}
 .side ol li a:hover,.side ol li a.on{color:var(--fg)}
 .side .facts div{padding:7px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
 .side .facts div:first-of-type{border-top:0}
-.mark-btn{width:100%;justify-content:center}
+.mark-btn{justify-content:center}
 .mark-btn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .series-nav{list-style:none;padding:0;margin:0}
 .series-nav a{display:flex;gap:8px;align-items:center;padding:5px 0;text-decoration:none;color:var(--mut);font-size:13.5px}
@@ -869,6 +869,12 @@ html.tb-s .top::before{opacity:1}
 .foot .note{margin-top:18px;padding-top:14px}
 @media (max-width:760px){.foot-in{display:flex;flex-direction:column;align-items:flex-start}.foot .fb{margin-right:0}}
 .top .menu-btn .x-i{display:none}.top .menu-btn[aria-expanded=true] .x-i{display:block}.top .menu-btn[aria-expanded=true] svg:not(.x-i){display:none}
+
+/* tidy: one jump line in place of the What you'll learn list */
+.oncard{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 28px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.86rem}
+.oncard span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.oncard a{color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
+.oncard a:hover,.oncard a:focus-visible{border-bottom-color:var(--fg)}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */

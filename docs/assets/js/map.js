@@ -145,12 +145,11 @@ function trailBoxes(){var R=[];try{R=JSON.parse(localStorage.getItem('bd-recent'
   var hs=boxes.map(function(b){return [b,rel(b.getAttribute('href'))]}).sort(function(a,b){return b[1].length-a[1].length}),out=[];
   R.slice().reverse().forEach(function(x){var u=rel(x.u);for(var i=0;i<hs.length;i++){if(hs[i][1]&&u.indexOf(hs[i][1])===0){if(out[out.length-1]!==hs[i][0])out.push(hs[i][0]);break}}});
   return out.slice(-12)}
-function trail(on){if(!tp)return;tdg.innerHTML='';boxes.forEach(function(b){b.classList.remove('seen')});w.classList.toggle('trail',!!on);
+function trail(on){if(!tp)return;tdg.innerHTML='';$$('.mtnum',w).forEach(function(n){n.remove()});boxes.forEach(function(b){b.classList.remove('seen')});w.classList.toggle('trail',!!on);
   if(!on){tp.setAttribute('d','');return}var T=trailBoxes();
   if(!T.length){tp.setAttribute('d','');toast('Open a few cards and your trail shows up here');return}
   var d='';T.forEach(function(b,i){var x=b._x+D.bw/2,y=b._y+D.bh/2;d+=(i?'L':'M')+x+' '+y;b.classList.add('seen');
-    var g=document.createElementNS(NS,'g');g.setAttribute('class','mtdot');var c=document.createElementNS(NS,'circle');c.setAttribute('cx',b._x+6);c.setAttribute('cy',b._y+6);c.setAttribute('r',13);
-    var t=document.createElementNS(NS,'text');t.setAttribute('x',b._x+6);t.setAttribute('y',b._y+6);t.textContent=i+1;g.appendChild(c);g.appendChild(t);tdg.appendChild(g)});
+    var n=document.createElement('span');n.className='mtnum';n.setAttribute('aria-hidden','true');n.style.left=(b._x+4)+'px';n.style.top=(b._y+4)+'px';n.textContent=i+1;w.appendChild(n)});
   tp.setAttribute('d',d)}
 var tcb=$('[data-layer="trail"]');if(tcb&&tcb.checked)trail(true);
 /* ---- switches */
