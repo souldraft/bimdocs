@@ -36,7 +36,7 @@ function cull(){var v=size(),m=200,x0=(-S.x-m)/S.k,y0=(-S.y-m)/S.k,x1=(v.w-S.x+m
 boxes.forEach(function(b){b._x=parseFloat(b.style.left);b._y=parseFloat(b.style.top)});
 /* ---- pointer: drag, pinch, wheel */
 var P={},moved=0,start=null,pinch=null;
-vp.addEventListener('pointerdown',function(e){if(e.button&&e.pointerType==='mouse')return;P[e.pointerId]={x:e.clientX,y:e.clientY};
+vp.addEventListener('pointerdown',function(e){if(e.button&&e.pointerType==='mouse')return;if(Z.run)Z.tk=S.k;P[e.pointerId]={x:e.clientX,y:e.clientY};
   var ids=Object.keys(P);if(ids.length===1){start={x:e.clientX,y:e.clientY,sx:S.x,sy:S.y};moved=0}
   else if(ids.length===2){var a=P[ids[0]],b=P[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:S.k}}
   hint()});
@@ -46,19 +46,31 @@ vp.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.poin
 function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pinch=null;if(!Object.keys(P).length){start=null;vp.classList.remove('drag')}else{var id=Object.keys(P)[0];start={x:P[id].x,y:P[id].y,sx:S.x,sy:S.y}}}
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
-/* a trackpad scroll moves the map, a pinch or Ctrl + scroll zooms, a mouse wheel zooms */
-vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingClientRect(),dy=e.deltaMode===1?e.deltaY*16:e.deltaY,dx=e.deltaMode===1?e.deltaX*16:e.deltaX;
+/* ---- smooth zoom: every zoom eases toward its target, and the point under the pointer stays put */
+var Z={tk:0,cx:0,cy:0,run:0};
+function zoomSmooth(k,cx,cy){fitted=0;k=clampK(k);if(!mo()){zoomAt(k,cx,cy);return}
+  Z.tk=k;Z.cx=cx;Z.cy=cy;if(Z.run)return;Z.run=1;
+  (function tick(){var a=Math.log(S.k),b=Math.log(Z.tk),d=b-a;
+    if(Math.abs(d)<.003){zoomAt(Z.tk,Z.cx,Z.cy);Z.run=0;return}
+    zoomAt(Math.exp(a+d*.28),Z.cx,Z.cy);requestAnimationFrame(tick)})()}
+function zbase(){return Z.run?Z.tk:S.k}
+/* a trackpad scroll moves the map; a pinch, Ctrl + scroll or a mouse wheel zooms by about 10% a notch, toward the pointer */
+vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingClientRect(),dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*400:e.deltaY,dx=e.deltaMode===1?e.deltaX*16:e.deltaX;
   var pad=!e.ctrlKey&&!e.metaKey&&e.deltaMode===0&&(dx!==0||dy%1!==0||Math.abs(dy)<40);
-  if(pad){fitted=0;S.x-=dx;S.y-=dy;apply()}else{zoomAt(S.k*Math.exp(-dy*(e.ctrlKey?.012:.0016)),e.clientX-r.left,e.clientY-r.top)}hint()},{passive:false});
-vp.addEventListener('dblclick',function(e){if(e.target.closest('.mb'))return;var r=vp.getBoundingClientRect();zoomAt(S.k*1.8,e.clientX-r.left,e.clientY-r.top,1)});
+  if(pad){fitted=0;S.x-=dx;S.y-=dy;apply();hint();return}
+  var cx=e.clientX-r.left,cy=e.clientY-r.top,f;
+  if(e.ctrlKey&&e.deltaMode===0&&Math.abs(dy)<40){f=Math.exp(Math.max(-.1,Math.min(.1,-dy*.01)));fitted=0;zoomAt(S.k*f,cx,cy)}  /* trackpad pinch: follows the fingers */
+  else{f=dy<0?1.1:1/1.1;zoomSmooth(zbase()*f,cx,cy)}  /* one wheel notch: 10% */
+  hint()},{passive:false});
+vp.addEventListener('dblclick',function(e){if(e.target.closest('.mb'))return;var r=vp.getBoundingClientRect();zoomSmooth(Math.min(zbase()*1.4,Math.max(1,zbase())),e.clientX-r.left,e.clientY-r.top)});
 /* ---- keyboard */
 shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea')&&e.key!=='Escape')return;var v=size(),st=80;
-  if(e.key==='+'||e.key==='='){zoomAt(S.k*1.25,v.w/2,v.h/2,1)}else if(e.key==='-'||e.key==='_'){zoomAt(S.k/1.25,v.w/2,v.h/2,1)}
-  else if(e.key==='f'||e.key==='F'){fit(1)}else if(e.key==='0'){zoomAt(1,v.w/2,v.h/2,1)}
+  if(e.key==='+'||e.key==='='){zoomSmooth(zbase()*1.2,v.w/2,(v.h+mhH())/2)}else if(e.key==='-'||e.key==='_'){zoomSmooth(zbase()/1.2,v.w/2,(v.h+mhH())/2)}
+  else if(e.key==='f'||e.key==='F'){fit(1)}else if(e.key==='0'){zoomSmooth(1,v.w/2,(v.h+mhH())/2)}
   else if(e.key==='ArrowLeft'){S.x+=st;apply(1)}else if(e.key==='ArrowRight'){S.x-=st;apply(1)}else if(e.key==='ArrowUp'){S.y+=st;apply(1)}else if(e.key==='ArrowDown'){S.y-=st;apply(1)}
   else if(e.key==='Escape'){closePrev();$$('.mpop[open]').forEach(function(d){d.open=false})}else return;e.preventDefault()});
 /* ---- zoom bar */
-$$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var v=size(),z=b.dataset.zoom;if(z==='fit')fit(1);else if(z==='100')zoomAt(1,v.w/2,v.h/2,1);else zoomAt(S.k*(z>0?1.35:1/1.35),v.w/2,v.h/2,1)})});
+$$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var v=size(),z=b.dataset.zoom;if(z==='fit')fit(1);else if(z==='100')zoomSmooth(1,v.w/2,(v.h+mhH())/2);else zoomSmooth(zbase()*(z>0?1.2:1/1.2),v.w/2,(v.h+mhH())/2)})});
 var fsb=$('[data-fs]');fsb&&fsb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(shell.requestFullscreen)shell.requestFullscreen()});
 document.addEventListener('fullscreenchange',function(){setTimeout(function(){apply()},60)});
 addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(function(){if(fitted)fit();else apply()},120)});
