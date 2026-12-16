@@ -944,7 +944,7 @@ html[data-depth=plain] :is(.rp-toc,.rail) a[href="#tech"],html[data-depth=plain]
 /* section strip (phones and tablets): one segment per section under the header, each fills as you read it; a tap opens the section list */
 .srail{display:none}
 @media (max-width:1099px){
-  .srail{position:absolute;left:0;right:0;top:100%;display:flex;gap:3px;height:18px;padding:0 10px;margin:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .srail{position:absolute;left:0;right:0;top:100%;display:flex;gap:3px;height:18px;padding:0 10px;margin:0;border:0;background:linear-gradient(var(--bg) 0 9px,transparent 18px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
   .srail.on{opacity:1;pointer-events:auto}
   .srail span{flex:1;position:relative;height:3px;margin-top:3px;border-radius:2px;background:var(--line2);overflow:hidden}
   .srail span.on{background:color-mix(in srgb,var(--fg) 30%,var(--line2))}
