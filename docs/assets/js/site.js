@@ -82,7 +82,7 @@ function run(q){q=norm(q).trim();if(!q){idle();return}var J=jumps(q),ws=q.split(
   sr.innerHTML=(J.length||hits.length)?jh+hits.map(function(e,i){return '<a href="'+U(ROOT+e.u)+'" class="'+(i||J.length?'':'sel')+'"><span class="k">'+e.k+'</span><b>'+e.t.replace(/</g,'&lt;')+'</b><small>'+(e.s||'').replace(/</g,'&lt;')+'</small></a>'}).join(''):'<p class="hint">Nothing found. Try fewer or simpler words.</p>'}
 if(sq){sq.addEventListener('input',function(){var v=sq.value;loadIdx(function(){run(v)})});
   sq.addEventListener('keydown',function(e){var as=$$('a',sr);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;as[sel].classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as[sel].classList.add('sel');as[sel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'&&as[sel]){var h=as[sel].getAttribute('href');if(h.charAt(0)==='#'){closeS();location.hash=h}else location.href=as[sel].href}})}
-  sr.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')closeS()})
+  if(sr)sr.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')closeS()})
 $$('[data-search]').forEach(function(b){b.addEventListener('click',openS)});
 $$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')})});
 

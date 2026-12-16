@@ -243,7 +243,7 @@ function zoomAt(sx, sy, k) {
   const nz = clamp(z * k, zMin, ZMAX), wx = (sx - tx) / z, wy = (sy - ty) / z;
   z = nz; tx = sx - wx * z; ty = sy - wy * z; paint();
 }
-function paint() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
+function paint() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!html.classList.contains('blpage')) draw(); }); }
 
 /* ---------- level of detail, every frame ---------- */
 const seen = new Set();
@@ -779,6 +779,7 @@ let listCtl = null;
     if (asPage) box.setAttribute('role', 'region'); else box.setAttribute('role', 'dialog');
     if (v) { progress(); if (tip) { let x = ''; try { x = localStorage.getItem('bd-tipx') || ''; } catch (e) {} tip.hidden = !!x || !!lastCard; } }
     if (v && !asPage) setTimeout(() => q.focus(), 30);
+    if (!asPage) paint();
   };
   const toMap = () => { if (asPage) pref('map'); open(false); };
   btn.onclick = () => { if (PHONE.matches) { pref('list'); open(true, true); } else open(box.hidden); };
@@ -803,6 +804,7 @@ let listCtl = null;
   ['#fit', '#next', '#prev', '#bname', '#pathg'].forEach(s => { const e = $(s); e && e.addEventListener('click', leave); });
   listCtl = {
     leave,
+    first: () => PHONE.matches && pref('') !== 'map',
     boot(restored) { if (PHONE.matches && !restored && pref('') !== 'map') open(true, true); },
     change() { if (asPage && !PHONE.matches) open(false); }
   };
@@ -846,7 +848,7 @@ function boot() {
     restored = true; const n = nodes[h0]; setView(...fitRect(n, n.kind === 'card' ? 0.04 : 0.06));
     if (n.full && n.kind === 'card') { restoring = true; openPage(n, false); restoring = false; }
     try { history.replaceState({ bd: 1, id: h0, page: n.full && n.kind === 'card' ? h0 : '', v: viewNow(), d: 0 }, ''); } catch (e) {}
-  } else if (!reduce) {
+  } else if (!reduce && !(listCtl && listCtl.first())) {
     try { history.replaceState({ bd: 1, id: '', page: '', v: v, d: 0 }, ''); } catch (e) {}
     setView(v[0], v[1] + v[2] * 0.06, v[2] * 0.62); draw();
     html.classList.add('intro'); world.querySelectorAll('.ph,.se').forEach((e, i) => e.style.setProperty('--i', i));
