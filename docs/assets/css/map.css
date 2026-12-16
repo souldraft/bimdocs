@@ -212,3 +212,23 @@ html.mo-off .mw.glide{transition:none}
 .mw[data-zl=far] .mb{justify-content:center}
 .mw[data-zl=far] .mb .mk{display:none}
 .mw[data-zl=far] .mb b{font-size:29px;line-height:1.08}
+/* round 2: taller stage heads so two line names clear the band line */
+.msh{height:120px}
+/* the minimap moves to the right, above the zoom bar, so it no longer covers the row names */
+.mmini{left:auto;right:12px;bottom:68px;width:180px;height:180px}
+.mapshell .toast{bottom:72px}
+/* calculator pins */
+.mb .mk .mc{display:inline-grid;place-items:center;width:17px;height:17px;border:1.5px solid var(--fg);border-radius:4px;margin-left:2px;flex:none}
+.mb .mk .mc svg{width:11px;height:11px;color:var(--fg)}
+.mw.nocalc .mb .mk .mc{display:none}
+.mpc{font-size:13px;margin-top:6px}
+.mpc a{font-weight:600}
+/* my reading trail */
+.mtrail{fill:none;stroke:var(--fg);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.7}
+.mtdot circle{fill:var(--fg)}
+.mtdot text{fill:var(--bg);font:700 12px var(--mono);text-anchor:middle;dominant-baseline:central}
+.mw.trail .mb.seen{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
+.mw[data-zl=far] .mtdot circle{r:30px}.mw[data-zl=far] .mtdot text{font-size:30px}.mw[data-zl=far] .mtrail{stroke-width:8;stroke-dasharray:4 22}
+/* stage slider */
+.mslide{display:flex;flex-direction:column;gap:6px;font:500 13px var(--sans)}
+.mslide input{width:100%;accent-color:var(--fg)}
