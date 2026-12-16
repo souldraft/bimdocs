@@ -95,7 +95,7 @@ function secName(s,num){var h=$(':scope > h2',s),n=$('.no',h),t=h.textContent.re
 function pct(){if(!art)return 0;var r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;return h>0?Math.min(1,Math.max(0,-r.top/h)):1}
 function which(){var y=innerHeight*.32,c=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y&&s.offsetParent!==null)c=i});return c}
 function jump(s){var smooth=!still();s.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});try{history.replaceState(null,'','#'+s.id)}catch(e){}}
-var depthBtns=$$('[data-depth]');
+var depthBtns=$$('[data-depth]:not(html)');
 var FS=['s','m','l','xl'];
 function readS(){try{return JSON.parse(get('bd-read')||'{}')||{}}catch(e){return {}}}
 function size(step){var S=readS(),i=FS.indexOf(S.fs||'m');i=Math.max(0,Math.min(FS.length-1,i+step));S.fs=FS[i];put('bd-read',JSON.stringify(S));H.dataset.fs=S.fs;

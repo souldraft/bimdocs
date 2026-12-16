@@ -250,7 +250,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeuserconte
     el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
 
 /* ---------- explain simpler: plain words only, or the full detail ---------- */
-(function(){var bs=$$('[data-depth]');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}
+(function(){var bs=$$('[data-depth]:not(html)');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}
   var v0='full';try{v0=localStorage.getItem('bd-depth')||'full'}catch(e){}set(v0);
   bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.depth,1);toast(b.dataset.depth==='plain'?'Plain words only. The technical sections are folded away.':'Full detail.')})})})();
 /* ---------- series quiz score ---------- */

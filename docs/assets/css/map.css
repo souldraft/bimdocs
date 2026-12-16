@@ -156,7 +156,7 @@ html.mo-off .mw.glide{transition:none}
   .mpop .pop{position:fixed;left:8px;right:8px;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-height:60svh}
   html.has-bbar .mpop .pop{bottom:calc(128px + env(safe-area-inset-bottom))}
   .mzoom{right:8px;bottom:8px}
-  .mzoom [data-fs]{display:none}
+  .mzoom [data-mfs]{display:none}
   .mprev{left:8px!important;right:8px;top:auto!important;bottom:64px;width:auto}
   .mjbar{bottom:60px}
   .mhint{bottom:66px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}

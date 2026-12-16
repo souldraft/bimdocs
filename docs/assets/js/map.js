@@ -61,7 +61,8 @@ vp.addEventListener('wheel',function(e){e.preventDefault();var r=vp.getBoundingC
   if(e.deltaMode===0&&Math.abs(dy)<40){f=Math.exp(Math.max(-.1,Math.min(.1,-dy*.01)));if(Z.run)Z.tk=S.k;fitted=0;zoomAt(S.k*f,cx,cy)}  /* trackpad pinch: follows the fingers */
   else{f=dy<0?1.1:1/1.1;zoomSmooth(zbase()*f,cx,cy)}  /* one Ctrl + wheel notch: 10% */
   hint()},{passive:false});
-vp.addEventListener('dblclick',function(e){if(e.target.closest('.mb'))return;var r=vp.getBoundingClientRect();zoomSmooth(Math.min(zbase()*1.4,Math.max(1,zbase())),e.clientX-r.left,e.clientY-r.top)});
+/* a click or double-click on empty space does nothing but start a drag: no zoom jump */
+vp.addEventListener('dblclick',function(e){e.preventDefault()});
 /* ---- keyboard */
 shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea')&&e.key!=='Escape')return;var v=size(),st=80;
   if(e.key==='+'||e.key==='='){zoomSmooth(zbase()*1.2,v.w/2,(v.h+mhH())/2)}else if(e.key==='-'||e.key==='_'){zoomSmooth(zbase()/1.2,v.w/2,(v.h+mhH())/2)}
@@ -70,7 +71,7 @@ shell.addEventListener('keydown',function(e){if(e.target.closest('input,textarea
   else if(e.key==='Escape'){closePrev();$$('.mpop[open]').forEach(function(d){d.open=false})}else return;e.preventDefault()});
 /* ---- zoom bar */
 $$('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var v=size(),z=b.dataset.zoom;if(z==='fit')fit(1);else if(z==='100')zoomSmooth(1,v.w/2,(v.h+mhH())/2);else zoomSmooth(zbase()*(z>0?1.2:1/1.2),v.w/2,(v.h+mhH())/2)})});
-var fsb=$('[data-fs]');fsb&&fsb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(shell.requestFullscreen)shell.requestFullscreen()});
+var fsb=$('.mzoom [data-mfs]');  /* not [data-fs]: the page root carries data-fs for text size, which made every click go full screen */fsb&&fsb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(shell.requestFullscreen)shell.requestFullscreen()});
 document.addEventListener('fullscreenchange',function(){setTimeout(function(){apply()},60)});
 var lastW=size().w;addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(function(){var v=size(),wc=Math.abs(v.w-lastW)>40;lastW=v.w;if(fitted&&wc&&!start&&!Z.run)fit();else apply()},150)});
 /* ---- hint */
