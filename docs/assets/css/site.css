@@ -1149,3 +1149,5 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 .grid.chap .tile :is(h2,h3){grid-column:2;font-size:17px}
 .grid.chap .tile p{grid-column:2;max-width:78ch}
 @media (max-width:620px){.grid.chap .tile{grid-template-columns:1fr;padding:14px 4px}.grid.chap .tile>*{grid-column:1!important;grid-row:auto!important}.grid.chap .tile .n{padding:0}}
+.grid.chap .tile :is(h2,h3){margin:0}
+.grid.chap .tile p{margin:2px 0 0}
