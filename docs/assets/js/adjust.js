@@ -40,7 +40,7 @@
   pop.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('adj-x')) { close(); return; }
-    if (b.classList.contains('adj-r')) { S = {}; save(S); apply(); try { localStorage.removeItem('bd-pw'); } catch (x) {} H.style.removeProperty('--pw'); draw(); return; }
+    if (b.classList.contains('adj-r')) { S = {}; save(S); apply(); try { localStorage.removeItem('bd-pw'); localStorage.removeItem('bd-theme'); } catch (x) {} var dk = false; try { dk = matchMedia('(prefers-color-scheme: dark)').matches; } catch (x) {} if (window.bdSetTheme) window.bdSetTheme(dk ? 'dark' : 'light', false); else H.dataset.theme = dk ? 'dark' : 'light'; H.style.removeProperty('--pw'); draw(); return; }
     var k = b.dataset.k, v = b.dataset.v; if (!k) return;
     if (k === 'mo') { if (cur('mo') !== v) { try { localStorage.setItem('bd-motion', v); } catch (x) {} location.reload(); } return; }
     if (k === 'th') { if (window.bdSetTheme) window.bdSetTheme(v, true); else { H.dataset.theme = v; try { localStorage.setItem('bd-theme', v); } catch (x) {} } }

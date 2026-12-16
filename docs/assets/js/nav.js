@@ -63,6 +63,7 @@ function makeDrawer(){
 }
 function openD(){if(!drw)makeDrawer();var tb=top&&top.offsetHeight?top:$('#mhead');var hb=tb?Math.max(0,tb.getBoundingClientRect().bottom):0;
   drw.style.top=hb+'px';drw.style.maxHeight='calc(100dvh - '+(hb+(H.classList.contains('has-bbar')?64:0))+'px)';veil.style.top=hb+'px';
+  if(tb&&tb.id==='mhead'&&tb.parentNode&&drw.parentNode!==tb.parentNode){var sh=tb.parentNode;sh.appendChild(veil);sh.appendChild(drw);drw.style.zIndex='20';veil.style.zIndex='19';[drw,veil].forEach(function(x){['pointerdown','wheel','dblclick','touchstart'].forEach(function(t){x.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});x.addEventListener('keydown',function(e){if(e.key!=='Escape')e.stopPropagation()})})}
   drw.hidden=false;loadC(function(){if(!tab)tab=curTab();$$('.drw-tabs button',drw).forEach(function(b){$('i',b).textContent=(C[b.dataset.k]||[]).length||''});drawC();
     var a=$('.drw-list [aria-current]',drw);if(a)a.scrollIntoView({block:'center'});H.style.setProperty('--dh',drw.offsetHeight+'px')});
   H.style.setProperty('--dh',drw.offsetHeight+'px');
