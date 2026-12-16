@@ -20,49 +20,82 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=0878ba77">
+<link rel="stylesheet" href="../../assets/css/site.css?v=9122f1e3">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <style>
-.tl{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px 6px;margin:18px 0 22px}
-.tl-mode{display:flex;align-items:center;gap:6px;margin:0 0 14px}.tl-mode .sp{flex:1}
-.seg{font:500 13px/1 var(--sans);border:1px solid var(--line2);background:transparent;color:var(--fg);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.tl{margin:18px 0 22px}
+.wb{--ok:#18794e;--wn:#a35c00;--no:#c4320a}
+html[data-theme=dark] .wb{--ok:#5fd39a;--wn:#f5b04f;--no:#ff8b6b}
+.wb-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}.wb-top .sp{flex:1}
+.seg{font:500 13px/1 var(--sans);border:1px solid var(--line2);background:transparent;color:var(--fg);border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap;min-height:34px}
+.seg.sm{font-size:12.5px;padding:6px 10px;min-height:30px}
 .seg:hover{background:var(--soft)}.seg.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.tl-reset{font:12px/1 var(--sans);background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.tl-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px 12px}
-.tl-f{display:flex;flex-direction:column;gap:4px;min-width:0}
-.tl-f .lb,.tl-chk .lb{font-size:12px;line-height:1.3;color:var(--mut)}
-.tl-c{grid-column:span 2}.segs{display:flex;flex-wrap:wrap;gap:5px}
-.tl .fld{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:0 9px 0 0;background:var(--bg)}
+.segs{display:flex;flex-wrap:wrap;gap:5px}.wb-u{gap:0}.wb-u .seg{border-radius:0}.wb-u .seg:first-child{border-radius:999px 0 0 999px}.wb-u .seg:last-child{border-radius:0 999px 999px 0;margin-left:-1px}
+.wb-lnk{font:13px/1 var(--sans);background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.wb-lnk:hover{color:var(--fg)}
+.wb-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:20px;align-items:start}
+.wb-l,.wb-r{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:16px 18px}
+.wb-r{position:sticky;top:84px;box-shadow:0 24px 60px -34px rgb(var(--glow) / .55)}
+.wb-pre{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}.wb-pre:empty{display:none}
+.wb-pre .lb{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.tl-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 12px}
+.tl-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tl-f .lb{font-size:12.5px;line-height:1.3;color:var(--mut)}
+.tl-c{grid-column:1/-1}
+.tl .fld{display:flex;align-items:center;border:1px solid var(--line2);border-radius:9px;padding:0 10px 0 0;background:var(--bg);min-height:40px}
 .tl .fld:focus-within{outline:2px solid var(--fg);outline-offset:1px}
-.tl input{flex:1;min-width:0;font:inherit;font-size:15px;font-variant-numeric:tabular-nums;padding:7px 0 7px 10px;border:0;background:transparent;color:var(--fg);outline:0}
+.tl input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;padding:8px 0 8px 11px;border:0;background:transparent;color:var(--fg);outline:0}
 .tl .fld i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
-.tl-chk{border-top:1px dashed var(--line2);margin-top:14px;padding-top:10px}.tl-chk .lb{margin:0 0 8px}
-.tl-cres{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.tl-cres li{padding:6px 10px;border-radius:7px;margin:0 0 5px;background:var(--soft)}
-.tl-cres li.bad{outline:1.5px solid var(--fg)}.tl-cres b{margin-right:4px}
-.tl-out{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-.tl-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.tl-main .ml{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);width:100%}
-.tl-main .mv{font-family:var(--serif);font-size:40px;line-height:1.05;font-weight:400;font-variant-numeric:tabular-nums}
+.tl-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.tl-main .ml{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);width:100%;margin-bottom:6px}
+.tl-main .mv{font-family:var(--mono);font-size:38px;line-height:1.05;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .tl-main .mu{font-style:normal;color:var(--mut);font-size:15px}
-.tl-st{margin:8px 0 12px;font-size:14.5px;padding-left:10px;border-left:3px solid var(--line2)}
-.tl-st.good{border-color:var(--fg)}.tl-st.bad{border-color:var(--fg);background:var(--mark);padding:6px 10px}
-.tl-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 12px}
-.tl-stats div{background:var(--soft);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
-.tl-stats span{font-size:11.5px;color:var(--mut)}.tl-stats b{font-size:17px;font-variant-numeric:tabular-nums}.tl-stats i{font-style:normal;font-size:11.5px;color:var(--mut)}
-.tl-d{border-top:1px solid var(--line);padding:2px 0}
-.tl-d summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:600;list-style:none}
+.wb-v{display:flex;align-items:flex-start;gap:9px;margin:12px 0 14px;font-size:14.5px;line-height:1.45}
+.vb{flex:none;display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:4px 8px;margin-top:1px}
+.vb:empty{display:none}.vb.ok{color:var(--ok)}.vb.wn{color:var(--wn)}.vb.no{color:var(--no)}
+.tl-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tl-stats div{background:var(--soft);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl-stats span{font-size:11.5px;line-height:1.3;color:var(--mut)}.tl-stats b{font-family:var(--mono);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tl-stats i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.wb-fig{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg)}
+.wb-fig svg{display:block;width:100%;height:auto;max-height:240px;color:var(--fg)}
+.wb-fig .sk{fill:none;stroke:currentColor;stroke-width:1.5}.wb-fig .dsh{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3}
+.wb-fig .ar{fill:rgb(var(--glow) / .16);stroke:rgb(var(--glow));stroke-width:1.5}.wb-fig .sf{fill:var(--soft)}
+.wb-fig text{font:11px var(--mono);fill:var(--mut)}.wb-fig text.b{fill:var(--fg);font-weight:500}
+.wb-copy{width:100%;justify-content:center}
+.wb-acc{margin-top:14px}
+.tl-d{border-top:1px solid var(--line);padding:2px 0}.tl-d:last-child{border-bottom:1px solid var(--line)}
+.tl-d summary{cursor:pointer;padding:12px 0;font-size:14.5px;font-weight:600;list-style:none}
 .tl-d summary::-webkit-details-marker{display:none}.tl-d summary::after{content:' +';color:var(--mut)}.tl-d[open] summary::after{content:' −'}
-.tl-steps,.tl-bim{margin:0 0 12px;padding-left:22px;font-size:14px;line-height:1.55}.tl-steps li,.tl-bim li{margin:0 0 6px}
+.tl-d summary .mut{font-weight:400}
+.tl-steps,.tl-bim{margin:0 0 14px;padding-left:22px;font-size:14px;line-height:1.6}.tl-steps li,.tl-bim li{margin:0 0 7px}
 .tl-bim code{font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px}
-.tk{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--fg);border-radius:99px;padding:3px 6px;margin-left:4px;vertical-align:1px}
-.tk.no,.tk.wn{background:var(--mark)}
-.tl-src{font-size:13px;color:var(--mut);margin:0 0 6px;padding-left:18px;line-height:1.5}
+.tl-chkin{margin:4px 0 0}.tl-cres{list-style:none;margin:10px 0 14px;padding:0;font-size:14px}.tl-cres li{padding:7px 10px;border-radius:8px;margin:0 0 5px;background:var(--soft)}
+.tl-cres .vb{margin-right:6px}
+.tk{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:3px 6px;margin-left:4px;vertical-align:1px}
+.wb .tk.ok{color:var(--ok)}.wb .tk.wn{color:var(--wn)}.wb .tk.no{color:var(--no)}
+.tl-src{font-size:13px;color:var(--mut);margin:0 0 14px;padding-left:18px;line-height:1.55}
+.wb-bar{display:none}
+.tick{animation:wbtick .24s ease-out}
+@keyframes wbtick{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+html.mo-off .tick{animation:none}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
 .tl-hub{list-style:none;margin:0 0 26px;padding:0}
 .tl-hub li{border-top:1px solid var(--line)}.tl-hub li:last-child{border-bottom:1px solid var(--line)}
 .tl-hub a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:13px 0;text-decoration:none}
-.tl-hub .dc{font:500 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .tl-hub b{font-size:16.5px}.tl-hub small{grid-column:1/-1;color:var(--mut);font-size:13.5px;margin-top:-6px}.tl-grp{border:0;padding:0;scroll-margin-top:96px;font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 6px}.tl-hub .go{color:var(--mut)}
-@media (max-width:560px){.tl{padding:14px 12px 4px}.tl-in{grid-template-columns:1fr 1fr}.tl-c{grid-column:1/-1}.tl-main .mv{font-size:34px}}
+@media (max-width:820px){
+ .wb-grid{grid-template-columns:1fr;gap:14px}.wb-r{position:static}
+ .wb-l,.wb-r{padding:14px}
+ .tl-in{grid-template-columns:1fr 1fr}
+ .tl-main .mv{font-size:32px}
+ .wb-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--fg);border-radius:14px;background:var(--bg);color:var(--fg);font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 36px -18px rgb(var(--glow) / .8);opacity:0;transform:translateY(130%);pointer-events:none;transition:opacity .2s,transform .2s}
+ .wb.bar-on .wb-bar{opacity:1;transform:none;pointer-events:auto}
+ .wb-bar .bl{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);max-width:34%}
+ .wb-bar .bv{flex:1;font-family:var(--mono);font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .wb-bar .vb{margin:0}
+ html.mo-off .wb-bar{transition:none}
+}
+@media (max-width:420px){.tl-in{grid-template-columns:1fr}}
 @media print{.tl{display:none}}
 </style>
 </head>
@@ -77,7 +110,7 @@
 <button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
 <button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div></div></header>
-<main id="main" class="wrap" style="max-width:820px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>FM</span><span class="sep">/</span><span>Energy use intensity and carbon</span></nav><span class="eyebrow">Calculator · FM</span><h1 style="margin-bottom:6px">Energy use intensity and carbon</h1><p class="mut" style="margin:0">Annual energy, floor area and grid emission factor in; EUI, operational carbon and a comparison with the benchmark you enter out.</p><div class="tl" data-tool="eui"><noscript>This calculator needs JavaScript.</noscript></div><p class="small">Learn the method: <a href="../../learn/operations/06/6-1/">Card 6.1 Energy, water and carbon in use</a></p><h2 style="font-size:15px;margin:18px 0 6px">Basis and limits <span class="mut small" style="font-weight:400">· checked 13 Dec 2026</span></h2><ul class="tl-src"><li>EUI (called EPI in ECBC and BEE documents) = annual energy ÷ floor area, in kWh/m²/yr. ECBC 2017 and the BEE star rating programme for commercial buildings both use annual energy per m². BEE bands depend on building type and climate, so take the benchmark from the current BEE table.</li><li>Grid emission factor from the CEA CO₂ Baseline Database for the Indian power sector. The starting value of 0.716 kgCO₂/kWh sits in the 0.71 to 0.72 range of recent editions (FY 2023-24); Check the latest edition. The factor covers CO₂ only.</li><li>ISO 50001: energy management systems, with an energy baseline, energy performance indicators and a plan, do, check, act cycle.</li></ul><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
+<main id="main" class="wrap" style="max-width:1120px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>FM</span><span class="sep">/</span><span>Energy use intensity and carbon</span></nav><span class="eyebrow">Calculator · FM</span><h1 style="margin-bottom:6px">Energy use intensity and carbon</h1><p class="mut" style="margin:0">Annual energy, floor area and grid emission factor in; EUI, operational carbon and a comparison with the benchmark you enter out.</p><div class="tl" data-tool="eui"><noscript>This calculator needs JavaScript.</noscript></div><details class="tl-basis"><summary>Basis and limits <span class="mut small">· checked 13 Dec 2026</span></summary><ul class="tl-src"><li>EUI (called EPI in ECBC and BEE documents) = annual energy ÷ floor area, in kWh/m²/yr. ECBC 2017 and the BEE star rating programme for commercial buildings both use annual energy per m². BEE bands depend on building type and climate, so take the benchmark from the current BEE table.</li><li>Grid emission factor from the CEA CO₂ Baseline Database for the Indian power sector. The starting value of 0.716 kgCO₂/kWh sits in the 0.71 to 0.72 range of recent editions (FY 2023-24); Check the latest edition. The factor covers CO₂ only.</li><li>ISO 50001: energy management systems, with an energy baseline, energy performance indicators and a plan, do, check, act cycle.</li></ul></details><p class="small">Learn the method: <a href="../../learn/operations/06/6-1/">Card 6.1 Energy, water and carbon in use</a></p><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
 <footer class="foot"><div class="wrap foot-in">
 <div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
 <nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../about/#mistakes">Report a mistake</a></nav>
@@ -102,11 +135,11 @@
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=0878ba77" defer></script>
-<script src="../../assets/js/motion.js?v=0878ba77" defer></script>
-<script src="../../assets/js/adjust.js?v=0878ba77" defer></script>
-<script src="../../assets/js/nav.js?v=0878ba77" defer></script>
-<script src="../../assets/js/calc.js?v=0878ba77" defer></script>
-<script src="../../assets/js/tools.js?v=0878ba77" defer></script>
+<script src="../../assets/js/site.js?v=9122f1e3" defer></script>
+<script src="../../assets/js/motion.js?v=9122f1e3" defer></script>
+<script src="../../assets/js/adjust.js?v=9122f1e3" defer></script>
+<script src="../../assets/js/nav.js?v=9122f1e3" defer></script>
+<script src="../../assets/js/calc.js?v=9122f1e3" defer></script>
+<script src="../../assets/js/tools.js?v=9122f1e3" defer></script>
 </body>
 </html>
