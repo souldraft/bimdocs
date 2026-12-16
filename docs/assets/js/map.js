@@ -79,7 +79,7 @@ function hint(){var h=$('#mhint');if(h&&!h.classList.contains('gone')){h.classLi
 setTimeout(hint,6000);
 /* ---- detail, loaded the first time it is needed */
 var DET=null,detP=null;
-function loadDetail(){if(detP)return detP;detP=fetch(ROOT+'map/detail.json').then(function(r){return r.json()}).then(function(d){DET=d;paintDetail();return d}).catch(function(){});return detP}
+function loadDetail(){if(detP)return detP;detP=fetch(ROOT+'map/detail.json?h='+(w.dataset.det||'')).then(function(r){return r.json()}).then(function(d){DET=d;paintDetail();return d}).catch(function(){});return detP}
 function depth(){try{return localStorage.getItem('bd-depth')||'full'}catch(e){return 'full'}}
 function paintDetail(){if(!DET)return;var full=depth()!=='plain';boxes.forEach(function(b){var d=DET[b.dataset.id];if(!d)return;var m=$('.md',b);
   m.innerHTML='';var t=document.createTextNode(full&&!w.classList.contains('std')?d[1]:d[0]);

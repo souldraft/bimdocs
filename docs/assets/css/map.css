@@ -27,7 +27,7 @@ html.mo-off .mw.glide{transition:none}
 .mlab.key rect{stroke:var(--fg);stroke-width:1.6}
 .mlab text{font:500 11px var(--sans);fill:var(--mut)}
 .mlab.key text{fill:var(--fg);font-weight:600}
-.mkn{fill:var(--fg)}.mknt{font:700 10px var(--mono);fill:var(--bg);text-anchor:middle}
+.mkn{fill:var(--fg)}.mlab text.mknt,.mlab.key text.mknt{font:700 10px var(--mono);fill:var(--bg);text-anchor:middle}
 .mjp{fill:none;stroke:var(--fg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
 .mw.journey .mjp{opacity:1;transition:stroke-dashoffset .3s ease-out,opacity .2s}
 /* stage header */
@@ -266,3 +266,7 @@ html.mo-off .mw .mb,html.mo-off .mw .me,html.mo-off .mw .mlab{transition:none!im
 }
 @media print{.mtbl{display:none!important}}
 @media (max-width:440px){.mtbl-x{display:none}}
+
+/* boxes with no one-line summary keep a two line title when zoomed in */
+.mw[data-zl=near] .mb:has(.md:empty) b,.mw[data-zl=close] .mb:has(.md:empty) b{-webkit-line-clamp:2}
+.mb .md:empty{display:none!important}
