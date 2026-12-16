@@ -739,6 +739,8 @@ html[data-theme=light]{color-scheme:only light}
 }
 /* the hero words stop before the figure's left fist at every desktop size, so text never runs over the arm */
 @media (min-width:701px) and (min-aspect-ratio:3/4){.say{max-width:min(560px,40vw,max(240px,calc(47.7vw - min(76vh,880px) * .264 - 12px)))}}
+/* phone: the hero words and the figure sit above the phone bar, so "No sign-up" is never hidden under it */
+@media (max-width:700px){html.has-bbar .say{bottom:calc(64px + env(safe-area-inset-bottom) + 1.5svh)}html.has-bbar #figwrap{bottom:calc(47svh + 36px);height:31svh}}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */

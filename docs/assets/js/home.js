@@ -150,7 +150,7 @@
       for (const c of e.children) { const g = document.createRange(); g.selectNodeContents(c); push(g.getBoundingClientRect()); }
     });
     const q = img.getBoundingClientRect();
-    if (q.width) push({ left: q.left + q.width * .3, right: q.right - q.width * .3, top: q.top + q.height * .08, bottom: q.bottom - q.height * .1, width: 1, height: 1 }, 0);
+    if (q.width) push({ left: q.left + q.width * .3, right: q.right - q.width * .3, top: q.top + q.height * .02, bottom: q.bottom - q.height * .1, width: 1, height: 1 }, 0);
     return out;
   }
   const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
