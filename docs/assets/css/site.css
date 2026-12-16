@@ -1092,3 +1092,11 @@ html[data-depth=plain] .srail span[data-h=tech],html[data-depth=plain] .card-pag
 html.pd main,html.pd .foot{animation:pd-in .26s cubic-bezier(.2,.75,.15,1) backwards}
 @keyframes pd-in{from{opacity:0;transform:translate3d(0,-12px,0)}}
 html.pd-out main,html.pd-out .foot{opacity:0;transform:translate3d(0,6px,0);transition:opacity .13s ease,transform .13s ease}
+/* QA: the floating breadcrumb chip sat over body text on phones; the section strip already shows where you are */
+@media (max-width:760px){.cpill{display:none!important}}
+/* QA: keep the toast clear of the floating section pill */
+html:has(.rpw.on) .toast{bottom:76px}
+@media (max-width:760px){html.has-bbar .toast{bottom:calc(84px + env(safe-area-inset-bottom))}html.has-bbar:has(.rpw.on) .toast{bottom:calc(134px + env(safe-area-inset-bottom))}}
+/* QA: Plain on book and delivery chapters folds the technical layer and the comparison tables, wherever they sit */
+html[data-depth=plain] .art:has(.chap-body) :is(#tech,#compare,#roles){display:none}
+html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]),html[data-depth=plain] .srail span:is([data-h=compare],[data-h=roles]){display:none}

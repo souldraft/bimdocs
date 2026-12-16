@@ -193,7 +193,7 @@ ml&&ml.addEventListener('click',function(e){if(e.target===ml||e.target.closest('
 /* ---- top bar: close goes back where you came from, or home */
 var xcl=$('[data-mclose]');xcl&&xcl.addEventListener('click',function(){var ref='';try{ref=document.referrer?new URL(document.referrer):''}catch(e){}
   if(ref&&ref.host===location.host&&ref.pathname!==location.pathname&&history.length>1)history.back();else location.href=ROOT});
-var xad=$('[data-madjust]');xad&&xad.addEventListener('pointerdown',function(e){e.stopPropagation()});xad&&xad.addEventListener('click',function(e){e.stopPropagation();var b=$('.top [data-adjust]');b&&b.click();var p=$('#adj');if(p){p.style.top=(mhH()+6)+'px';p.style.right='12px'}});
+var xad=$('[data-madjust]');xad&&xad.addEventListener('pointerdown',function(e){e.stopPropagation()});xad&&xad.addEventListener('click',function(e){e.stopPropagation();var b=$('.top [data-adjust]');b&&b.click();var p=$('#adj');if(p){if(p.parentNode!==shell){shell.appendChild(p);['pointerdown','wheel','dblclick','touchstart','keydown'].forEach(function(t){p.addEventListener(t,function(e){e.stopPropagation()},{passive:true})})}p.style.top=(mhH()+6)+'px';p.style.right='12px';p.style.zIndex='20'}});
 var xmn=$('[data-mmenu]');xmn&&xmn.addEventListener('click',function(e){e.stopPropagation();var b=$('.top [data-drawer]');b&&b.click()});
 /* ---- start */
 addEventListener('storage',function(e){if(e.key==='bd-learned')ticks()});

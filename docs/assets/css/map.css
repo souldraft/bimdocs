@@ -206,3 +206,9 @@ html.mo-off .mw.glide{transition:none}
   html.has-bbar .mpop .pop,.mpop .pop{bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 @media print{.mhead{display:none!important}.mappage .mapshell{position:static}}
+
+.mh-r [data-mmenu] .x-i{display:none}.mh-r [data-mmenu][aria-expanded=true] .x-i{display:block}.mh-r [data-mmenu][aria-expanded=true] svg:not(.x-i){display:none}
+/* QA: at Fit zoom the hidden kicker still took room, so two line titles were cut in half */
+.mw[data-zl=far] .mb{justify-content:center}
+.mw[data-zl=far] .mb .mk{display:none}
+.mw[data-zl=far] .mb b{font-size:29px;line-height:1.08}

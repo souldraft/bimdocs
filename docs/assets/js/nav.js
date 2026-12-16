@@ -55,21 +55,21 @@ function makeDrawer(){
     '<div class="drw-tabs" role="tablist">'+DN.map(function(x){return '<button type="button" role="tab" data-k="'+x[0]+'">'+x[1]+' <i></i></button>'}).join('')+'</div>'+
     '<div class="drw-list" role="tabpanel"><p class="mut small">Loading the contents…</p></div></div>';
   veil=el('div','drw-veil');veil.setAttribute('aria-hidden','true');
-  B.appendChild(veil);B.appendChild(drw);$$('[data-drawer],[data-bb=drawer]').forEach(function(b){b.setAttribute('aria-controls','drw')});
+  B.appendChild(veil);B.appendChild(drw);$$('[data-drawer],[data-bb=drawer],[data-mmenu]').forEach(function(b){b.setAttribute('aria-controls','drw')});
   drw.addEventListener('click',function(e){var b=e.target.closest('.drw-tabs button');if(b){tab=b.dataset.k;$('#drq',drw).value='';drawC();return}
     if(e.target.closest('a'))closeD(true)});
   $('#drq',drw).addEventListener('input',drawC);
   veil.addEventListener('click',function(){closeD()});
 }
-function openD(){if(!drw)makeDrawer();var hb=top?Math.max(0,top.getBoundingClientRect().bottom):0;
+function openD(){if(!drw)makeDrawer();var tb=top&&top.offsetHeight?top:$('#mhead');var hb=tb?Math.max(0,tb.getBoundingClientRect().bottom):0;
   drw.style.top=hb+'px';drw.style.maxHeight='calc(100dvh - '+(hb+(H.classList.contains('has-bbar')?64:0))+'px)';veil.style.top=hb+'px';
   drw.hidden=false;loadC(function(){if(!tab)tab=curTab();$$('.drw-tabs button',drw).forEach(function(b){$('i',b).textContent=(C[b.dataset.k]||[]).length||''});drawC();
     var a=$('.drw-list [aria-current]',drw);if(a)a.scrollIntoView({block:'center'});H.style.setProperty('--dh',drw.offsetHeight+'px')});
   H.style.setProperty('--dh',drw.offsetHeight+'px');
   requestAnimationFrame(function(){H.classList.add('drw-open')});
-  $$('[data-drawer],[data-bb=drawer]').forEach(function(b){b.setAttribute('aria-expanded','true')});
+  $$('[data-drawer],[data-bb=drawer],[data-mmenu]').forEach(function(b){b.setAttribute('aria-expanded','true')});
   var f=$('.drw-tabs [aria-selected=true]',drw)||$('.drw-tabs button',drw);f&&f.focus({preventScroll:true})}
-function closeD(nav){if(!drw||drw.hidden)return;H.classList.remove('drw-open');$$('[data-drawer],[data-bb=drawer]').forEach(function(b){b.setAttribute('aria-expanded','false')});
+function closeD(nav){if(!drw||drw.hidden)return;H.classList.remove('drw-open');$$('[data-drawer],[data-bb=drawer],[data-mmenu]').forEach(function(b){b.setAttribute('aria-expanded','false')});
   var done=function(){if(!H.classList.contains('drw-open'))drw.hidden=true};if(still()||nav)done();else setTimeout(done,260);if(!nav&&dbtn)dbtn.focus({preventScroll:true})}
 function toggleD(){drw&&!drw.hidden&&H.classList.contains('drw-open')?closeD():openD()}
 if(dbtn){dbtn.setAttribute('aria-expanded','false');dbtn.addEventListener('click',toggleD)}
