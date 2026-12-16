@@ -880,6 +880,22 @@ html[data-depth=plain] .card-page .oncard a:is([href="#tech"],[href="#formula"],
 .pint{max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (min-width:900px){.lk-grid{grid-template-columns:repeat(3,1fr)}}
 
+/* look pass: one soft orange glow, the only colour on the site */
+/* home: the glow sits behind the buttons and fades on every side, so no section ends on a hard orange edge */
+.hx-stick::after{top:44%;bottom:auto;width:120vw;height:62%;background:radial-gradient(closest-side,rgb(var(--glow) / .34),rgb(var(--glow) / .11) 58%,transparent)}
+.hx.on .hx-stick::after{opacity:calc(1 - var(--a,0) * .75)}
+.he .glow{top:30%;bottom:auto;width:110vw;height:80%;background:radial-gradient(closest-side,rgb(var(--glow) / .32),rgb(var(--glow) / .1) 58%,transparent)}
+main:has(.he)+.foot{margin-top:0}
+/* page headings: a faint glow behind the backdrop word */
+.page-h[data-backdrop]::before{content:"";position:absolute;right:0;top:0;width:min(560px,60%);height:100%;background:radial-gradient(closest-side,rgb(var(--glow) / .16),transparent);z-index:-2;pointer-events:none}
+html[data-theme=dark] .page-h[data-backdrop]::before{background:radial-gradient(closest-side,rgb(var(--glow) / .2),transparent)}
+/* reading progress in the glow colour */
+.rprog i{background:rgb(var(--glow))}
+/* the main button warms on hover */
+.btn:not(.ghost):hover{opacity:1;box-shadow:0 10px 28px -10px rgb(var(--glow) / .75)}
+.btn.ghost:hover{box-shadow:0 8px 24px -14px rgb(var(--glow) / .7)}
+@media print{.page-h[data-backdrop]::before,.glow,.hx-stick::after{display:none}}
+
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}
