@@ -392,12 +392,16 @@ dl.gl dd .tech{color:var(--mut);font-size:14.5px;margin-top:4px}
 .dc.seen .draw,.dc:hover .draw{stroke-dashoffset:0}
 @media (max-width:1060px){.dcs{grid-template-columns:1fr 1fr}.dc{min-height:520px}}
 @media (max-width:620px){.dcs{grid-template-columns:1fr}.dc{min-height:0}}
+/* five boards: three over two on wide screens, and the odd last one spans the row on two columns */
+@media (min-width:1061px){.dcs{grid-template-columns:repeat(6,1fr)}.dcs>.dc{grid-column:span 2}.dcs>.dc:nth-child(3n+1):nth-last-child(2),.dcs>.dc:nth-child(3n+2):last-child{grid-column:span 3}}
+@media (min-width:901px) and (max-width:1060px){.dcs>.dc:nth-child(odd):last-child{grid-column:1/-1}}
 
 /* ---- content protection (deterrence only) ---- */
-body:not(.export){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]:not([contenteditable=false]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none;user-drag:none}
-@media print{body:not(.export) > *{display:none!important}body:not(.export)::before{content:"bimdocs: use Export PDF on a chapter page to save a chapter.";display:block;padding:40px;font:16px sans-serif;color:#000}}
+/* the browser's own print shows only a note: PDFs come from the Save as PDF button, as page images */
+@media print{body > *{display:none!important}body::before{content:"To save this as a PDF, use the Card PDF, Series PDF or Chapter PDF button on the page.";display:block;padding:40px;font:16px sans-serif;color:#000}body.export::before{content:"To save this as a PDF, use the Save as PDF button on the page."}}
 .dc .tag{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--mut)}
 .dc .tag.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
@@ -438,6 +442,8 @@ body.export{background:var(--soft)}
 .xtoc li{padding:5px 0;border-top:1px solid var(--line);break-inside:avoid}
 .xtoc span{font:500 12px var(--mono);color:var(--mut);margin-right:6px}
 .wmk,.xfoot{display:none}
+.xbar [data-print][aria-busy=true]{cursor:progress;opacity:.75}
+.xbar [data-pdfmsg].err{color:var(--fg);font-weight:600}
 @media print{
   body.export{background:#fff}
   body.export > *:not(.xdoc):not(.wmk):not(.xfoot){display:none!important}

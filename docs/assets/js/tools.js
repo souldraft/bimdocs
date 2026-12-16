@@ -712,6 +712,126 @@
         };
       },
       chk: [['tot', 'Total facility power', 'kW'], ['P', 'PUE', '']]
+    },
+
+    mtbf: {
+      i: [['run', 'Operating hours in the period', 'h', 8400], ['nf', 'Failures in the period', '', 4],
+          ['rep', 'Total repair time', 'h', 36], ['tgt', 'Target availability', '%', 99]],
+      run: function (v) {
+        if (v.run <= 0 || v.rep < 0 || v.nf < 0 || v.tgt <= 0 || v.tgt >= 100) return null;
+        if (v.nf < 1) return {
+          main: ['MTBF', 'No failures', ''], stats: [],
+          status: [true, 'No failures in the period, so MTBF and MTTR cannot be worked out yet. Availability for the period was 100%.'],
+          steps: ['MTBF = operating hours ÷ failures needs at least one failure. Keep logging: one failure in ' + f(v.run) + ' h would give MTBF = ' + u(v.run, 'h', 0) + '.'],
+          bim: ['Log every breakdown as a work order with start and finish times, so MTBF and MTTR come from the CMMS history.'],
+          vals: { M: NaN, R: NaN, A: 100 }
+        };
+        var M = v.run / v.nf, R = v.rep / v.nf, A = 100 * M / (M + R), need = R * v.tgt / (100 - v.tgt), cA = A >= v.tgt - 1e-9;
+        var down = 8760 * (1 - A / 100);
+        return {
+          main: ['Availability', A, '%', 2],
+          stats: [['MTBF', M, 'h', 0], ['MTTR', R, 'h', 1], ['MTBF needed for target', need, 'h', 0], ['Downtime a year', down, 'h at this A', 0]],
+          status: [cA, cA ? 'Meets the ' + f(v.tgt) + '% target.' : 'Below the ' + f(v.tgt) + '% target. Cut repair time (spares, skills, access) or failures (root cause analysis, PPM).'],
+          steps: [
+            'MTBF = operating hours ÷ failures = ' + f(v.run) + ' ÷ ' + f(v.nf) + ' = ' + u(M, 'h', 0) + '. Count only the hours the asset was meant to run.',
+            'MTTR = repair hours ÷ repairs = ' + f(v.rep) + ' ÷ ' + f(v.nf) + ' = ' + u(R, 'h', 1) + '. Each failure is taken as one repair.',
+            'Availability A = MTBF ÷ (MTBF + MTTR) = ' + f(M, 0) + ' ÷ (' + f(M, 0) + ' + ' + f(R, 1) + ') = ' + u(A, '%', 2) + '. Target ' + f(v.tgt) + '% ' + ok(cA),
+            'To meet the target at this MTTR: MTBF ≥ MTTR × target ÷ (100 − target) = ' + f(R, 1) + ' × ' + f(v.tgt) + ' ÷ ' + f(100 - v.tgt, 2) + ' = ' + u(need, 'h', 0) + '.',
+            'Over a full year of 8,760 h this availability leaves (1 − A) × 8,760 = ' + u(down, 'h', 0) + ' of downtime.',
+            'This is inherent availability: it counts repair time only. Waiting for parts, permits or a vendor adds downtime, so the availability users see is lower.'
+          ],
+          bim: ['Link each CMMS asset to its model element through the COBie <code>Component</code> name or tag, so failures and repairs build up against the right pump or AHU.',
+                'Log every breakdown as a work order with start and finish times. MTBF and MTTR then come from the CMMS history, not from memory.'],
+          vals: { M: M, R: R, A: A }
+        };
+      },
+      chk: [['M', 'MTBF', 'h'], ['R', 'MTTR', 'h'], ['A', 'Availability', '%']]
+    },
+
+    ppm: {
+      i: [['ahu', 'AHUs', '', 2], ['tahu', 'AHU service time', 'min', 360], ['vahu', 'AHU visits per year', '', 4],
+          ['fcu', 'Fan coil units', '', 40], ['tfcu', 'FCU filter clean time', 'min', 20], ['vfcu', 'FCU visits per year', '', 12],
+          ['pump', 'Pumps', '', 6], ['tpump', 'Pump service time', 'min', 60], ['vpump', 'Pump visits per year', '', 4],
+          ['dg', 'DG sets', '', 1], ['tdg', 'DG set service time', 'min', 240], ['vdg', 'DG set visits per year', '', 12],
+          ['oth', 'Other PPM from the full schedule', 'h/yr', 5120], ['prod', 'Productive hours per technician', 'h/yr', 1800]],
+      run: function (v) {
+        if (v.prod <= 0) return null;
+        var rows = [['AHUs', v.ahu, v.tahu, v.vahu], ['Fan coil units', v.fcu, v.tfcu, v.vfcu], ['Pumps', v.pump, v.tpump, v.vpump], ['DG sets', v.dg, v.tdg, v.vdg]];
+        var hrs = rows.map(function (r) { return r[1] * r[2] * r[3] / 60; });
+        var listed = hrs.reduce(function (a, b) { return a + b; }, 0), tot = listed + v.oth, ex = tot / v.prod, nt = Math.ceil(ex - 1e-9);
+        var spare = nt * v.prod - tot;
+        return {
+          main: ['Technicians for PPM', nt, nt === 1 ? 'technician' : 'technicians', 0],
+          stats: [['Total PPM', tot, 'h/yr', 0], ['Listed assets', listed, 'h/yr', 0], ['Before rounding', ex, 'technicians', 2], ['Spare capacity', spare, 'h/yr', 0]],
+          status: [true, f(nt, 0) + ' technician' + (nt === 1 ? '' : 's') + ' for planned work alone, with ' + f(spare, 0) + ' h a year left for breakdowns. Statutory tests by vendors, shift cover and reactive work are extra.'],
+          steps: rows.map(function (r, k) {
+            return r[0] + ': ' + f(r[1]) + ' × ' + f(r[2]) + ' min × ' + f(r[3]) + ' visits = ' + f(r[1] * r[2] * r[3], 0) + ' min = ' + u(hrs[k], 'h/yr', 1) + '.';
+          }).concat([
+            'Total PPM = Σ (task time × assets × visits) = ' + hrs.map(function (h) { return f(h, 1); }).join(' + ') + ' + ' + f(v.oth) + ' other = ' + u(tot, 'h/yr', 0) + '.',
+            'Technicians = total PPM ÷ productive hours = ' + f(tot, 0) + ' ÷ ' + f(v.prod) + ' = ' + f(ex, 2) + ', rounded up to ' + u(nt, '', 0) + ' (people come whole).',
+            'Productive hours are what is left of the paid year after leave, holidays, training and travel. The card example is 2,400 h gross × 0.75 = 1,800 h; use your own figure.'
+          ]),
+          bim: ['Count assets from a Revit schedule of <code>Mechanical Equipment</code> grouped by type, and check the count against the asset register before you size the team.',
+                'COBie <code>Job</code> rows hold each task with its frequency and duration per asset type; the CMMS turns them into recurring work orders for every component.'],
+          vals: { tot: tot, ex: ex, nt: nt }
+        };
+      },
+      chk: [['tot', 'Total PPM hours', 'h/yr'], ['ex', 'Technicians before rounding', '']]
+    },
+
+    lcc: {
+      i: [['cap', 'Capital cost', '₹ lakh', 100], ['run', 'Running cost per year', '₹ lakh/yr', 10],
+          ['n', 'Study period, n', 'years', 20], ['r', 'Real discount rate, r', '%', 6]],
+      run: function (v) {
+        if (v.n <= 0 || v.r <= -100) return null;
+        function af(rp) { var r = rp / 100; return Math.abs(r) < 1e-12 ? v.n : (1 - Math.pow(1 + r, -v.n)) / r; }
+        var AF = af(v.r), PV = v.run * AF, L = v.cap + PV, raw = v.run * v.n;
+        var lo = v.cap + v.run * af(v.r - 2), hi = v.cap + v.run * af(v.r + 2), sh = 100 * PV / L;
+        return {
+          main: ['Life-cycle cost', L, '₹ lakh, present value', 1],
+          stats: [['Annuity factor', AF, '', 2], ['PV of running cost', PV, '₹ lakh', 1], ['Running share', sh, '% of LCC', 0], ['Undiscounted total', v.cap + raw, '₹ lakh', 1]],
+          status: [true, 'Compare options on the same study period and rate: the lowest life-cycle cost wins. Running cost is ' + f(sh, 0) + '% of this one.'],
+          steps: [
+            'Rate as a decimal: r = ' + f(v.r) + ' ÷ 100 = ' + f(v.r / 100, 4) + '.',
+            Math.abs(v.r) < 1e-12 ? 'At r = 0 nothing is discounted, so AF = n = ' + u(AF, '', 2) + '.' :
+              'Annuity factor: AF = (1 − (1 + r)<sup>−n</sup>) ÷ r = (1 − ' + f(1 + v.r / 100, 4) + '<sup>−' + f(v.n) + '</sup>) ÷ ' + f(v.r / 100, 4) + ' = (1 − ' + f(Math.pow(1 + v.r / 100, -v.n), 4) + ') ÷ ' + f(v.r / 100, 4) + ' = ' + u(AF, '', 2) + '.',
+            'Present value of running cost = annual cost × AF = ' + f(v.run) + ' × ' + f(AF, 2) + ' = ' + u(PV, '₹ lakh', 1) + '.',
+            'Life-cycle cost = capital + PV of running cost = ' + f(v.cap) + ' + ' + f(PV, 1) + ' = ' + u(L, '₹ lakh', 1) + '.',
+            'Without discounting the running cost would be ' + f(v.run) + ' × ' + f(v.n) + ' = ' + f(raw, 1) + ' lakh. Discounting brings it to ' + f(PV, 1) + ' lakh, because money spent later is worth less today.',
+            'Sensitivity: at r = ' + f(v.r - 2) + '% the LCC is ' + u(lo, '₹ lakh', 1) + '; at r = ' + f(v.r + 2) + '% it is ' + u(hi, '₹ lakh', 1) + '. If two options swap places across this range, the choice depends on the rate.'
+          ],
+          bim: ['COBie <code>Type</code> rows carry <code>ReplacementCost</code> and <code>ExpectedLife</code>, so the life-cycle model can read cost and life for each asset type from the handover data.',
+                'Keep each option as a separate design option or type, with its capital and running cost as type parameters, so the comparison is traceable to the model.'],
+          vals: { AF: AF, PV: PV, L: L }
+        };
+      },
+      chk: [['AF', 'Annuity factor', ''], ['PV', 'PV of running cost', '₹ lakh'], ['L', 'Life-cycle cost', '₹ lakh']]
+    },
+
+    eui: {
+      i: [['kwh', 'Annual energy (all meters)', 'kWh/yr', 1980000], ['A', 'Floor area (state gross or carpet)', 'm²', 12000],
+          ['ef', 'Grid emission factor (Check CEA)', 'kgCO₂/kWh', 0.716], ['bm', 'Benchmark EUI from the BEE table (0 = none)', 'kWh/m²/yr', 0]],
+      run: function (v) {
+        if (v.A <= 0 || v.kwh < 0 || v.ef < 0 || v.bm < 0) return null;
+        var E = v.kwh / v.A, kg = v.kwh * v.ef, t = kg / 1000, ci = kg / v.A, has = v.bm > 0, d = has ? 100 * (E - v.bm) / v.bm : 0;
+        return {
+          main: ['EUI', E, 'kWh/m²/yr', 0],
+          stats: [['Operational carbon', t, 'tCO₂/yr', 0], ['Carbon intensity', ci, 'kgCO₂/m²/yr', 1], ['Energy per day', v.kwh / 365, 'kWh', 0], ['Against benchmark', has ? (d > 0 ? '+' : '') + f(d, 1) + '%' : 'not set', '']],
+          status: [!has || E <= v.bm, has ? (E <= v.bm ? 'At or below the benchmark you entered, by ' + f(-d, 1) + '%. Indicative only: compare the same area basis, building type and climate.' : 'Above the benchmark you entered, by ' + f(d, 1) + '%. Indicative only: look at the biggest sub-meters first.') :
+            'Enter the BEE star rating band for your building type and climate to place this EUI. Bands are not given here: Check the current BEE table.'],
+          steps: [
+            'EUI = annual energy ÷ floor area = ' + f(v.kwh) + ' ÷ ' + f(v.A) + ' = ' + u(E, 'kWh/m²/yr', 1) + '. State the area basis with the result.',
+            'Carbon = energy × emission factor = ' + f(v.kwh) + ' × ' + f(v.ef, 3) + ' = ' + u(kg, 'kgCO₂', 0) + ' = ' + u(t, 'tCO₂/yr', 0) + '.',
+            'Carbon intensity = ' + f(kg, 0) + ' ÷ ' + f(v.A) + ' = ' + u(ci, 'kgCO₂/m²/yr', 1) + '.',
+            has ? 'Against your benchmark: (' + f(E, 1) + ' − ' + f(v.bm) + ') ÷ ' + f(v.bm) + ' × 100 = ' + u(d, '%', 1) + '.' : '',
+            'The grid factor comes from the CEA CO₂ Baseline Database and covers CO₂ only. 0.716 kgCO₂/kWh is a starting value; Check the latest edition. Diesel from DG sets needs its own factor, added as a separate line.'
+          ],
+          bim: ['Floor area: use one Revit <code>Area Scheme</code> (for example Gross Building) every year, so the EUI is not changed by a new way of measuring.',
+                'Model each energy meter and sub-meter as an asset with the systems it serves, so the CMMS or BMS can split energy by system and spot the biggest user.'],
+          vals: { E: E, t: t }
+        };
+      },
+      chk: [['E', 'EUI', 'kWh/m²/yr'], ['t', 'Operational carbon', 'tCO₂/yr']]
     }
   };
 

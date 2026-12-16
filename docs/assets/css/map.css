@@ -241,3 +241,28 @@ html.mo-off .mw.glide{transition:none}
 /* reading trail numbers sit on top of the boxes */
 .mtnum{position:absolute;z-index:6;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--bg);color:var(--fg);border:2px solid var(--fg);box-sizing:border-box;font:600 12px/20px var(--sans);text-align:center;pointer-events:none}
 .mw[data-zl=far] .mtnum{transform:scale(2.6)}.mw[data-zl=mid] .mtnum{transform:scale(1.5)}
+/* FM lens: one map, two views. Delivery hides every FM box, arrow and label; FM hides every Delivery one.
+   Stage heads and lane names stay in both. Opacity only, 0.25 s, none when motion is off. */
+.mw .mb,.mw .me,.mw .mlab{transition:opacity .25s,visibility 0s linear 0s,box-shadow .15s,transform .15s}
+.mw:not(.fm) [data-l=fm],.mw.fm .mb:not([data-l=fm]),.mw.fm .me:not([data-l=fm]),.mw.fm .mlab:not([data-l=fm]){opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s linear .25s}
+html.mo-off .mw .mb,html.mo-off .mw .me,html.mo-off .mw .mlab{transition:none!important}
+@media (prefers-reduced-motion:reduce){.mw .mb,.mw .me,.mw .mlab{transition:none!important}}
+.mapshell:not(.fmv) .fmonly,.mapshell.fmv .donly{display:none!important}
+.mview{display:flex;height:40px;box-sizing:border-box;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;background:var(--bg);flex:none}
+.mview button{border:0;border-radius:999px;background:none;padding:0 14px;font:500 14px var(--sans);color:var(--mut);cursor:pointer;white-space:nowrap}
+.mview button:hover{color:var(--fg)}
+.mview button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.mview button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mjh{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:4px 0 0!important}
+.mtbl{position:absolute;z-index:5;left:12px;bottom:12px;font:500 13px var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 6px 18px rgb(0 0 0 / .1)}
+.mtbl:hover{text-decoration:underline}
+.mtbl:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mlist .mlnote{margin:8px 0 0;font-size:14px;line-height:1.5}
+.mlist h3.mlg{font:400 24px var(--serif);border-top:1.5px solid var(--fg);margin-top:22px}
+@media (max-width:760px){
+  .mview{height:34px;padding:2px}
+  .mview button{padding:0 12px;font-size:13px}
+  .mtbl{left:8px;bottom:8px;padding:7px 12px;font-size:12.5px}
+}
+@media print{.mtbl{display:none!important}}
+@media (max-width:440px){.mtbl-x{display:none}}

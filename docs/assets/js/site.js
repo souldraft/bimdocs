@@ -9,14 +9,14 @@ window.bdToast=toast;
 
 /* ---------- copy protection: copying text is turned off (no screenshot cover, no blur) ---------- */
 var EXPORT=d.body.classList.contains('export');
-function editable(t){return t&&(t.closest&&t.closest('input,textarea,[contenteditable]'))}
+function editable(t){return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){
   d.addEventListener(ev,function(e){if(editable(e.target))return;e.preventDefault();if(ev==='copy'||ev==='cut'){try{e.clipboardData&&e.clipboardData.setData('text/plain','')}catch(x){}toast('Copying is turned off on bimdocs.')}},true)});
 $$('img,svg').forEach(function(i){i.setAttribute('draggable','false')});
 d.addEventListener('keydown',function(e){
   var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
   if(mod&&!editable(e.target)&&/^[acsux]$/.test(k)){e.preventDefault();return}
-  if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast('Open a chapter and use Export PDF to save it.');return}
+  if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast('To save a PDF, use the Card PDF, Series PDF or Chapter PDF button.');return}
   if(k==='f12'||(mod&&e.shiftKey&&/^[ijc]$/.test(k))||(mod&&k==='u')){e.preventDefault()}
 },true);
 
@@ -40,7 +40,7 @@ function loadIdx(cb){if(IDX)return cb();fetch(ROOT+'assets/search-index.json').t
 var FD='',FY='';
 function lst(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function rows(L){return L.map(function(e){return '<a href="'+U(ROOT+e.u)+'"><span class="k">'+(e.k||'')+'</span><b>'+String(e.t).replace(/</g,'&lt;')+'</b></a>'}).join('')}
-var FDN={architecture:'Architecture',structure:'Structure',mep:'MEP',bim:'BIM'},FYN={card:'cards',series:'series',chapter:'chapters',term:'terms',tool:'calculators'};
+var FDN={architecture:'Architecture',structure:'Structure',mep:'MEP',bim:'BIM',fm:'FM'},FYN={card:'cards',series:'series',chapter:'chapters',term:'terms',tool:'calculators'};
 function pass(e){if(!e)return false;if(FY&&e.y!==FY)return false;if(FD&&e.d!==FD&&!(FY==='term'&&e.y==='term'))return false;return true}
 function byU(u){if(!IDX)return null;if(!byU.m){byU.m={};IDX.forEach(function(e){byU.m[e.u]=e})}return byU.m[u]||null}
 function fname(){var a=[];if(FD)a.push(FDN[FD]||FD);if(FY)a.push(FYN[FY]||FY);return a.join(' ')}
@@ -143,11 +143,24 @@ d.addEventListener('keydown',function(e){
   else if(k==='ArrowLeft'){var p=$('a[rel=prev]');p&&(location.href=p.href)}else if(k==='ArrowRight'){var n=$('a[rel=next]');n&&(location.href=n.href)}
 });
 
-/* ---------- export page: watermark and print ---------- */
-if(EXPORT){var go=$('[data-print]');go&&go.addEventListener('click',function(){window.print()});
+/* ---------- export page: Save as PDF builds an image-only PDF in the browser.
+   The PDF tools (pdf.js and two vendor files) load only when a PDF is asked for, never on page load. ---------- */
+if(EXPORT){var go=$('[data-print]'),pmsg=$('[data-pdfmsg]');
   var one=/^#card-/.test(location.hash)&&d.getElementById(location.hash.slice(1));
-  if(one){d.body.classList.add('one-card');one.classList.add('only');var t=$('h1',one);if(t)d.title=t.textContent+' (PDF) · bimdocs';var xf=$('.xfoot');if(xf&&t)xf.textContent='bimdocs.in · '+t.textContent;setTimeout(function(){window.print()},700)}
-  else if(location.hash==='#print')setTimeout(function(){window.print()},700)}
+  if(one){d.body.classList.add('one-card');one.classList.add('only');var t=$('h1',one);if(t)d.title=t.textContent+' (PDF) · bimdocs';var xf=$('.xfoot');if(xf&&t)xf.textContent='bimdocs.in · '+t.textContent}
+  var pdfLoad=null;
+  function pdfTools(){if(pdfLoad)return pdfLoad;
+    var me=$('script[src*="assets/js/site.js"]'),v=(me&&(me.getAttribute('src').match(/[?&]v=([^&]+)/)||[])[1])||'';
+    pdfLoad=Promise.all(['assets/vendor/html2canvas.min.js','assets/vendor/jspdf.umd.min.js','assets/js/pdf.js'].map(function(f){return new Promise(function(ok,no){
+      var s=d.createElement('script');s.src=ROOT+f+(v?'?v='+v:'');s.async=false;s.onload=ok;s.onerror=function(){no(new Error('load'))};d.head.appendChild(s)})}));
+    pdfLoad.catch(function(){pdfLoad=null});return pdfLoad}
+  function makePdf(){if(!go||go.getAttribute('aria-busy')==='true')return;go.setAttribute('aria-busy','true');go.disabled=true;go.textContent='Loading the PDF tools…';
+    if(pmsg)pmsg.classList.remove('err');
+    pdfTools().then(function(){return window.bdPdf.make({button:go,msg:pmsg,one:one||null})})
+      .catch(function(e){if(pmsg){pmsg.classList.add('err');pmsg.textContent=e&&e.message==='load'?'The PDF tools did not load. Check the connection, then press Save as PDF again.':'The PDF could not be made. Reload the page, then press Save as PDF again.'}})
+      .then(function(){go.removeAttribute('aria-busy');go.disabled=false;go.textContent='Save as PDF'})}
+  go&&go.addEventListener('click',makePdf);
+  if(one||location.hash==='#print')setTimeout(makePdf,300)}
 
 /* ---------- card of the day ---------- */
 var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return r.json()}).then(function(L){var day=Math.floor((Date.now()+19800000)/864e5),c=L[day%L.length];
