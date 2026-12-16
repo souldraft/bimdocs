@@ -5,7 +5,7 @@
 @font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(../fonts/caveat-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(../fonts/caveat-latin-600-normal.woff2) format("woff2")}
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#ececec);--mute:light-dark(#7c7c7c,#8e8e8e);--line:light-dark(#e4e4e4,#2c2c2c);--soft:light-dark(#f6f6f6,#181818);--card:light-dark(#ffffff,#161616);--acc:light-dark(#3a3a3a,#cfcfcf);--hand:"Caveat","Comic Sans MS",cursive;--serif:"Instrument Serif",Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a05);--ink:light-dark(#141414,#f3e9dc);--mute:light-dark(#7c7c7c,#a39280);--line:light-dark(#e4e4e4,#2d1e15);--soft:light-dark(#f6f6f6,#1d120b);--card:light-dark(#ffffff,#1d120b);--acc:light-dark(#3a3a3a,#d9c9b6);--hand:"Caveat","Comic Sans MS",cursive;--serif:"Instrument Serif",Georgia,serif}
 :root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -271,7 +271,7 @@ html.intro .lb{animation:labIn .3s ease both .2s}
 
 /* LinkedIn and GitHub icons follow the text colour: black on light, white on dark */
 #soc a{color:light-dark(#111111,#ffffff)}
-:root[data-theme=light] #soc a{color:#111111}:root[data-theme=dark] #soc a{color:#ffffff}
+:root[data-theme=light] #soc a{color:#111111}:root[data-theme=dark] #soc a{color:#f3e9dc}
 /* phones keep the LinkedIn and GitHub icons in the board bar, a little smaller */
 @media(max-width:640px){#top{gap:8px}#soc{display:flex;gap:4px}#soc a{width:30px;height:30px}#soc svg{width:15px;height:15px}}
 /* reading panel: drag the left edge to resize; hide or show the mini-map */

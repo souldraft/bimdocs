@@ -11,7 +11,7 @@
     var vh = innerHeight;
     if (hx) {
       var r = hx.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - vh));
-      var a = cl(p / .45), b = cl((p - .12) / .58), c = cl((p - .72) / .2);
+      var a = cl(p / .45), b = cl((p - .24) / .5), c = cl((p - .72) / .2);
       hx.style.setProperty('--a', a.toFixed(3)); hx.style.setProperty('--b', b.toFixed(3)); hx.style.setProperty('--c', c.toFixed(3));
       hx.classList.toggle('past', a > .6); hx.classList.toggle('cap', c > .5);
     }
