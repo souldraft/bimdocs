@@ -762,6 +762,94 @@ html[data-theme=light]{color-scheme:only light}
 .keyline .lbl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
 .keyline p{margin:0;font:400 clamp(20px,2.2vw,24px)/1.3 var(--serif);text-wrap:pretty}
 
+/* floating pill header: wordmark, four links, search, settings, menu */
+.top{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 14px 0;pointer-events:none}
+.top-in{pointer-events:auto;max-width:1080px;height:52px;gap:14px;padding:0 7px 0 20px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 28px -12px rgba(0,0,0,.18)}
+.top .wm{font-size:27px}
+.nav{justify-content:center;gap:2px}
+.nav a.nav-x,.nav .nav-soc{display:none}
+.nav a{font-size:14.5px;color:var(--fg);opacity:.72;padding:7px 13px}
+.nav a:hover,.nav a[aria-current=page]{opacity:1}
+.top .sbtn{min-width:0;height:38px;padding:0 10px 0 13px;gap:8px}
+.top .sbtn kbd{margin-left:4px}
+.menu-btn{display:grid}
+.top .ibtn{border-color:transparent}
+.top .ibtn:hover{border-color:var(--line)}
+.adj-l{display:flex;gap:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:14px}
+@media (max-width:1060px) and (min-width:901px){.top .sbtn kbd{display:none}}
+@media (max-width:900px){.top-in{padding:0 6px 0 16px;gap:6px}.nav{display:none}}
+@media (max-width:640px){.top{padding:6px 8px 0}.top .wm{font-size:25px}}
+html[data-theme=dark] .top-in{box-shadow:0 8px 28px -12px rgba(0,0,0,.6)}
+#adj{right:max(14px,calc((100vw - 1080px) / 2 + 14px))}
+
+/* ---------- home: the opening, a big headline that pulls back into the AEC map ---------- */
+:root{--glow:255 112 40}
+.home main{overflow-x:clip}
+.hx{position:relative}
+.hx-stick{position:relative;min-height:calc(100svh - 60px);display:grid;place-items:center;overflow:hidden;padding:48px 20px 90px}
+.hx.on{height:250svh}
+.hx.on .hx-stick{position:sticky;top:0;height:100svh;min-height:0;padding:0 20px}
+.hx-stick::after{content:"";position:absolute;left:50%;bottom:-42%;width:130vw;height:72%;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(var(--glow) / .42),rgb(var(--glow) / .13) 55%,transparent);pointer-events:none;z-index:0}
+.hx-head{position:relative;z-index:3;text-align:center;max-width:1100px;transform-origin:50% 45%}
+.hx-ey{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 20px}
+.hx h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,10.4vw,164px);line-height:.92;letter-spacing:-.035em;margin:0 auto;max-width:11ch;text-wrap:balance}
+.hx-lede{font-size:clamp(16px,1.7vw,20px);color:var(--mut);max-width:40ch;margin:24px auto 0;text-wrap:pretty}
+.hx-cta{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.hx-blur{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.hx-blur span{grid-area:1/1;font-family:var(--serif);font-size:clamp(90px,19vw,300px);line-height:1;letter-spacing:-.04em;color:var(--fg);opacity:0;filter:blur(16px);white-space:nowrap;will-change:opacity}
+.hx-blur span:first-child{opacity:.08}
+.hx.on .hx-blur span{animation:hxw 9.6s linear infinite;opacity:0}
+.hx.on .hx-blur span:nth-child(2){animation-delay:2.4s}.hx.on .hx-blur span:nth-child(3){animation-delay:4.8s}.hx.on .hx-blur span:nth-child(4){animation-delay:7.2s}
+@keyframes hxw{0%{opacity:0}3%{opacity:.09}24%{opacity:.09}27%{opacity:0}100%{opacity:0}}
+.hx-map,.hx-cap,.hx-cue{display:none}
+.hx.on .hx-map{display:block;position:absolute;inset:9vh 3vw 7vh;z-index:2;opacity:var(--b,0);transform:scale(calc(2.6 - 1.6 * var(--b,0)));will-change:transform,opacity}
+.hx-map svg{width:100%;height:100%;display:block}
+.hm-g line{stroke:var(--line2);stroke-width:2}
+.hm-g text{font:600 42px var(--sans);fill:var(--mut)}
+.hm-g .st{font:500 36px var(--mono)}
+.hm-g rect{fill:var(--bg);stroke:var(--fg);stroke-width:2.5}
+.hm-j{fill:none;stroke:var(--fg);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.hm-d circle{fill:var(--fg)}
+.hx.on .hx-head{opacity:calc(1 - var(--a,0));transform:translate3d(0,calc(var(--a,0) * -12vh),0) scale(calc(1 - var(--a,0) * .45));will-change:transform,opacity}
+.hx.on .hx-blur{opacity:calc(1 - var(--a,0))}
+.hx.past .hx-head{pointer-events:none}
+.hx.on .hx-cap{display:flex;align-items:center;gap:16px;position:absolute;left:50%;bottom:5vh;z-index:4;width:max-content;max-width:calc(100vw - 32px);padding:8px 8px 8px 22px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);opacity:var(--c,0);transform:translate3d(-50%,calc((1 - var(--c,0)) * 18px),0);pointer-events:none}
+.hx.cap .hx-cap{pointer-events:auto}
+.hx-cap p{margin:0;font-size:15px}
+.hx.on .hx-cue{display:block;position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);opacity:calc(1 - var(--a,0) * 4)}
+@media (max-width:700px){.hx.on{height:220svh}.hx.on .hx-map{inset:16vh -30vw 18vh}.hx-cap p{font-size:13.5px}.hx.on .hx-cap{flex-direction:column;align-items:stretch;border-radius:18px;padding:14px;text-align:center;gap:10px}}
+
+/* home: the four disciplines as big words */
+.dw{padding:13vh 0 9vh}
+.dw-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.dw-h p{margin:0;color:var(--mut)}
+.dw-list{border-top:1px solid var(--line)}
+.dw-r{display:flex;align-items:center;gap:3vw;padding:2.2vh max(20px,4vw);border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);overflow:hidden;transition:background .2s}
+.dw-r:hover{background:var(--soft);text-decoration:none}
+.dw-w{font-family:var(--serif);font-size:clamp(58px,11vw,180px);line-height:1;letter-spacing:-.04em;white-space:nowrap;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+.dw-m{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:var(--mut);max-width:30ch;margin-left:auto;flex:none}
+.dw-m i{font:500 12px var(--mono);font-style:normal;color:var(--fg);letter-spacing:.03em}
+@media (max-width:760px){.dw-r{flex-direction:column;align-items:flex-start;gap:6px;padding:20px}.dw-m{margin-left:0;max-width:none}.dw-w{font-size:clamp(52px,15vw,90px)}}
+
+/* home: numbers, the slab journey, the close */
+.hn .stats{border-top:1px solid var(--line)}
+.js-t{list-style:none;margin:0;padding:4px 2px 14px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.js-t li{flex:0 0 250px;scroll-snap-align:start}
+.js-t a{display:flex;flex-direction:column;gap:8px;height:100%;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg);position:relative;transition:border-color .2s}
+.js-t a:hover{border-color:var(--fg);text-decoration:none}
+.js-t li+li a::before{content:"";position:absolute;left:-15px;top:26px;width:14px;border-top:1px solid var(--fg)}
+.js-n{font:500 12px var(--mono);color:var(--mut)}
+.js-t b{font-size:16px;font-weight:600;line-height:1.25}
+.js-t a>span:last-child{font-size:14px;color:var(--mut);line-height:1.45}
+.he{position:relative;overflow:hidden;padding:15vh 0 22vh;text-align:center;border-top:1px solid var(--line)}
+.he .wrap{position:relative;z-index:1}
+.he h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,120px);letter-spacing:-.03em;line-height:.95;margin:0 0 34px}
+.he-s{display:flex;align-items:center;gap:14px;width:min(640px,100%);margin:0 auto 22px;padding:18px 22px;border:1px solid var(--fg);border-radius:999px;background:var(--bg);color:var(--mut);font:inherit;font-size:17px;cursor:pointer;text-align:left;box-shadow:0 22px 50px -26px rgb(var(--glow) / .7)}
+.he-s svg{width:20px;height:20px;color:var(--fg);flex:none}.he-s kbd{margin-left:auto}
+.glow{position:absolute;left:50%;bottom:-48%;width:130vw;height:85%;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(var(--glow) / .45),rgb(var(--glow) / .14) 55%,transparent);pointer-events:none;z-index:0}
+html[data-theme=dark]{--glow:255 122 52}
+.dw-r:hover .dw-w{font-style:italic}
+
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}

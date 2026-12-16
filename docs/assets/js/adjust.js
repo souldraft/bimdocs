@@ -14,14 +14,15 @@
     ['fs', 'Text size', [['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']]],
     ['lw', 'Line width', [['s', 'Narrow'], ['n', 'Normal'], ['w', 'Wide']]],
     ['lh', 'Line spacing', [['t', 'Tight'], ['n', 'Normal'], ['l', 'Loose']]],
-    ['th', 'Theme', [['light', 'Light'], ['dark', 'Dark']]]
+    ['th', 'Theme', [['light', 'Light'], ['dark', 'Dark']]],
+    ['mo', 'Motion', [['on', 'On'], ['off', 'Off']]]
   ];
-  function cur(k) { return k === 'th' ? (H.dataset.theme === 'dark' ? 'dark' : 'light') : (S[k] || (k === 'fs' ? 'm' : 'n')); }
+  function cur(k) { if (k === 'mo') return H.classList.contains('mo-off') ? 'off' : 'on'; return k === 'th' ? (H.dataset.theme === 'dark' ? 'dark' : 'light') : (S[k] || (k === 'fs' ? 'm' : 'n')); }
 
   var pop = document.createElement('div');
-  pop.id = 'adj'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Reading settings');
+  pop.id = 'adj'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Settings');
   function draw() {
-    var h = '<div class="adj-h"><b>Reading settings</b><button type="button" class="adj-x" aria-label="Close">&times;</button></div>';
+    var h = '<div class="adj-h"><b>Settings</b><button type="button" class="adj-x" aria-label="Close">&times;</button></div>';
     GROUPS.forEach(function (g) {
       h += '<div class="adj-g"><span>' + g[1] + '</span><div class="adj-o" role="radiogroup" aria-label="' + g[1] + '">';
       g[2].forEach(function (o) {
@@ -32,6 +33,8 @@
     });
     if (document.getElementById('page')) h += '<p class="adj-n">Drag the left edge of a reading panel to make it wider or narrower. Double-click the edge to reset it.</p>';
     h += '<button type="button" class="adj-r">Reset to default</button>';
+    var soc = document.querySelectorAll('.top .nav-soc');
+    if (soc.length) { h += '<div class="adj-l">'; soc.forEach(function (a) { h += '<a href="' + a.getAttribute('href') + '" target="_blank" rel="noopener">' + a.textContent + '</a>'; }); h += '</div>'; }
     pop.innerHTML = h;
   }
   pop.addEventListener('click', function (e) {
@@ -39,6 +42,7 @@
     if (b.classList.contains('adj-x')) { close(); return; }
     if (b.classList.contains('adj-r')) { S = {}; save(S); apply(); try { localStorage.removeItem('bd-pw'); } catch (x) {} H.style.removeProperty('--pw'); draw(); return; }
     var k = b.dataset.k, v = b.dataset.v; if (!k) return;
+    if (k === 'mo') { if (cur('mo') !== v) { try { localStorage.setItem('bd-motion', v); } catch (x) {} location.reload(); } return; }
     if (k === 'th') { if (window.bdSetTheme) window.bdSetTheme(v, true); else { H.dataset.theme = v; try { localStorage.setItem('bd-theme', v); } catch (x) {} } }
     else { S[k] = v; save(S); apply(); }
     draw();
