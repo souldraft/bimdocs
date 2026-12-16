@@ -47,7 +47,7 @@ function fname(){var a=[];if(FD)a.push(FDN[FD]||FD);if(FY)a.push(FYN[FY]||FY);re
 function idle(){if((FD||FY)&&!IDX){loadIdx(idle);return}
   var f=function(L){return (FD||FY)?L.filter(function(x){return pass(byU(x.u))}):L},S=f(lst('bd-saved')).slice(0,5),R=f(lst('bd-recent')).slice(0,6),h='';
   if(S.length)h+='<h6>Saved</h6>'+rows(S);if(R.length)h+='<h6>Recently viewed</h6>'+rows(R);
-  if(!h&&(FD||FY))h='<p class="hint">Nothing you saved or viewed recently is in '+fname()+'. Type to search all of '+fname()+'.</p>';
+  if(!h&&(FD||FY)){var A=IDX.filter(pass),T=A.slice(0,8);h='<p class="hint fl">Nothing you saved or viewed recently is in '+fname()+'. Here are the first of '+A.length+'. Type to narrow them down.</p>'+(T.length?'<h6>'+fname().replace(/^./,function(c){return c.toUpperCase()})+'</h6>'+rows(T):'')}
   else if(h&&(FD||FY))h='<p class="hint fl">Showing only '+fname()+'.</p>'+h;
   sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
 function openS(){if(!sm)return;sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
@@ -260,3 +260,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeuserconte
   Z.addEventListener('click',function(e){if(e.target.closest('[data-o]'))setTimeout(score,0)});
   rb.addEventListener('click',function(){$$('.q',Z).forEach(function(q){q.classList.remove('answered');$$('[data-o]',q).forEach(function(b){b.classList.remove('right','wrong')})});score()})})();
 })();
+/* top bar: fade strip under the floating bar once the page scrolls, except over the dark home scene */
+(function(){var H=document.documentElement,sc=document.getElementById('scene'),t=0;
+  function chk(){t=0;var on=scrollY>4;if(on&&sc){var b=sc.getBoundingClientRect();if(b.top<70&&b.bottom>70)on=false}H.classList.toggle('tb-s',on)}
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk)},{passive:true});chk()})();

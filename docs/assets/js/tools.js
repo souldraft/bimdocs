@@ -353,8 +353,8 @@
             'Self-weight = 25 × ' + f(v.b / 1000, 3) + ' × ' + f(v.D / 1000, 3) + ' = ' + f(sw, 2) + ' kN/m; total = ' + f(v.w) + ' + ' + f(sw, 2) + ' = ' + u(wt, 'kN/m', 2) + '; factored wu = 1.5 × ' + f(wt, 2) + ' = ' + u(wu, 'kN/m', 2) + '.',
             'Moment: Mu = wu L² ÷ ' + (ss ? '8' : '2') + ' = ' + f(wu, 2) + ' × ' + f(v.L) + '² ÷ ' + (ss ? 8 : 2) + ' = ' + u(Mu, 'kNm', 1) + '.',
             'Limit: Mu,lim = ' + k + ' × ' + fck + ' × ' + f(v.b) + ' × ' + f(d) + '² = ' + u(Mlim, 'kNm', 1) + ' ' + ok(cM),
-            'Steel: Ast = (0.5 fck ÷ fy) [1 − √(1 − 4.6 Mu ÷ (fck b d²))] b d = ' + u(Ast, 'mm²', 0) + '. Minimum 0.85 b d ÷ fy = ' + f(Amin, 0) + ' mm². Use ' + u(Areq, 'mm²', 0) + '.',
-            'Bars: one ' + phi + ' mm bar = ' + f(ab, 1) + ' mm², so ' + f(Areq, 0) + ' ÷ ' + f(ab, 1) + ' → ' + u(n) + ' bars (' + f(n * ab, 0) + ' mm²). Maximum 4% of bD = ' + f(Amax, 0) + ' mm² ' + ok(cX),
+            cM ? 'Steel: Ast = (0.5 fck ÷ fy) [1 − √(1 − 4.6 Mu ÷ (fck b d²))] b d = ' + u(Ast, 'mm²', 0) + '. Minimum 0.85 b d ÷ fy = ' + f(Amin, 0) + ' mm². Use ' + u(Areq, 'mm²', 0) + '.' : 'Steel and bars: not worked out, because Mu is above Mu,lim. Make the section deeper or wider first.',
+            cM ? 'Bars: one ' + phi + ' mm bar = ' + f(ab, 1) + ' mm², so ' + f(Areq, 0) + ' ÷ ' + f(ab, 1) + ' → ' + u(n) + ' bars (' + f(n * ab, 0) + ' mm²). Maximum 4% of bD = ' + f(Amax, 0) + ' mm² ' + ok(cX) : '',
             'Deflection: span ÷ d = ' + f(v.L * 1000) + ' ÷ ' + f(d) + ' = ' + u(Ld, '', 1) + ' against the basic ' + bl + (cD ? ' <span class="tk ok">OK</span>' : ' <span class="tk wn">Check</span>') + '. Shear is not covered here.'
           ],
           bim: ['Beam type: <code>b</code> = ' + f(v.b) + ' mm, <code>h</code> = ' + f(v.D) + ' mm. Concrete material with <code>Concrete Compression</code> ' + fck + ' MPa.',
@@ -746,7 +746,7 @@
       q('.ml').textContent = r.main[0]; q('.mv').textContent = typeof r.main[1] === 'number' ? f(r.main[1], r.main[3]) : r.main[1]; q('.mu').textContent = r.main[2] || '';
       var st = q('.tl-st'); st.textContent = r.status[1]; st.className = 'tl-st ' + (r.status[0] ? 'good' : 'bad');
       q('.tl-stats').innerHTML = r.stats.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (typeof s[1] === 'number' ? f(s[1], s[3]) : s[1]) + '</b><i>' + (s[2] || '') + '</i></div>'; }).join('');
-      q('.tl-steps').innerHTML = r.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+      q('.tl-steps').innerHTML = r.steps.filter(Boolean).map(function (s) { return '<li>' + s + '</li>'; }).join('');
       q('.tl-bim').innerHTML = r.bim.map(function (s) { return '<li>' + s + '</li>'; }).join('');
       var cres = '';
       C.chk.forEach(function (c) {

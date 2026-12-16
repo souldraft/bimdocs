@@ -24,7 +24,7 @@
 .tile:hover{transform:translateY(-2px)}
 /* backdrop word behind page headers */
 [data-backdrop]{position:relative;overflow:hidden;isolation:isolate}
-.bdw{position:absolute;right:-2%;top:50%;margin-top:-.55em;font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);z-index:-1;pointer-events:none;will-change:transform;letter-spacing:-.02em}
+.bdw{position:absolute;right:0;top:50%;margin-top:-.55em;font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);z-index:-1;pointer-events:none;will-change:transform;letter-spacing:-.02em}
 /* discipline cards become a drag strip on narrow screens */
 @media (max-width:900px){.dcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}.dcs .dc{flex:0 0 78%;scroll-snap-align:center;min-height:500px}}
 .dcs.dragging{cursor:grabbing;scroll-snap-type:none}
