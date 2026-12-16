@@ -876,7 +876,7 @@ html.drw-open main,html.drw-open .foot{transform:translate3d(0,min(var(--dh,0px)
 .cpill a{color:var(--mut);text-decoration:none}.cpill a:hover{color:var(--fg)}
 .cpill [aria-current]{color:var(--fg);font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .cpill .sep{color:var(--line2)}
-@media (max-width:760px){.cpill{top:66px}.cpill>:nth-last-child(n+5){display:none}html.sd .cpill.on{opacity:0;pointer-events:none;transform:translate3d(0,-6px,0) scale(.96)}}
+@media (max-width:760px){.cpill{top:66px}.cpill>:nth-last-child(n+4){display:none}html.sd .cpill.on{opacity:0;pointer-events:none;transform:translate3d(0,-6px,0) scale(.96)}}
 @media (min-width:1020px){.has-art .cpill{left:max(14px,calc((100vw - var(--w)) / 2 + 20px))}}
 
 /* next chapter card */
@@ -934,3 +934,9 @@ html.mo-off *,html.mo-off *::before,html.mo-off *::after{transition:none!importa
 html.mo-off ::view-transition-group(*),html.mo-off ::view-transition-old(*),html.mo-off ::view-transition-new(*){animation:none!important}
 
 @media print{.drw,.drw-veil,.bbar,.rpw,.rail,.cpill,.nxc,.fexit,.qback,.qfront{display:none!important}.quiz .q.flipped>:not(.qback){display:revert!important}html.drw-open main{transform:none!important}}
+/* header room: the contents button sits in the bar at every width, so the two profile icons give way on mid widths (they stay in the footer and the contents drawer) */
+@media (min-width:901px) and (max-width:1379px){.top .sqo{display:none}}
+@media (min-width:901px) and (max-width:1100px){.sbtn{min-width:0}.sbtn kbd{display:none}}
+html.drw-open :is(.rpw,.nxc,.rail,.cpill){opacity:0!important;pointer-events:none!important}
+/* plain mode: the section list and rail drop the sections that are folded away */
+html[data-depth=plain] :is(.rp-toc,.rail) a[href="#tech"],html[data-depth=plain] .card-page :is(.rp-toc,.rail) a:is([href="#formula"],[href="#check"],[href="#mistakes"]){display:none}
