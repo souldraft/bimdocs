@@ -174,7 +174,35 @@ html.mo-off .mw.glide{transition:none}
 }
 /* round 1 fixes after the live check */
 .mjbar[hidden],.mprev[hidden],.mres[hidden]{display:none!important}
-.mzbig{z-index:4}
-.mzbig span{background:var(--bg);border:3px solid var(--fg);padding:10px 48px 22px}
-.mw[data-zl=far] .mb{opacity:.42}
-.mw[data-zl=far].dim .mb.on{opacity:1}
+/* round 2: the map is its own full-screen page with one top bar */
+.mappage .top,.mappage .bbar{display:none!important}
+.mappage .mapshell{position:fixed;inset:0;height:auto!important;z-index:30}
+.mzbig{display:none}
+.mw[data-zl=far] .mzn b{font-size:44px}
+.mhead{position:absolute;z-index:8;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line2)}
+.mclose{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:1px solid var(--fg);border-radius:999px;background:var(--fg);color:var(--bg);font:600 14px var(--sans);cursor:pointer;flex:none}
+.mclose:hover{opacity:.88}
+.mclose svg{width:17px;height:17px}
+.mbrand{font:400 26px/1 var(--serif);color:var(--fg);text-decoration:none;margin-left:6px;flex:none}
+.mbrand:hover{text-decoration:none}
+.mtitle{font:500 14px var(--sans);color:var(--mut);padding-left:12px;border-left:1px solid var(--line2);margin-right:6px;flex:none}
+.mhead .mfind{flex:0 1 320px;min-width:180px;box-shadow:none}
+.mhead .mpop summary{box-shadow:none}
+.mhead .mgrp{flex:none}
+.mh-r{display:flex;gap:4px;margin-left:auto;flex:none}
+.mh-r .ibtn{width:40px;height:40px;font:600 15px var(--serif)}
+.mh-r .ibtn svg{width:18px;height:18px}
+.mmini{bottom:12px}
+@media (max-width:1180px){
+  .mhead .mgrp{order:9;flex:1 1 100%}
+  .mhead .mfind{flex:1 1 240px}
+}
+@media (max-width:760px){
+  .mhead{padding:8px;gap:8px}
+  .mclose span,.mbrand,.mtitle{display:none}
+  .mclose{width:40px;padding:0;justify-content:center}
+  .mhead .mfind{flex:1 1 0;min-width:0}
+  .mh-r .ibtn{width:38px}
+  html.has-bbar .mpop .pop,.mpop .pop{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media print{.mhead{display:none!important}.mappage .mapshell{position:static}}
