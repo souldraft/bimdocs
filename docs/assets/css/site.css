@@ -388,7 +388,7 @@ dl.gl dd .tech{color:var(--mut);font-size:14.5px;margin-top:4px}
 .dc svg .th{stroke-width:.8;opacity:.5}
 .dc svg .dash{stroke-dasharray:4 4}
 .dc svg text{font:11px var(--mono);fill:currentColor}
-.dc .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.2s ease}
+.dc .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset .3s ease-out}
 .dc.seen .draw,.dc:hover .draw{stroke-dashoffset:0}
 @media (max-width:1060px){.dcs{grid-template-columns:1fr 1fr}.dc{min-height:520px}}
 @media (max-width:620px){.dcs{grid-template-columns:1fr}.dc{min-height:0}}
@@ -415,7 +415,7 @@ img,svg{-webkit-user-drag:none;user-drag:none}
 .prog{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);min-width:180px}
 .hrow .prog{margin-left:auto}
 .prog .bar{height:4px;background:var(--soft2);border-radius:4px;overflow:hidden;width:100%}
-.prog .bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .4s}
+.prog .bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .3s}
 .side .prog{margin:0 0 12px}
 .art h3{font-size:17px;margin:22px 0 8px}
 .note-box{border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;margin:0 0 14px;background:var(--soft)}
@@ -753,6 +753,10 @@ html[data-theme=light]{color-scheme:only light}
 .dc{min-height:480px}
 @media (max-width:1060px){.dc{min-height:460px}}
 @media (max-width:620px){.dc{min-height:0}}
+/* design audit, round 2: press feel */
+:where(.btn,button,.top nav a,.seg button,.actions a):active{transform:scale(.97)}
+:where(.btn,button,.top nav a,.actions a){transition-property:background-color,color,border-color,box-shadow,transform;transition-duration:.15s;transition-timing-function:cubic-bezier(.2,.75,.15,1)}
+@media (prefers-reduced-motion:reduce){:where(.btn,button,.top nav a,.seg button,.actions a):active{transform:none}}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
