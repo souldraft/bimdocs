@@ -40,7 +40,7 @@ function loadIdx(cb){if(IDX)return cb();fetch(ROOT+'assets/search-index.json').t
 var FD='',FY='';
 function lst(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function rows(L){return L.map(function(e){return '<a href="'+U(ROOT+e.u)+'"><span class="k">'+(e.k||'')+'</span><b>'+String(e.t).replace(/</g,'&lt;')+'</b></a>'}).join('')}
-var FDN={architecture:'Architecture',structure:'Structure',mep:'MEP',bim:'BIM',fm:'FM'},FYN={card:'cards',series:'series',chapter:'chapters',term:'terms',tool:'calculators'};
+var FDN={architecture:'Architecture',structure:'Structure',mep:'MEP',bim:'BIM',fm:'FM',construction:'Construction'},FYN={card:'cards',series:'series',chapter:'chapters',term:'terms',tool:'calculators'};
 function pass(e){if(!e)return false;if(FY&&e.y!==FY)return false;if(FD&&e.d!==FD&&!(FY==='term'&&e.y==='term'))return false;return true}
 function byU(u){if(!IDX)return null;if(!byU.m){byU.m={};IDX.forEach(function(e){byU.m[e.u]=e})}return byU.m[u]||null}
 function fname(){var a=[];if(FD)a.push(FDN[FD]||FD);if(FY)a.push(FYN[FY]||FY);return a.join(' ')}

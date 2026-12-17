@@ -35,7 +35,7 @@ addEventListener('scroll',function(){if(sdT)return;sdT=requestAnimationFrame(fun
 
 /* ---------- contents drawer: pushes the page down and lists every series and chapter ---------- */
 var top=$('.top')||$('#top'),dbtn=$('[data-drawer]'),drw=null,veil=null,C=null,tab=null;
-var DN=[['architecture','Architecture'],['structure','Structure'],['mep','MEP'],['bim','BIM'],['fm','FM']];
+var DN=[['architecture','Architecture'],['structure','Structure'],['mep','MEP'],['bim','BIM'],['fm','FM'],['construction','Construction']];
 function loadC(cb){if(C)return cb();fetch(ROOT+'assets/contents.json').then(function(r){return r.json()}).then(function(j){C=j;cb()}).catch(function(){C={};cb()})}
 function curTab(){var t='architecture';DN.forEach(function(x){(C[x[0]]||[]).forEach(function(e){if(PATH.indexOf(new URL(ROOT+e[2],location.href).pathname)===0)t=x[0]})});
   if(/\/bim\//.test(PATH))t='bim';return t}
