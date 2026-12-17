@@ -813,7 +813,15 @@ html[data-theme=dark] .top-in{box-shadow:0 8px 28px -12px rgba(0,0,0,.6)}
 .hm-g line{stroke:var(--line2);stroke-width:2}
 .hm-g text{font:600 38px var(--sans);fill:var(--mut)}
 .hm-g .st{font:500 36px var(--mono)}
-.hm-g rect{fill:var(--bg);stroke:var(--fg);stroke-width:2.5}
+.hm-b rect{fill:var(--bg);stroke:var(--line2);stroke-width:2.5}
+.hm-b rect.j{stroke:var(--fg);stroke-width:5}
+.hm-b .t{font:500 27px var(--sans);fill:var(--fg)}
+/* home: the AEC map as its own section under the headline */
+.hm{padding:56px 0 24px}
+.hm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-bottom:28px}
+.hm-h p{max-width:60ch;color:var(--mut);margin:10px 0 0}
+.hm-pic{display:block;max-width:1600px;margin:0 auto;padding:0 20px;overflow-x:auto}
+.hm-pic svg{width:100%;min-width:900px;height:auto;display:block}
 .hm-j{fill:none;stroke:var(--fg);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .hm-d circle{fill:var(--fg)}
 .hx.on .hx-head{opacity:calc(1 - var(--a,0));transform:translate3d(0,calc(var(--a,0) * -12vh),0) scale(calc(1 - var(--a,0) * .45));will-change:transform,opacity}
@@ -943,8 +951,6 @@ html{scrollbar-gutter:stable}
 .hxb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
 .hxb.ready canvas{opacity:1}
 .hxb:focus-visible{outline:2px solid rgb(var(--glow));outline-offset:4px;border-radius:14px}
-/* the hero is pinned while it plays, so the building is moved up by exactly the distance scrolled (--a reaches 1 after 0.45 of the 150svh run) and fades as it goes: it leaves with the page instead of hanging over the map */
-.hx.on .hxb{opacity:calc(1 - var(--a,0) * 1.5);transform:translate3d(0,calc(var(--a,0) * -67.5svh),0)}
 .hx.past .hxb{pointer-events:none}
 .hxb-labs{position:absolute;inset:0;pointer-events:none}
 .hxb-lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;height:28px;padding-right:8px;text-decoration:none;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;will-change:transform}

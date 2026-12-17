@@ -1,20 +1,13 @@
-/* bimdocs home: the headline pulls back into the AEC map, the discipline words slide, the numbers count up.
+/* bimdocs home: the discipline words slide and the numbers count up. The headline and the AEC map are plain sections and do not move.
    Transform and opacity only. Nothing moves with Motion off or reduced motion. */
 (function () {
   var d = document, H = d.documentElement;
   if (H.classList.contains('mo-off')) return;
-  var hx = d.getElementById('hx'), rows = [].slice.call(d.querySelectorAll('.dw-r')), tk = 0;
+  var rows = [].slice.call(d.querySelectorAll('.dw-r')), tk = 0;
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  if (hx) hx.classList.add('on');
   function frame() {
     tk = 0;
     var vh = innerHeight;
-    if (hx) {
-      var r = hx.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - vh));
-      var a = cl(p / .45), b = cl((p - .24) / .5), c = cl((p - .72) / .2);
-      hx.style.setProperty('--a', a.toFixed(3)); hx.style.setProperty('--b', b.toFixed(3)); hx.style.setProperty('--c', c.toFixed(3));
-      hx.classList.toggle('past', a > .6); hx.classList.toggle('cap', c > .5);
-    }
     rows.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) return;
