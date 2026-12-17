@@ -1,42 +1,44 @@
 {
- "cards": 1071,
+ "cards": 1119,
  "written": {
   "architecture": 769,
   "structure": 172,
   "mep": 198,
-  "bim": 108,
+  "bim": 156,
   "fm": 40
  },
  "coming_soon": {
   "architecture": 0,
   "structure": 0,
   "mep": 0,
-  "bim": 3,
+  "bim": 0,
   "fm": 0
  },
  "series": {
   "architecture": 86,
   "structure": 18,
   "mep": 25,
-  "bim": 23,
+  "bim": 31,
   "fm": 6
  },
  "glossary": 478,
  "bim_glossary": 215,
  "chapters": 19,
- "references": 193,
+ "references": 213,
  "diagrams": 956,
  "built": "2026-12-13",
  "tracks": {
   "architecture": 769,
   "units": 112,
   "calculations": 150,
-  "operations": 40
+  "operations": 40,
+  "bimmodel": 48
  },
  "track_names": {
   "architecture": "Architecture",
   "units": "Units and drawings",
   "calculations": "Calculations",
-  "operations": "FM"
+  "operations": "FM",
+  "bimmodel": "BIM model"
  }
 }
