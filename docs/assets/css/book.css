@@ -1,0 +1,15 @@
+/* BIM book index only: chapter cards in the course-page style (4 to a row, line drawing on top, read mark) */
+.bkp{max-width:72ch;margin:-4px 0 16px}
+.grid.bkg{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bkg .tile{min-width:0}
+.bkg .tile .n{flex-wrap:wrap;align-items:center;row-gap:2px}
+.bkg .tile :is(h2,h3){font-size:16.5px;overflow-wrap:break-word}
+.bkg .tile p{overflow-wrap:break-word}
+.bkr{font:500 11px var(--mono);letter-spacing:.03em;white-space:nowrap;display:inline-flex;align-items:center;color:var(--mut)}
+.bkr .y{display:none;align-items:center;gap:6px;color:var(--fg)}
+.bkr .y::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fg);display:inline-block}
+.bkg .tile.rd .bkr .y{display:inline-flex}
+.bkg .tile.rd .bkr .no{display:none}
+@media (max-width:1100px){.grid.bkg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.grid.bkg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:560px){.grid.bkg{grid-template-columns:minmax(0,1fr)}}
