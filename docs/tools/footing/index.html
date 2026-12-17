@@ -20,7 +20,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=cd332f88">
+<link rel="stylesheet" href="../../assets/css/site.css?v=b64d326f">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <style>
 .tl{margin:18px 0 22px}
@@ -111,7 +111,7 @@ html.mo-off .tick{animation:none}
 <button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
 <button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div></div></header>
-<main id="main" class="wrap" style="max-width:1120px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>Structure</span><span class="sep">/</span><span>Isolated footing: plan size</span></nav><span class="eyebrow">Calculator · Structure</span><h1 style="margin-bottom:6px">Isolated footing: plan size</h1><p class="mut" style="margin:0">Column load and safe bearing capacity in; footing area, size and soil pressure out.</p><div class="tl" data-tool="footing"><noscript>This calculator needs JavaScript.</noscript></div><details class="tl-basis"><summary>Basis and limits <span class="mut small">· checked 13 Dec 2026</span></summary><ul class="tl-src"><li>Area = (column load + footing self-weight) ÷ safe bearing capacity, with the self-weight taken as a percentage of the load (10% is a common starting value).</li><li>Safe bearing capacity comes from the soil investigation report (IS 1892, IS 6403). Depth, bending, one-way and punching shear (IS 456 cl 34) are the next steps and are not covered here.</li><li>Check mode: p = (P ÷ A)(1 ± 6e ÷ L) while e ≤ L/6; past L/6 the base lifts and p max = 2P ÷ [3B(L/2 − e)]. This is statics, not a code clause.</li></ul></details><p class="small">Learn the method: <a href="../../learn/calculations/07/7-11/">Card 7.11 Footing area</a> · <a href="../../learn/architecture/52f/f2-3/">Card F2.3 Footing size from soil capacity</a> · <a href="../../learn/architecture/39/39-5/">Card 39.5 Isolated (pad) footing</a></p><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
+<main id="main" class="wrap" style="max-width:1120px"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>Structure</span><span class="sep">/</span><span>Isolated footing: plan size</span></nav><span class="eyebrow">Calculator · Structure</span><h1 style="margin-bottom:6px">Isolated footing: plan size</h1><p class="mut" style="margin:0">Column load and safe bearing capacity in; footing area, size and soil pressure out.</p><div class="tl" data-tool="footing"><noscript>This calculator needs JavaScript.</noscript></div><details class="tl-basis"><summary>Basis and limits <span class="mut small">· checked 13 Dec 2026</span></summary><ul class="tl-src"><li>Area = (column load + footing self-weight) ÷ safe bearing capacity, with the self-weight taken as a percentage of the load (10% is a common starting value).</li><li>Safe bearing capacity comes from the soil investigation report (<a href="https://law.resource.org/pub/in/bis/S03/is.1892.1979.pdf" target="_blank" rel="noopener">IS 1892</a>, <a href="https://archive.org/details/gov.in.is.6403.1981" target="_blank" rel="noopener">IS 6403</a>). Depth, bending, one-way and punching shear (<a href="https://archive.org/details/gov.in.is.456.2000" target="_blank" rel="noopener">IS 456</a> cl 34) are the next steps and are not covered here.</li><li>Check mode: p = (P ÷ A)(1 ± 6e ÷ L) while e ≤ L/6; past L/6 the base lifts and p max = 2P ÷ [3B(L/2 − e)]. This is statics, not a code clause.</li></ul></details><p class="small">Learn the method: <a href="../../learn/calculations/07/7-11/">Card 7.11 Footing area</a> · <a href="../../learn/architecture/52f/f2-3/">Card F2.3 Footing size from soil capacity</a> · <a href="../../learn/architecture/39/39-5/">Card 39.5 Isolated (pad) footing</a></p><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
 <footer class="foot"><div class="wrap foot-in">
 <div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
 <nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../about/#mistakes">Report a mistake</a></nav>
@@ -136,11 +136,11 @@ html.mo-off .tick{animation:none}
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=cd332f88" defer></script>
-<script src="../../assets/js/motion.js?v=cd332f88" defer></script>
-<script src="../../assets/js/adjust.js?v=cd332f88" defer></script>
-<script src="../../assets/js/nav.js?v=cd332f88" defer></script>
-<script src="../../assets/js/calc.js?v=cd332f88" defer></script>
-<script src="../../assets/js/tools.js?v=cd332f88" defer></script>
+<script src="../../assets/js/site.js?v=b64d326f" defer></script>
+<script src="../../assets/js/motion.js?v=b64d326f" defer></script>
+<script src="../../assets/js/adjust.js?v=b64d326f" defer></script>
+<script src="../../assets/js/nav.js?v=b64d326f" defer></script>
+<script src="../../assets/js/calc.js?v=b64d326f" defer></script>
+<script src="../../assets/js/tools.js?v=b64d326f" defer></script>
 </body>
 </html>
