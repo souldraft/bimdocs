@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>openBIM explained: IFC, IDS and BCF in plain words · bimdocs</title>
+<meta name="description" content="What IFC, IDS and BCF are and why they matter on a project, explained in plain words first and then technically, with one real buildingSMART sample house.">
+<link rel="canonical" href="https://bimdocs.in/openbim/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="openBIM explained: IFC, IDS and BCF in plain words">
+<meta property="og:description" content="What IFC, IDS and BCF are and why they matter on a project, explained in plain words first and then technically, with one real buildingSMART sample house.">
+<meta property="og:url" content="https://bimdocs.in/openbim/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=089f70c7">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<style>
+.lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.lab .asof{border:1px solid var(--fg);border-radius:99px;padding:2px 10px;color:var(--fg);font-weight:600}
+.lab section{margin:0 0 34px}
+.lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
+.lab h3{font-size:17px;margin:22px 0 8px}
+.lab .pt{border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;margin:0 0 12px}
+.lab .pt>b{display:block;margin-bottom:4px}
+.lab .pt .t{color:var(--mut);font-size:14.5px;margin-top:6px}
+.lab .pt .tl{font-weight:600;color:var(--fg)}
+.lab .rf a{font:500 11px/1 var(--mono);text-decoration:none;margin-left:2px}
+.lab .code{position:relative;margin:8px 0 14px}
+.lab .code pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow-x:auto;font:13px/1.5 var(--mono);white-space:pre}
+.lab .code .cpy{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:12px}
+.lab .code.has-cpy pre{padding-right:74px}
+.lab ol.lab-steps{margin:6px 0 14px;padding:0 0 0 2.2em;list-style:decimal outside;line-height:1.6;overflow:visible}
+.lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
+.lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
+.lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
+.lab .pt,.lab .note-box{scroll-margin-top:96px}
+.lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
+.lab .see>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
+.lab .note-box .lbl{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box p{margin:0}
+.lab .tbl{overflow-x:auto;margin:6px 0 16px}
+.lab .tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lab .tbl th,.lab .tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.lab .tbl th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.lab .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.lab .fn{word-break:normal;white-space:nowrap}
+.lab .lic{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.lab .lic.nd{border-color:var(--fg)}
+.lab .lab-fig{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 24px;color:var(--fg)}
+.lab .lab-fig svg{display:block;width:100%;height:auto}
+.lab .lab-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.lab .formula{border:1.5px solid var(--fg);border-radius:8px;padding:12px 14px;margin:8px 0 14px}
+.lab .formula .eq{font-family:var(--serif);font-size:24px;margin:0 0 8px}
+.lab .formula dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:14px}
+.lab .formula dt{font-weight:600}.lab .formula dd{margin:0;color:var(--mut)}
+.lab .qa{list-style:none;margin:0;padding:0}
+.lab .qa>li{border-top:1px solid var(--line)}.lab .qa>li:last-child{border-bottom:1px solid var(--line)}
+.lab .qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 22px;gap:8px;padding:12px 0;font-weight:600;line-height:1.4}
+.lab .qa summary::-webkit-details-marker{display:none}
+.lab .qa .qn{font:500 13px/1.6 var(--mono);color:var(--mut)}.lab .qa .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.lab .qa details[open] .pm{transform:rotate(45deg)}
+.lab .qa .qb{padding:0 0 14px 42px;font-size:15px;line-height:1.6}
+.lab .refs{padding-left:22px;font-size:14px;line-height:1.55}.lab .refs li{margin:0 0 7px;scroll-margin-top:90px}
+.lab .refs a{word-break:break-all}
+.lab .credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.lab .labnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.lab .labnav a{text-decoration:none}.lab .labnav small{display:block;color:var(--mut);font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lab .labs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.lab .labs a{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.lab .labs a:hover{border-color:var(--fg)}
+.lab .labs .ln{grid-row:span 3;font:500 13px/1.5 var(--mono);color:var(--mut)}
+.lab .labs b{font-size:18px;line-height:1.35}.lab .labs span{color:var(--mut);font-size:14.5px}
+.lab .labs i{font-style:normal;font:500 12px/1.5 var(--mono);color:var(--mut)}
+.lab-series{counter-reset:none}
+.lab-series li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0}
+.lab-series .n{font:500 11.5px/1.6 var(--mono);color:var(--mut)}
+.lab-series li.cur span{font-weight:600}.lab-series li.soon{color:var(--mut)}.lab-series i{font-style:normal;font-size:11.5px;font-family:var(--mono)}
+.lab .labs .soon{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
+.lab .labs .soon .ln{grid-row:span 2}
+.lab .why{border:1.5px solid var(--fg);border-radius:var(--r,10px);padding:14px 16px;margin:4px 0 18px}
+.lab .why>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.lab .why p{margin:0 0 8px}.lab .why p:last-child{margin:0}
+.lab .anno{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px 14px 10px;margin:8px 0 6px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.lab .anno .sg{display:inline;border-bottom:2px solid var(--line);padding:0 1px}
+.lab .anno .sg sup{font:600 10px/1 var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:1px 5px;margin:0 3px 0 1px;vertical-align:4px}
+.lab .anno .sg.hi{border-bottom-color:rgb(var(--glow))}
+.lab .anno .pu{color:var(--mut)}
+.lab .num{display:inline-block;min-width:18px;text-align:center;font:600 10px/16px var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:0 4px}
+.lab .lab-fig.house{background:var(--soft)}
+.lab .lab-fig .ed{stroke:#1a1a1a}
+.lab .tree text{fill:currentColor}.lab .tree .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.2}.lab .tree .bx.hi{stroke:rgb(var(--glow));stroke-width:2.2}
+.lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
+.lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
+/* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "toc" "side" "body"}
+.lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
+.lab-toc{grid-area:toc}.lab-side{grid-area:side}
+.lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
+.lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-box>summary::-webkit-details-marker{display:none}
+.lab-box>summary::after{content:'+';font:400 18px/1 var(--mono)}.lab-box[open]>summary::after{content:'\2212'}
+.lab-box .in{padding:0 14px 12px}
+.lab-box h4{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.lab-box ul,.lab-box ol{list-style:none;margin:0;padding:0}
+.lab-toc ol li{display:flex;align-items:flex-start;gap:6px}
+.lab-toc a{flex:1;display:grid;grid-template-columns:24px 1fr;gap:4px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--mut);border-left:2px solid transparent}
+.lab-toc a:hover{color:var(--fg)}
+.lab-toc a.on{color:var(--fg);border-left-color:var(--fg);background:var(--soft);font-weight:600}
+.lab-toc .n{font:500 11.5px/1.6 var(--mono)}
+.lab-toc .tick{flex:none;display:flex;align-items:center;padding:6px 0 0 2px}
+.lab-toc .tick input{width:16px;height:16px;margin:0;accent-color:var(--fg);cursor:pointer}
+.lab-toc li.done a{color:var(--fg)}.lab-toc li.done a .n::after{content:' \2713'}
+.lab-toc .gap{width:18px;flex:none}
+.lab-prog{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lab-prog b{color:var(--fg)}
+.lab-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 4px}.lab-meta b{font-weight:600}
+.lab-files li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.lab-files li:first-child{border-top:0}
+.lab-files a{font:500 13px/1.4 var(--mono);word-break:normal;white-space:nowrap}
+.lab-files .lic{font-size:10.5px}
+.lab-side .small{margin:8px 0 0}
+.lab-tools li,.lab-terms li{padding:3px 0}
+.lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
+.lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
+.lab-terms a:hover{border-color:var(--fg)}
+@media (min-width:960px){
+  .lab-grid{grid-template-columns:200px minmax(0,var(--read,720px));justify-content:center;column-gap:40px;grid-template-areas:"toc head" "toc side" "toc body"}
+  .lab-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;margin:26px 0 0}
+  .lab-toc>summary,.lab-side>summary{cursor:default;padding-left:0}.lab-toc>summary::after,.lab-side>summary::after{content:none}
+  .lab-toc .in{padding:0}
+  .lab-side .in{display:grid;grid-template-columns:1.3fr 1fr;gap:0 24px}.lab-side .in>div{min-width:0}
+  .lab-side{padding:0 16px 4px}.lab-side>summary{padding:12px 0 0}
+}
+@media (min-width:1200px){
+  .wrap.lab{max-width:1400px}
+  .lab-grid{grid-template-columns:210px minmax(0,var(--read,720px)) 270px;column-gap:48px;grid-template-areas:"toc head side" "toc body side"}
+  .lab-side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;padding:0;margin:26px 0 0}
+  .lab-side .in{display:block;padding:0}.lab-side>summary{padding:11px 0}
+}
+@media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../start/" class=nav-x>Start here</a><a href="../learn/">Learn</a><a href="../board/" class=nav-x>Boards</a><a href="../map/">Map</a><a href="../bim/">BIM book</a><a href="../lookup/" class=nav-x>Look up</a><a href="../tools/">Calculators</a><a href="../me/" class=nav-x>My learning</a></nav>
+<div class="tools">
+<button class="sbtn" type="button" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<a class="ibtn soc-i" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn soc-i" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a>
+<button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap lab lab-ix"><nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/">Learn</a><span class="sep">/</span><span>openBIM explained</span></nav><span class="eyebrow">openBIM explained · IFC, IDS, BCF</span><h1>openBIM explained: what IFC, IDS and BCF are, and why they matter</h1><div class="kit-h"><span class="asof">Last checked 17 Dec 2026</span><span class="mut small">4 pages · nothing to install</span></div><p class="lede">On a real project the architect, the engineers, the contractor and the building owner all use different software. openBIM is the set of open standards that lets their information cross from one tool to the next without being locked into any one of them. These pages explain the three you will meet most, using one real sample house from buildingSMART as the example.</p><ol class="labs"><li><a href="ifc-file/"><span class="ln">1 of 4</span><b>What an IFC file is</b><span>Why projects need one open model format, what is inside an IFC file, and how one floor slab is stored, line by line.</span><i>15 min read · IFC4</i></a></li><li><div class="soon"><span class="ln">2 of 4</span><b>GUID, class and properties</b><span>Coming next.</span></div></li><li><div class="soon"><span class="ln">3 of 4</span><b>What IDS is</b><span>Coming next.</span></div></li><li><div class="soon"><span class="ln">4 of 4</span><b>What BCF is</b><span>Coming next.</span></div></li></ol><section id="how"><h2><span class="no">··</span> How these pages work</h2><div class="pt" id="term-knowledge-first"><b>Knowledge first</b><div>Each page answers two questions: what is it, and why does it matter on a project. You read; you do not need to install or run anything.</div><div class="t"><span class="tl">Technical.</span> Every idea is explained twice, first in plain words, then in the technical words you will meet in standards, tenders and job descriptions. Every formula has its symbols spelled out with units and a worked example, and every page ends with questions to test yourself.</div></div><div class="pt" id="term-one-real-example"><b>One real example</b><div>Every page uses the same small house, so you see one building from four angles instead of four unrelated examples.</div><div class="t"><span class="tl">Technical.</span> The house is buildingSMART's Simple-Scene "Building-Architecture" model, an IFC4 file published under CC BY 4.0 in the <a href="https://github.com/buildingSMART/Certification-datasets" target="_blank" rel="noopener">Certification-datasets</a> repository. Lines quoted from it are copied exactly, with credit.</div></div><div class="pt" id="term-sources-you-can-check"><b>Sources you can check</b><div>Every claim points to its source, and every source is a link you can open.</div><div class="t"><span class="tl">Technical.</span> buildingSMART documentation and pages are linked directly. ISO standards are paid documents, so their links go to the official ISO catalogue page.</div></div></section></main>
+<footer class="foot"><div class="wrap foot-in">
+<div class="fb"><a class="wm" href="../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
+<nav class="fl" aria-label="Footer"><a href="../start/">Start here</a><a href="../about/">About</a><a href="../about/#mistakes">Report a mistake</a></nav>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div>
+</div><div class="wrap"><p class="note">Study notes. Values marked <span class="chk">Check</span> change with code edition, city and project, so confirm them before real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox">
+<input id="sq" type="search" placeholder="Search, or type a number like 3.4 or ch 3" autocomplete="off" aria-label="Search">
+<div class="sf" role="group" aria-label="Filter results"><span class="sfg" data-fg="d"><button type="button" class="on" data-f="">All</button><button type="button" data-f="architecture">Architecture</button><button type="button" data-f="structure">Structure</button><button type="button" data-f="mep">MEP</button><button type="button" data-f="bim">BIM</button><button type="button" data-f="fm">FM</button></span><span class="sfg" data-fg="y"><button type="button" class="on" data-f="">Any type</button><button type="button" data-f="card">Cards</button><button type="button" data-f="series">Series</button><button type="button" data-f="tool">Calculators</button><button type="button" data-f="chapter">Chapters</button><button type="button" data-f="term">Terms</button></span></div>
+<div class="sres" id="sres"></div><div class="mfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Plain or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the boards</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/js/site.js?v=089f70c7" defer></script>
+<script src="../assets/js/motion.js?v=089f70c7" defer></script>
+<script src="../assets/js/adjust.js?v=089f70c7" defer></script>
+<script src="../assets/js/nav.js?v=089f70c7" defer></script>
+<script src="../assets/js/calc.js?v=089f70c7" defer></script>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+</body>
+</html>
