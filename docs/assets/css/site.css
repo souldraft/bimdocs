@@ -518,7 +518,7 @@ body.export{background:var(--soft)}
 /* phone top bar: the social icons move into the menu so the bar never runs past the screen */
 .nav .nav-soc{display:none}
 @media (max-width:640px){.top-in{padding:0 14px}.tools .sqo{display:none}body.menu-open .nav .nav-soc{display:block}.tools{gap:4px}.top-in{gap:8px}.wm{font-size:25px}}
-@media (max-width:360px){.tools .mbtn{display:none}}
+@media (max-width:360px){.tools .mbtn{display:none}.top-in{padding:0 10px;gap:6px}.top .tools .ibtn{width:32px;height:32px}.tools{gap:0}}
 .road .links a small{font-family:var(--mono);font-size:11px;color:var(--mut);margin-right:2px}
 /* LinkedIn and GitHub icons: white on dark (hero, dark mode), black on light */
 .ibtn svg,.scene-top a.sq svg{fill:none;stroke:currentColor}

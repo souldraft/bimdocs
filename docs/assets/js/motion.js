@@ -4,14 +4,8 @@ var d=document,H=d.documentElement;
 if(d.body.classList.contains('export'))return;
 var MOT='';try{MOT=localStorage.getItem('bd-motion')||''}catch(e){}
 var SYS=matchMedia('(prefers-reduced-motion: reduce)').matches,RM=MOT==='off'||(MOT!=='on'&&SYS);
-/* a Motion switch beside the theme button: on, or off (nothing moves). It overrides the system setting for this site. */
+/* Motion on or off is set in the Aa settings menu; it overrides the system setting for this site. */
 H.classList.toggle('mo-off',RM);
-var tb=d.querySelector('.tools [data-themebtn]');
-if(tb){var mb=d.createElement('button');mb.type='button';mb.className='ibtn mbtn';mb.setAttribute('aria-pressed',RM?'false':'true');
-  mb.title=RM?'Motion is off. Tap to turn it on.':'Motion is on. Tap to turn it off.';mb.setAttribute('aria-label',mb.title);
-  mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg>';
-  mb.addEventListener('click',function(){try{localStorage.setItem('bd-motion',RM?'on':'off')}catch(e){}location.reload()});
-  tb.parentNode.insertBefore(mb,tb.nextSibling)}
 function $$(s,e){return [].slice.call((e||d).querySelectorAll(s))}
 /* reading progress bar on pages with an article */
 var art=d.querySelector('.art');

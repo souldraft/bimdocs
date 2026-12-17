@@ -184,6 +184,8 @@ var sw={big:function(v){w.classList.toggle('big',v);try{localStorage.setItem('bd
   motion:function(v){H.classList.toggle('mo-off',!v);try{localStorage.setItem('bd-motion',v?'on':'off')}catch(e){}}};
 $$('[data-sw]').forEach(function(c){var n=c.dataset.sw,g;try{g=n==='big'?localStorage.getItem('bd-mapbig')==='1':n==='focus'?localStorage.getItem('bd-mapfocus')==='1':n==='dark'?H.dataset.theme==='dark':!H.classList.contains('mo-off')}catch(e){}
   c.checked=!!g;if(n==='big'||n==='focus')sw[n](!!g);c.addEventListener('change',function(){sw[n](c.checked)})});
+/* the header's light/dark button: redraw the mini-map and keep the menu switch in step */
+window.bdThemeChanged=function(t){mini(1);$$('[data-sw=dark]').forEach(function(c){c.checked=t==='dark'})};
 /* only one menu open at a time */
 $$('.mpop').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){$$('.mpop').forEach(function(o){if(o!==d)o.open=false});closePrev()}})});
 document.addEventListener('pointerdown',function(e){if(!e.target.closest('.mpop'))$$('.mpop[open]').forEach(function(d){d.open=false})});
