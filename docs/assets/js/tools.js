@@ -4,7 +4,12 @@
   function f(x, dp) {
     if (x === null || x === undefined || !isFinite(x)) return '–';
     var a = Math.abs(x), d = dp !== undefined ? dp : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : 3;
-    return x.toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+    return x.toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: 0 }).replace(/^-/, '\u2212');
+  }
+  /* survey coordinates: no digit grouping, true minus, as a total station or Revit shows them */
+  function fc(x, dp) {
+    if (x === null || x === undefined || !isFinite(x)) return '–';
+    return x.toFixed(dp !== undefined ? dp : 3).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '').replace(/^-/, '\u2212');
   }
   function u(x, unit, dp) { return '<b>' + f(x, dp) + '</b>' + (unit ? ' ' + unit : ''); }
   var BREAKERS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600];
@@ -1949,7 +1954,7 @@
           '<line class="sk" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(L * pn[0]) + '" y2="' + Y(L * pn[1]) + '"/><text class="lg" x="' + X((L + 8) * pn[0]) + '" y="' + Y((L + 8) * pn[1] + 3) + '" text-anchor="middle">y</text>' + arc +
           '<line class="dsh" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(P[0]) + '" y2="' + Y(0) + '"/><line class="dsh" x1="' + X(P[0]) + '" y1="' + Y(0) + '" x2="' + X(P[0]) + '" y2="' + Y(P[1]) + '"/>' +
           '<circle class="sf sk" cx="' + X(0) + '" cy="' + Y(0) + '" r="3.5"/><circle class="ar" cx="' + X(P[0]) + '" cy="' + Y(P[1]) + '" r="5"/>' +
-          '<text class="b" x="160" y="176" text-anchor="middle">E ' + f(E, 3) + '  N ' + f(N, 3) + '  Z ' + f(Z, 3) + '</text>' +
+          '<text class="b" x="160" y="176" text-anchor="middle">E ' + fc(E, 3) + '  N ' + fc(N, 3) + '  Z ' + f(Z, 3) + '</text>' +
           '<text class="lg" x="160" y="194" text-anchor="middle">orange point, dashed E and N offsets, TN north</text></svg>';
       }
       function farTxt(d) { return 'The point is ' + f(d / 1000, 1) + ' km from project zero, and Revit cannot draw elements more than about 32 km (20 miles) from its internal origin, so check that survey values were not typed as model values.'; }
@@ -1964,7 +1969,7 @@
         run: function (v) {
           var t = v.th * PI / 180, c = Math.cos(t), s = Math.sin(t), E = v.E0 + v.x * c + v.y * s, N = v.N0 - v.x * s + v.y * c, Z = v.Z0 + v.z, d = Math.hypot(v.x, v.y);
           return {
-            main: ['Site coordinates', f(E, 3) + ' E, ' + f(N, 3) + ' N', ''],
+            main: ['Site coordinates', fc(E, 3) + ' E, ' + fc(N, 3) + ' N', ''],
             stats: [['Easting', E, 'm', 3], ['Northing', N, 'm', 3], ['Elevation', Z, 'm', 3], ['Plan distance from zero', d, 'm', 3]],
             status: d > FAR ? ['warn', farTxt(d)] : [true, 'Check this against one surveyed control point before you trust it: a wrong sign on the angle mirrors the turn.'],
             steps: [
@@ -1974,7 +1979,7 @@
               'Elevation = Z0 + z = ' + f(v.Z0) + ' + ' + f(v.z) + ' = ' + u(Z, 'm', 3) + '.',
               'The distance from zero stays the same after the turn: √(x² + y²) = ' + f(d, 3) + ' m = √(ΔE² + ΔN²) = ' + f(Math.hypot(E - v.E0, N - v.N0), 3) + ' m. Use it as a quick check.'
             ],
-            bim: ['Revit: on the <code>Project Base Point</code> set <code>E/W</code> = ' + f(v.E0, 3) + ', <code>N/S</code> = ' + f(v.N0, 3) + ', <code>Elev</code> = ' + f(v.Z0, 3) + ' and <code>Angle to True North</code> = ' + f(v.th) + '°, with the <code>Survey Point</code> at the grid origin; then publish shared coordinates to every linked model.',
+            bim: ['Revit: on the <code>Project Base Point</code> set <code>E/W</code> = ' + fc(v.E0, 3) + ', <code>N/S</code> = ' + fc(v.N0, 3) + ', <code>Elev</code> = ' + f(v.Z0, 3) + ' and <code>Angle to True North</code> = ' + f(v.th) + '°, with the <code>Survey Point</code> at the grid origin; then publish shared coordinates to every linked model.',
                   'Check with a <code>Spot Coordinate</code> whose <code>Coordinate Origin</code> is the survey point, at a known control point. Export IFC with shared coordinates.'],
             vals: { E: E, N: N, Z: Z }
           };
@@ -1995,17 +2000,17 @@
             if (Math.abs(x) < 5e-7) x = 0; if (Math.abs(y) < 5e-7) y = 0;
             var d = Math.hypot(x, y);
             return {
-              main: ['Model coordinates', 'x ' + f(x, 3) + ', y ' + f(y, 3), 'm'],
+              main: ['Model coordinates', 'x ' + fc(x, 3) + ', y ' + fc(y, 3), 'm'],
               stats: [['Model x', x, 'm', 3], ['Model y', y, 'm', 3], ['Model z', z, 'm', 3], ['Plan distance from zero', d, 'm', 3]],
-              status: d > FAR ? ['warn', farTxt(d)] : [true, 'Place a marker at x ' + f(x, 3) + ', y ' + f(y, 3) + ' m and confirm it lands on the surveyed point in the linked survey model.'],
+              status: d > FAR ? ['warn', farTxt(d)] : [true, 'Place a marker at x ' + fc(x, 3) + ', y ' + fc(y, 3) + ' m and confirm it lands on the surveyed point in the linked survey model.'],
               steps: [
-                'Offsets on the site grid: ΔE = ' + f(v.E, 3) + ' − ' + f(v.E0, 3) + ' = ' + u(dE, 'm', 3) + '; ΔN = ' + f(v.N, 3) + ' − ' + f(v.N0, 3) + ' = ' + u(dN, 'm', 3) + '.',
+                'Offsets on the site grid: ΔE = ' + fc(v.E, 3) + ' − ' + fc(v.E0, 3) + ' = ' + u(dE, 'm', 3) + '; ΔN = ' + fc(v.N, 3) + ' − ' + fc(v.N0, 3) + ' = ' + u(dN, 'm', 3) + '.',
                 'Angle θ = ' + f(v.th) + '°: cos θ = ' + f(c, 4) + ', sin θ = ' + f(s, 4) + '.',
                 'Turn back to the model axes: x = ΔE cos θ − ΔN sin θ = ' + f(dE, 3) + ' × ' + f(c, 4) + ' − ' + f(dN, 3) + ' × ' + f(s, 4) + ' = ' + u(x, 'm', 3) + '.',
                 'y = ΔE sin θ + ΔN cos θ = ' + f(dE, 3) + ' × ' + f(s, 4) + ' + ' + f(dN, 3) + ' × ' + f(c, 4) + ' = ' + u(y, 'm', 3) + '.',
                 'z = Z − Z0 = ' + f(v.Z, 3) + ' − ' + f(v.Z0, 3) + ' = ' + u(z, 'm', 3) + '. Check: √(x² + y²) = ' + f(d, 3) + ' m = √(ΔE² + ΔN²) ' + (d > FAR ? '<span class="tk wn">Check</span> more than 32 km from zero' : '<span class="tk ok">OK</span>')
               ],
-              bim: ['Revit: place a generic model or a <code>Spot Coordinate</code> at x ' + f(x, 3) + ', y ' + f(y, 3) + ' m from the <code>Project Base Point</code>; reported from the <code>Survey Point</code> it must read ' + f(v.E, 3) + ' E, ' + f(v.N, 3) + ' N.',
+              bim: ['Revit: place a generic model or a <code>Spot Coordinate</code> at x ' + fc(x, 3) + ', y ' + fc(y, 3) + ' m from the <code>Project Base Point</code>; reported from the <code>Survey Point</code> it must read ' + fc(v.E, 3) + ' E, ' + fc(v.N, 3) + ' N.',
                     'Bring survey points in as a linked survey model or a CSV of points placed by shared coordinates, not by typing site values as model values.'],
               vals: { x: x, y: y, z: z }
             };

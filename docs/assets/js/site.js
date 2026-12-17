@@ -16,7 +16,7 @@ $$('img,svg').forEach(function(i){i.setAttribute('draggable','false')});
 d.addEventListener('keydown',function(e){
   var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
   if(mod&&!editable(e.target)&&/^[acsux]$/.test(k)){e.preventDefault();return}
-  if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast('To save a PDF, use the Card PDF, Series PDF or Chapter PDF button.');return}
+  if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast($('.wb')?'Calculators have no PDF. Use Share link or Copy for Revit or an RFI to keep a result.':'This page has no PDF. Cards, series and chapters each have a PDF button.');return}
   if(k==='f12'||(mod&&e.shiftKey&&/^[ijc]$/.test(k))||(mod&&k==='u')){e.preventDefault()}
 },true);
 
