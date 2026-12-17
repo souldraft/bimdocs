@@ -20,7 +20,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=089f70c7">
+<link rel="stylesheet" href="../assets/css/site.css?v=7fbb445e">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <style>
 .lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
@@ -41,6 +41,7 @@
 .lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
 .lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
 .lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .tbl td code{white-space:nowrap;overflow-wrap:normal}
 .lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
 .lab .pt,.lab .note-box{scroll-margin-top:96px}
 .lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
@@ -136,7 +137,7 @@
 @media (min-width:960px){
   .lab-grid{grid-template-columns:200px minmax(0,var(--read,720px));justify-content:center;column-gap:40px;grid-template-areas:"toc head" "toc side" "toc body"}
   .lab-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;margin:26px 0 0}
-  .lab-toc>summary,.lab-side>summary{cursor:default;padding-left:0}.lab-toc>summary::after,.lab-side>summary::after{content:none}
+  .lab-toc>summary,.lab-side>summary{cursor:default;padding-left:0}.lab-toc>summary::after,.lab-side>summary::after,.lab-toc[open]>summary::after,.lab-side[open]>summary::after{content:none}
   .lab-toc .in{padding:0}
   .lab-side .in{display:grid;grid-template-columns:1.3fr 1fr;gap:0 24px}.lab-side .in>div{min-width:0}
   .lab-side{padding:0 16px 4px}.lab-side>summary{padding:12px 0 0}
@@ -186,11 +187,11 @@
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../assets/js/site.js?v=089f70c7" defer></script>
-<script src="../assets/js/motion.js?v=089f70c7" defer></script>
-<script src="../assets/js/adjust.js?v=089f70c7" defer></script>
-<script src="../assets/js/nav.js?v=089f70c7" defer></script>
-<script src="../assets/js/calc.js?v=089f70c7" defer></script>
+<script src="../assets/js/site.js?v=7fbb445e" defer></script>
+<script src="../assets/js/motion.js?v=7fbb445e" defer></script>
+<script src="../assets/js/adjust.js?v=7fbb445e" defer></script>
+<script src="../assets/js/nav.js?v=7fbb445e" defer></script>
+<script src="../assets/js/calc.js?v=7fbb445e" defer></script>
 <script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
 function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
 var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
