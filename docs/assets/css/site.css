@@ -492,7 +492,7 @@ body.export{background:var(--soft)}
 
 /* diagrams and tables on reading pages: in the flow under the text; wide ones scroll sideways on a phone */
 .fig .sheet svg{position:static}
-@media (max-width:620px){.fig .sheet.wide{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.fig .sheet.wide svg{width:560px;max-width:none;max-height:none}}
+@media (max-width:620px){.fig .sheet{padding:8px;max-width:100%;box-sizing:border-box}.fig .sheet svg{width:100%;max-width:100%;height:auto}.fig .sheet.wide{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.fig .sheet.wide svg{width:560px;max-width:none;max-height:none}}
 
 /* LinkedIn and GitHub as square icon buttons in the top bars */
 .scene-top a.sq{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#f0f0f0;background:rgba(255,255,255,.06);transition:background .2s,transform .2s,border-color .2s;flex:none}
