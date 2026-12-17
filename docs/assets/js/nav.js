@@ -77,12 +77,12 @@ if(dbtn){dbtn.setAttribute('aria-expanded','false');dbtn.addEventListener('click
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&drw&&!drw.hidden){closeD()}});
 addEventListener('pageshow',function(){if(drw){H.classList.remove('drw-open');drw.hidden=true}});
 
-/* ---------- phone bar: Home, Chapters, Search, Boards ---------- */
+/* ---------- phone bar: Home, Chapters, Search, Courses ---------- */
 var bb=el('nav','bbar');bb.setAttribute('aria-label','Quick links');
 bb.innerHTML='<a href="'+esc(ROOT||'./')+'"'+(here('')?' aria-current="page"':'')+'>'+svg('home')+'<span>Home</span></a>'+
   '<button type="button" data-bb="drawer" aria-expanded="false">'+svg('list')+'<span>Chapters</span></button>'+
   '<button type="button" data-bb="search">'+svg('search')+'<span>Search</span></button>'+
-  '<a href="'+esc(ROOT+'board/')+'"'+(PATH.indexOf(new URL(ROOT+'board/',location.href).pathname)===0?' aria-current="page"':'')+'>'+svg('board')+'<span>Boards</span></a>';
+  '<a href="'+esc(ROOT+'learn/')+'"'+(PATH.indexOf(new URL(ROOT+'learn/',location.href).pathname)===0?' aria-current="page"':'')+'>'+svg('board')+'<span>Courses</span></a>';
 B.appendChild(bb);H.classList.add('has-bbar');
 bb.addEventListener('click',function(e){var b=e.target.closest('[data-bb]');if(!b)return;
   if(b.dataset.bb==='drawer')toggleD();else{var s=$('[data-search]'),bq=$('#q');closeD(true);if(s)s.click();else if(BOARD&&bq){if(window.bdListLeave)window.bdListLeave();bq.focus()}else location.href=ROOT+'search/'}});

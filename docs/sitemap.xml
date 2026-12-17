@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://bimdocs.in/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/architecture/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/structure/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/mep/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/bim/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/fm/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/construction/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/architecture/02/2-1/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/architecture/02/2-2/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/architecture/02/2-3/</loc><lastmod>2026-12-13</lastmod></url>
@@ -1495,13 +1489,17 @@
 <url><loc>https://bimdocs.in/bim/19-what-has-changed-since-the/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/bim/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/learn/architecture/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/units/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/calculations/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/operations/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/bimmodel/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/learn/practice/</loc><lastmod>2026-12-13</lastmod></url>
-<url><loc>https://bimdocs.in/board/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/architecture/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/structure/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/mep/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/bim/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/fm/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://bimdocs.in/learn/construction/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/glossary/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/formulas/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://bimdocs.in/references/</loc><lastmod>2026-12-13</lastmod></url>

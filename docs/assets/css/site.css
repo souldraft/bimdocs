@@ -932,6 +932,36 @@ html{scrollbar-gutter:stable}
 .hxb-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 13px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 @media print{.hxb{display:none!important}}
 
+/* ===== course pages: one page per discipline (replaces the zoomable boards) ===== */
+.crs-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 18px}
+.crs-tabs a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--mut);background:var(--bg)}
+.crs-tabs a:hover{color:var(--fg);border-color:var(--line2)}
+.crs-tabs a[aria-current]{color:var(--hlfg);background:var(--hl);border-color:var(--hl)}
+.crs-read{font-size:14px;color:var(--mut);margin:12px 0 0}
+.crs-read b{color:var(--fg);font-weight:600}
+.tile .crs-read{margin-top:auto;padding-top:6px}
+.crs-resume{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 18px;margin:0 0 18px;background:var(--soft)}
+.crs-resume[hidden]{display:none}
+.crs-resume>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.crs-resume .crs-rt{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crs-x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none}
+.crs-x:hover{background:var(--soft2);color:var(--fg)}
+.crs-find{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:46px;margin:0 0 34px;color:var(--mut);background:var(--bg);max-width:560px}
+.crs-find:focus-within{border-color:var(--fg)}
+.crs-find input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;cursor:pointer}
+.crs-find input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--fg);outline:0;height:100%}
+.crs-none{margin:-18px 0 34px}
+.crs-ph{scroll-margin-top:90px}
+.crs-ph>h2{font-family:var(--serif,inherit);font-size:clamp(24px,3vw,30px);font-weight:400;margin:0 0 6px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.crs-ph>h2 .eyebrow{font-family:var(--mono);font-size:12px}
+.crs-psub{margin:0 0 22px;max-width:70ch}
+.crs-ss{margin:0 0 28px}
+.crs-sn{font-size:15px;font-weight:600;margin:0 0 12px}
+.crs .tile{scroll-margin-top:110px}
+.crs .tile:target{border-color:rgb(var(--glow));box-shadow:0 0 0 3px rgb(var(--glow) / .25)}
+.crs [hidden]{display:none!important}
+@media (max-width:600px){.crs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none}.crs-tabs::-webkit-scrollbar{display:none}.crs-tabs a{flex:none}.crs-resume{padding:10px 8px 10px 14px;gap:8px}}
+
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;pointer-events:none}

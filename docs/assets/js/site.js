@@ -136,7 +136,7 @@ d.addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openS();return}
   if(editable(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
   var k=e.key;
-  if(gk&&Date.now()-gk<900){gk=0;if(k==='h')location.href=U(ROOT||'./');if(k==='b')location.href=U(ROOT+'board/');return}
+  if(gk&&Date.now()-gk<900){gk=0;if(k==='h')location.href=U(ROOT||'./');if(k==='b')location.href=U(ROOT+'learn/');return}
   if(k==='/'){e.preventDefault();openS()}else if(k==='?'){km&&km.classList.add('on')}else if(k==='t'){var b=$('[data-themebtn]');if(b)b.click();else{var t=H.dataset.theme==='dark'?'light':'dark';setTheme(t,true);toast(t==='dark'?'Dark mode.':'Light mode.')}}
   else if(k==='g'){gk=Date.now()}else if(k==='c'){copyLink()}else if(k==='m'){var m=$('[data-mark]');m&&m.click()}
   else if(k==='e'){var x=$('[data-export]');x&&(location.href=x.href)}
@@ -260,7 +260,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeuserconte
 /* ---------- home: read so far on each board ---------- */
 (function(){var els=$$('[data-read]');if(!els.length)return;fetch(U(ROOT+'assets/boardids.json')).then(function(r){return r.json()}).then(function(B){var R=readMap(),L=learned();
   els.forEach(function(el){var ids=B[el.dataset.read]||[],n=0,l=0;ids.forEach(function(i){if(R[i]||L[i])n++;if(L[i])l++});
-    el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
+    el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' cards read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
 
 /* ---------- explain simpler: plain words only, or the full detail ---------- */
 (function(){var bs=$$('[data-depth]:not(html)');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}
