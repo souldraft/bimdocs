@@ -67,7 +67,7 @@ function init() {
   var T = window.THREE, B = makeBuilding(), GAP = 19, D2R = Math.PI / 180;
   var LY = JSON.parse(el.dataset.layers), labs = d.createElement('div'), cv = d.createElement('canvas'), hint = d.createElement('div');
   labs.className = 'hxb-labs'; hint.className = 'hxb-hint'; hint.setAttribute('aria-hidden', 'true');
-  hint.textContent = 'Hover to take it apart · drag to turn';
+  hint.textContent = (RM.matches ? 'Hover' : 'Scroll or hover') + ' to take it apart · drag to turn';
   cv.setAttribute('aria-hidden', 'true');
   var R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -141,7 +141,10 @@ function init() {
   function size() { var r = el.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height); R.setSize(W, Hh, false); measure(); }
   if (window.ResizeObserver) new ResizeObserver(size).observe(el); else addEventListener('resize', size);
   size();
-  function target() { return (open || hover || sel) ? 1 : 0; }
+  /* scrolling the page takes it apart: fully apart within the first eighth of a screen of scrolling, so it is apart while still in view */
+  function scr() { if (still()) return 0; return sm(0, .11, (window.scrollY || H.scrollTop) / Math.max(1, innerHeight)); }
+  function want() { return (open || hover || sel) ? 1 : 0; }
+  function target() { return Math.max(want(), scr()); }
   function place() {
     var yMin = -1.4, yMax = -1e9;
     LY.forEach(function (l) { var o = L[l.k], y = l.i * GAP * e; o.g.position.y = y; if (l.k !== 'bim' || e > .02) yMax = Math.max(yMax, o.bb[4] + y); });
@@ -198,7 +201,7 @@ function init() {
     if (!down || ev.pointerId !== down.id) return; var dn = down; down = null; el.classList.remove('drag');
     if (ev.type !== 'pointerup' || dn.moved || Math.abs(ev.clientY - dn.y) >= 8) return;
     touched = true;
-    if (target() === 0 || e < .5) { open = true; need = true; return; }
+    if (e < .5) { open = true; need = true; return; }
     var k = hitAt(ev.clientX, ev.clientY);
     if (k) pick(k); else { if (sel) pick(null); if (dn.type !== 'mouse') open = false; }
     need = true;
