@@ -124,7 +124,7 @@ const addLabel = (node, cls, html, base) => {
 addLabel(disc, 'ld ldc', `${esc(BD.title)}<small>${DATA.length} phases · ${Object.values(nodes).filter(n => n.kind === 'session').length} sessions · ${seriesCount} series · ${cardList.length} cards${cardCount > cardList.length ? ` · ${cardCount - cardList.length} coming soon` : ''}</small><em class="hw">${esc(BD.hand || '')}</em>`, 34);
 disc.kids.forEach(ph => {
   const n = ph.kids.reduce((a, s) => a + s.kids.length, 0);
-  ph.lbl = addLabel(ph, 'lp', `<span class="n">${ph.n}</span><span class="t">${esc(ph.title)}</span><span class="s">${esc(ph.sub)}</span><span class="c">${ph.kids.length} sessions · ${n} series<span class="pg"></span></span>`, 130);
+  ph.lbl = addLabel(ph, 'lp', `<span class="n">${ph.n}</span><span class="t">${esc(ph.title)}</span><span class="s">${esc(ph.sub)}</span><span class="c">${ph.kids.length} session${ph.kids.length === 1 ? '' : 's'} · ${n} series<span class="pg"></span></span>`, 130);
   ph.kids.forEach(se => {
     addLabel(se, 'ls', `<i>${esc(se.n)}</i>${esc(se.title)}`, 40);
     se.kids.forEach(sr => { sr.lbl = addLabel(sr, 'lr', `<b>${esc(sr.lab)}</b><i class="nn">${esc(sr.short)}</i><span class="tt">${esc(sr.title)}</span><small>${sr.soon ? 'Coming soon' : sr.kids.length + ' cards'}</small><ol>${sr.kids.map(c => `<li><span>${c.full ? esc(c.full.l.replace(/^Card /, '')) : '·'}</span>${esc(c.title)}</li>`).join('')}</ol>`, 16); });
