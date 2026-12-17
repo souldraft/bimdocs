@@ -515,7 +515,7 @@ function renderPage(c) {
     const fx = f.e.length ? `<h3>Formula</h3>${f.e.map(e => `<div class="eq">${esc(e)}</div>`).join('')}${f.y.length ? `<dl>${f.y.map(([a, m, u]) => `<dt>${esc(a)}</dt><dd>${esc(m)}${u ? ` <em>(${esc(u)})</em>` : ''}</dd>`).join('')}</dl>` : ''}` : '';
     const ex = f.x.length ? `<h3>Worked example</h3><ol class="ex">${f.x.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
     put(`<article class="pg"><div class="pk">${esc(f.l)} · ${esc(c.parent.lab)} ${esc(c.parent.title)}</div><h2>${esc(c.title)}</h2>
-<h3>In plain words</h3><p class="lead">${esc(f.p)}</p>${f.t ? `<h3>Technical</h3><p>${cite(f.t)}</p>` : ''}${fx}${ex}${fig}
+<h3>Simple terms</h3><p class="lead">${esc(f.p)}</p>${f.t ? `<h3>Technical</h3><p>${cite(f.t)}</p>` : ''}${fx}${ex}${fig}
 <p class="mute">References, self-check and the longer notes are on the card's own page${location.protocol === 'https:' && !/claudeusercontent|claude\.ai/.test(location.host) ? `: <a href="${esc(base.href)}">open it</a>` : ', which opens on bimdocs.in'}.</p></article>`);
   });
 }

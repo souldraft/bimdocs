@@ -110,7 +110,7 @@ if(art){
   var label=(($('.eyebrow',art)||{}).textContent||'').split('·').pop().trim()||'This page';
   var pw=el('div','rpw'),pill=el('div','rpill');
   pill.innerHTML='<div class="rp-panel" id="rp-panel" hidden><p class="rp-h">On this page</p><ol class="rp-toc">'+secs.map(function(s,i){var n=secName(s,1);return '<li><a href="#'+s.id+'" data-i="'+i+'"><span class="no">'+esc(n[0])+'</span><span>'+esc(n[1])+'</span></a></li>'}).join('')+'</ol>'+
-    '<div class="rp-tools">'+(depthBtns.length?'<div class="rp-seg" role="group" aria-label="How much detail"><button type="button" data-rp="plain">Plain</button><button type="button" data-rp="full">Technical</button></div>':'')+
+    '<div class="rp-tools">'+(depthBtns.length?'<div class="rp-seg" role="group" aria-label="How much detail"><button type="button" data-rp="plain">Simple terms</button><button type="button" data-rp="full">Technical</button></div>':'')+
     '<div class="rp-seg" role="group" aria-label="Text size"><button type="button" data-rp="a-" aria-label="Smaller text">A</button><button type="button" data-rp="a+" aria-label="Larger text" class="big">A+</button></div>'+
     '<button type="button" class="rp-f" data-rp="focus" aria-pressed="false">Focus</button></div></div>'+
     '<button type="button" class="rp-b" aria-expanded="false" aria-controls="rp-panel"><span class="rp-l">'+esc(label)+'</span><span class="rp-dot" aria-hidden="true">·</span><span class="rp-p">0%</span><span class="rp-c">'+svg('up')+'</span></button>';
