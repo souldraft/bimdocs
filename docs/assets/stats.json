@@ -1,12 +1,12 @@
 {
- "cards": 1227,
+ "cards": 1305,
  "written": {
-  "architecture": 775,
-  "structure": 172,
-  "mep": 210,
-  "bim": 168,
+  "architecture": 811,
+  "structure": 178,
+  "mep": 216,
+  "bim": 192,
   "fm": 46,
-  "construction": 108
+  "construction": 132
  },
  "coming_soon": {
   "architecture": 0,
@@ -17,17 +17,17 @@
   "construction": 0
  },
  "series": {
-  "architecture": 87,
-  "structure": 18,
-  "mep": 27,
-  "bim": 33,
+  "architecture": 93,
+  "structure": 19,
+  "mep": 28,
+  "bim": 37,
   "fm": 7,
-  "construction": 18
+  "construction": 22
  },
  "glossary": 466,
  "bim_glossary": 215,
  "chapters": 19,
- "references": 285,
+ "references": 326,
  "diagrams": 956,
  "built": "2026-12-13",
  "tracks": {
@@ -35,8 +35,8 @@
   "units": 112,
   "calculations": 150,
   "operations": 40,
-  "bimmodel": 48,
-  "practice": 108
+  "bimmodel": 66,
+  "practice": 168
  },
  "track_names": {
   "architecture": "Architecture",
