@@ -81,7 +81,10 @@ function init() {
     a.querySelector('b').textContent = l.n; a.querySelector('em').textContent = '· ' + l.c + ' →';
     labs.appendChild(a); l.lab = a;
   });
-  function pick(k) { sel = (k && k === sel) ? null : k; LY.forEach(function (l) { l.lab.classList.toggle('sel', l.k === sel); }); recolor(); }
+  /* label sizes are read once (and again on resize, font load and a pick), never in the frame loop */
+  var LW = 140;
+  function measure() { LW = 0; LY.forEach(function (l) { l.w = l.lab.offsetWidth || 140; l.h = l.lab.offsetHeight || 28; LW = Math.max(LW, l.w); }); need = true; }
+  function pick(k) { sel = (k && k === sel) ? null : k; LY.forEach(function (l) { l.lab.classList.toggle('sel', l.k === sel); }); measure(); recolor(); }
 
   var scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 1000), meshes = [], L = {};
   var FACES = [[[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0], 0], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1], .2],
@@ -135,14 +138,14 @@ function init() {
   /* view state: open = taken apart. A mouse opens it by hovering, a pen or touch by tapping */
   var yaw = 38 * D2R, yawT = yaw, EL = 30 * D2R, e = 0, open = false, hover = false, touched = false, W = 1, Hh = 1, t0 = performance.now();
   var rad = Math.hypot(B.W + 1.2, B.D + 1.2) / 2, dir = new T.Vector3(), tgt = new T.Vector3(), v = new T.Vector3();
-  function size() { var r = el.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height); R.setSize(W, Hh, false); need = true; }
+  function size() { var r = el.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height); R.setSize(W, Hh, false); measure(); }
   if (window.ResizeObserver) new ResizeObserver(size).observe(el); else addEventListener('resize', size);
   size();
   function target() { return (open || hover || sel) ? 1 : 0; }
   function place() {
     var yMin = -1.4, yMax = -1e9;
     LY.forEach(function (l) { var o = L[l.k], y = l.i * GAP * e; o.g.position.y = y; if (l.k !== 'bim' || e > .02) yMax = Math.max(yMax, o.bb[4] + y); });
-    var labPx = e * Math.min(170, W * .36), botPx = 40;
+    var labPx = e * Math.min(LW + 24, W * .5), botPx = 40; /* room on the right for the widest label, so no label sits over the building */
     var vh = (yMax - yMin) * Math.cos(EL) + 2 * rad * Math.sin(EL), vw = 2 * rad;
     var hh = Math.max(vh * 1.06 * Hh / (2 * Math.max(80, Hh - botPx)), 1.06 * vw * Hh / (2 * Math.max(80, W - labPx)));
     var wpp = 2 * hh / Hh, asp = W / Hh, sx = labPx / 2 * wpp, sy = botPx / 2 * wpp;
@@ -158,8 +161,8 @@ function init() {
       var b = L[l.k].bb, y = l.i * GAP * e, mx = -1e9, mn = 1e9, sy = 0;
       for (var i = 0; i < 8; i++) { var s = toScreen(i & 1 ? b[3] : b[0], (i & 2 ? b[4] : b[1]) + y, i & 4 ? b[5] : b[2]); if (s[0] > mx) mx = s[0]; if (s[0] < mn) mn = s[0]; sy += s[1] / 8; }
       var lb = l.lab, on = e > .55 && !(l.k === 'bim' && e < .7); lb.classList.toggle('on', on); lb.tabIndex = on ? 0 : -1;
-      var w = lb.offsetWidth || 120, x = mx + 4, left = false; if (x + w > W - 2) { x = mn - 4 - w; left = true; }
-      lb.classList.toggle('left', left); lb.style.transform = 'translate(' + Math.round(Math.max(0, x)) + 'px,' + Math.round(sy - (lb.offsetHeight || 28) / 2) + 'px)';
+      var w = l.w, x = Math.min(mx + 4, W - 2 - w);
+      lb.style.transform = 'translate(' + Math.round(Math.max(0, x)) + 'px,' + Math.round(sy - l.h / 2) + 'px)';
     });
   }
 
@@ -168,7 +171,19 @@ function init() {
   function hitAt(cx, cy) {
     var r = cv.getBoundingClientRect(); nd.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
     scene.updateMatrixWorld(); ray.setFromCamera(nd, cam);
-    var h = ray.intersectObjects(meshes.filter(function (m) { return m.userData.k !== 'bim' || e > .5; }), false)[0]; return h ? h.object.userData.k : null;
+    var h = ray.intersectObjects(meshes.filter(function (m) { return m.userData.k !== 'bim' || e > .5; }), false)[0];
+    if (h) return h.object.userData.k;
+    /* a click in the gap between taken-apart layers picks the nearest layer on screen */
+    if (e < .5) return null;
+    var px = cx - r.left, py = cy - r.top, best = null, bd = 1e9;
+    LY.forEach(function (l) {
+      var b = L[l.k].bb, y = l.i * GAP * e, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (var i = 0; i < 8; i++) { var s = toScreen(i & 1 ? b[3] : b[0], (i & 2 ? b[4] : b[1]) + y, i & 4 ? b[5] : b[2]); x0 = Math.min(x0, s[0]); x1 = Math.max(x1, s[0]); y0 = Math.min(y0, s[1]); y1 = Math.max(y1, s[1]); }
+      if (px < x0 - 10 || px > x1 + 10) return;
+      var dd = py < y0 ? y0 - py : py > y1 ? py - y1 : 0;
+      if (dd < bd) { bd = dd; best = l.k; }
+    });
+    return bd < 40 ? best : null;
   }
   function past() { return hx.classList.contains('past'); }
   el.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse' && !past()) { hover = true; need = true; } });
@@ -214,6 +229,7 @@ function init() {
     if (!hintOff && (touched || e > .9)) { hintOff = true; hint.style.opacity = '0'; }
     if (moving || !past()) raf = requestAnimationFrame(tick);
   }
-  recolor(); el.classList.add('ready'); wake();
+  recolor(); measure(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(measure);
+  el.classList.add('ready'); wake();
 }
 })();
