@@ -43,7 +43,7 @@ var cd=d.getElementById('cotd');if(cd&&window.MutationObserver)new MutationObser
 /* safety: anything still hidden after 1.2 s is shown */
 setTimeout(function(){$$('.rise,.bf,.st,.dr').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},1200);
 /* backdrop word behind page headers, drifting with scroll */
-var bw=$$('[data-backdrop]').map(function(h){var s=d.createElement('span');s.className='bdw';s.setAttribute('aria-hidden','true');s.textContent=h.dataset.backdrop;h.insertBefore(s,h.firstChild);return [h,s]});
+var bw=[].map(function(h){var s=d.createElement('span');s.className='bdw';s.setAttribute('aria-hidden','true');s.textContent=h.dataset.backdrop;h.insertBefore(s,h.firstChild);return [h,s]});
 if(bw.length){var bt=0;var drift=function(){bt=0;bw.forEach(function(x){var r=x[0].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;x[1].style.transform='translate3d('+Math.min(0,(r.top-innerHeight/2)*.18).toFixed(1)+'px,0,0)'})};
   addEventListener('scroll',function(){if(!bt){bt=1;requestAnimationFrame(drift)}},{passive:true});drift()}
 /* drag to scroll a horizontal strip with the mouse (the discipline cards on narrow screens) */

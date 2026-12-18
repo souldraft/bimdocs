@@ -20,11 +20,11 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=481d4504">
+<link rel="stylesheet" href="../../assets/css/site.css?v=7222de2f">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <style>
 .lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
-.lab .asof{border:1px solid var(--fg);border-radius:99px;padding:2px 10px;color:var(--fg);font-weight:600}
+.lab .asof{color:var(--mut);font-weight:400}
 .lab section{margin:0 0 34px}
 .lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
 .lab h3{font-size:17px;margin:22px 0 8px}
@@ -144,8 +144,7 @@
   .lab-side{padding:0 16px 4px}.lab-side>summary{padding:12px 0 0}
 }
 @media (min-width:1200px){
-  .wrap.lab{max-width:1400px}
-  .lab-grid{grid-template-columns:210px minmax(0,var(--read,720px)) 270px;column-gap:48px;grid-template-areas:"toc head side" "toc body side"}
+  .lab-grid{grid-template-columns:200px minmax(0,1fr) 240px;column-gap:36px;grid-template-areas:"toc head side" "toc body side"}
   .lab-side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;padding:0;margin:26px 0 0}
   .lab-side .in{display:block;padding:0}.lab-side>summary{padding:11px 0}
 }
@@ -153,7 +152,7 @@
 /* openBIM series index: same margins and cards as the course pages */
 .wrap.lab.lab-ix{max-width:var(--w)}
 .lab-ix>.crumbs{margin-top:44px}
-.lab-ix .ob-h h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;margin:8px 0 14px}
+.lab-ix .ob-h h1{line-height:1.1;margin:8px 0 14px}
 .lab-ix .ob-h h1 .lr{padding-bottom:.22em;margin-bottom:-.22em}
 .lab-ix .ob-h .lede{margin:16px 0 0;max-width:none;font-size:18px;line-height:1.6}
 .lab-ix .ob-meta{margin:8px 0 0;font-size:13px;color:var(--mut)}
@@ -222,11 +221,11 @@
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=481d4504" defer></script>
-<script src="../../assets/js/motion.js?v=481d4504" defer></script>
-<script src="../../assets/js/adjust.js?v=481d4504" defer></script>
-<script src="../../assets/js/nav.js?v=481d4504" defer></script>
-<script src="../../assets/js/calc.js?v=481d4504" defer></script>
+<script src="../../assets/js/site.js?v=7222de2f" defer></script>
+<script src="../../assets/js/motion.js?v=7222de2f" defer></script>
+<script src="../../assets/js/adjust.js?v=7222de2f" defer></script>
+<script src="../../assets/js/nav.js?v=7222de2f" defer></script>
+<script src="../../assets/js/calc.js?v=7222de2f" defer></script>
 <script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
 function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
 var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})

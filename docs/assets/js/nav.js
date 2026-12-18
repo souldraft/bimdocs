@@ -50,13 +50,16 @@ function drawC(){if(!drw)return;var q=$('#drq',drw).value,box=$('.drw-list',drw)
 function makeDrawer(){
   drw=el('div','drw');drw.id='drw';drw.hidden=true;drw.setAttribute('role','dialog');drw.setAttribute('aria-label','Contents');
   var main=$$('.top .nav a').map(function(a){return '<a href="'+esc(a.getAttribute('href'))+'"'+(a.hasAttribute('aria-current')?' aria-current="page"':'')+(a.target?' target="_blank" rel="noopener"':'')+'>'+esc(a.textContent)+'</a>'}).join('');
-  drw.innerHTML='<div class="drw-in">'+(main?'<nav class="drw-main" aria-label="Main">'+main+'</nav>':'')+
+  var xs=$$('.top .soc-i').map(function(a){return '<a href="'+esc(a.getAttribute('href'))+'" target="_blank" rel="noopener">'+a.innerHTML+'<span>'+esc(a.getAttribute('aria-label')||'')+'</span></a>'}).join('');
+  var xa=$('.top [data-adjust]')?'<button type="button" data-xadj><span class="aa">Aa</span><span>Text size and motion</span></button>':'';
+  drw.innerHTML='<div class="drw-in">'+(main?'<nav class="drw-main" aria-label="Main">'+main+'</nav>':'')+((xs||xa)?'<div class="drw-x">'+xa+xs+'</div>':'')+
     '<div class="drw-head"><h2 class="drw-t">Contents</h2><input id="drq" type="search" placeholder="Filter series and chapters" aria-label="Filter series and chapters" autocomplete="off"></div>'+
     '<div class="drw-tabs" role="tablist">'+DN.map(function(x){return '<button type="button" role="tab" data-k="'+x[0]+'">'+x[1]+' <i></i></button>'}).join('')+'</div>'+
     '<div class="drw-list" role="tabpanel"><p class="mut small">Loading the contents…</p></div></div>';
   veil=el('div','drw-veil');veil.setAttribute('aria-hidden','true');
   B.appendChild(veil);B.appendChild(drw);$$('[data-drawer],[data-bb=drawer],[data-mmenu]').forEach(function(b){b.setAttribute('aria-controls','drw')});
-  drw.addEventListener('click',function(e){var b=e.target.closest('.drw-tabs button');if(b){tab=b.dataset.k;$('#drq',drw).value='';drawC();return}
+  drw.addEventListener('click',function(e){if(e.target.closest('[data-xadj]')){closeD(true);var ab=$('.top [data-adjust]');if(ab)setTimeout(function(){ab.click()},30);return}
+    var b=e.target.closest('.drw-tabs button');if(b){tab=b.dataset.k;$('#drq',drw).value='';drawC();return}
     if(e.target.closest('a'))closeD(true)});
   $('#drq',drw).addEventListener('input',drawC);
   veil.addEventListener('click',function(){closeD()});
