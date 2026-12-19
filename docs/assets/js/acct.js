@@ -21,9 +21,26 @@ function paint(){var u=me();
     a.innerHTML=u?face(u,'av')+'<span>'+esc(u.name)+'</span>':PERSON+'<span>Sign in</span>';if(u)fix(a,u)});
   H.classList.toggle('acct-on',!!u)}
 /* remember the page the reader came from, so the sign-in page can take them back to it */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-acct],[data-acctrow]');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-acct],[data-acctrow],[data-acctgo]');
   if(a&&!/\/signin\//.test(location.pathname)){try{sessionStorage.setItem('bd-back',location.pathname+location.search+location.hash)}catch(x){}}});
+/* Buy me a chai: copy the UPI ID */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copyupi]');if(!b)return;
+  var c=b.parentNode.querySelector('code'),t=c?c.textContent.trim():'';
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
 addEventListener('storage',function(e){if(e.key===K)paint()});
+/* 3 free cards: a signed-out reader can open 3 different cards; the 4th asks them to sign in.
+   Cards already read stay open. Switched on with GATE once sign-in works on bimdocs.in. */
+var GATE=false,FREE=3;
+function gate(){var b=document.body;if(!GATE||me()||!b||!b.classList.contains('card-page')||/\/print\//.test(location.pathname))return;
+  var p=location.pathname.replace(/index\.html$/,''),L=[];try{L=JSON.parse(localStorage.getItem('bd-free')||'[]')}catch(e){}
+  if(!Array.isArray(L))L=[];if(L.indexOf(p)>-1)return;
+  if(L.length<FREE){L.push(p);try{localStorage.setItem('bd-free',JSON.stringify(L))}catch(e){}return}
+  var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
+  var w=document.createElement('div');w.className='gate';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','gate-t');
+  w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>You have read your '+FREE+' free cards. Sign in with Google, GitHub or your email to read every card on bimdocs. It is free.</p>'+
+    '<a class="btn" href="'+esc(R)+'signin/" data-acctgo>Sign in to continue</a><a class="gate-l" href="'+esc(R)+'">Back to home</a></div>';
+  b.appendChild(w);var m=document.getElementById('main');if(m)m.setAttribute('inert','');var g=w.querySelector('.btn');if(g)g.focus()}
 window.bdAcct={me:me,paint:paint,key:K};
-paint();
+paint();gate();
 })();
