@@ -24,9 +24,14 @@ function paint(){var u=me();
 /* remember the page the reader came from, so the sign-in page can take them back to it */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-acct],[data-acctrow],[data-acctgo]');
   if(a&&!/\/signin\//.test(location.pathname)){try{sessionStorage.setItem('bd-back',location.pathname+location.search+location.hash)}catch(x){}}});
+/* Buy me a chai: the QR code and UPI ID show only after the reader ticks the voluntary box */
+document.addEventListener('change',function(e){var c=e.target;if(!c.matches||!c.matches('[data-chaiok]'))return;
+  var box=c.closest('.chai'),img=box.querySelector('.chai-qr'),ph=box.querySelector('.chai-ph'),code=box.querySelector('[data-upi]'),btn=box.querySelector('[data-copyupi]');
+  if(c.checked){if(!img.getAttribute('src'))img.setAttribute('src',img.getAttribute('data-src'));img.hidden=false;ph.hidden=true;code.textContent=code.getAttribute('data-upi');code.classList.add('on');btn.disabled=false}
+  else{img.hidden=true;ph.hidden=false;code.textContent='Shown after you tick the box';code.classList.remove('on');btn.disabled=true}});
 /* Buy me a chai: copy the UPI ID */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copyupi]');if(!b)return;
-  var c=b.parentNode.querySelector('code'),t=c?c.textContent.trim():'';
+  var c=b.parentNode.querySelector('[data-upi]'),t=c&&c.classList.contains('on')?c.getAttribute('data-upi'):'';if(!t)return;
   function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
 addEventListener('storage',function(e){if(e.key===K)paint()});
