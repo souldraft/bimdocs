@@ -1,10 +1,10 @@
 /* bimdocs sign-in page: Google, GitHub, or email and password, through Supabase.
-   It uses the same Supabase project as bimprompts.com, so one account works on both sites.
-   Only the public (publishable) key is here; it can only do what a signed-out visitor may do.
+   It has its own Supabase project (bimdocs, eu-west-2), so its readers and emails are separate from bimprompts.com.
+   Only the public (anon) key is here; it can only do what a signed-out visitor may do.
    Signing in is optional: nothing on bimdocs is locked behind it. */
 (function(){
-var SB_URL='https://xyxcxwnaocyokupfswty.supabase.co',
-    SB_KEY='sb_publishable_HhKnLozAxkiaJ0-LTwmgHw_U-hTdMFy',
+var SB_URL='https://renpnpzazsxtouxdvxms.supabase.co',
+    SB_KEY='sb_publishable_LKNk6Acpon5rze3k5wKAHg_HW16eSKA',
     BACK='/signin/';
 var root=document.getElementById('si');if(!root)return;
 function $(s){return root.querySelector(s)}
@@ -26,7 +26,7 @@ var urlErr=q.get('error')||hh.get('error'),urlCode=q.get('error_code')||hh.get('
 var recovery=hh.get('type')==='recovery';
 
 if(!window.supabase||!window.supabase.createClient){show('start');say('The sign-in service did not load. Check your connection and reload this page.',true);return}
-var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:(window.bdAcct&&bdAcct.key)||'bd-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:(window.bdAcct&&bdAcct.key)||'bd-auth-v2',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
 
 function back(){var b='';try{b=sessionStorage.getItem('bd-back')||''}catch(e){}return /^\/(?!\/)/.test(b)&&!/^\/signin\//.test(b)?b:'/'}
 function provName(u){var p=(u.app_metadata&&u.app_metadata.provider)||'email';return {google:'Google',github:'GitHub',email:'email and password'}[p]||p}
@@ -35,9 +35,7 @@ function paintMe(u){var m=u.user_metadata||{},n=(m.full_name||m.name||m.display_
   var av=$('#si-av');av.innerHTML='';if(pic){var i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.width=64;i.height=64;i.src=pic;i.onerror=function(){av.textContent=n.charAt(0).toUpperCase()};av.appendChild(i)}else av.textContent=n.charAt(0).toUpperCase();
   $('#si-name').textContent=n;$('#si-mail').textContent=u.email||'';$('#si-prov').textContent='Signed in with '+provName(u)+'.';
   $('#si-back').href=back();show('me')}
-/* count bimdocs readers: mark the account the first time it signs in here (kept in the account's own profile data) */
-function tag(u){var m=u.user_metadata||{};if(m.bimdocs_joined)return;sb.auth.updateUser({data:{bimdocs_joined:new Date().toISOString()}}).catch(function(){})}
-function signedIn(u){if(window.bdAcct)bdAcct.paint();tag(u);paintMe(u)}
+function signedIn(u){if(window.bdAcct)bdAcct.paint();paintMe(u)}
 
 function feedback(e){var t=(e&&(e.message||e.error_description))||'';var c=e&&e.code;
   if(c==='invalid_credentials'||/invalid login credentials/i.test(t))return 'That email and password do not match an account. Check them, or use Forgot password.';
@@ -63,7 +61,7 @@ $('#si-form').addEventListener('submit',function(e){e.preventDefault();if(busy)r
   if(mode==='up'&&!name){say('Add your name, so we know what to call you.',true);return}
   lock(true);say('');
   var job=mode==='up'
-    ?sb.auth.signUp({email:email,password:pw,options:{data:{display_name:name.slice(0,80),bimdocs_joined:new Date().toISOString()},emailRedirectTo:location.origin+BACK}}).then(function(r){
+    ?sb.auth.signUp({email:email,password:pw,options:{data:{display_name:name.slice(0,80)},emailRedirectTo:location.origin+BACK}}).then(function(r){
         if(r.error)throw r.error;
         if(r.data.session&&r.data.user)return signedIn(r.data.user);
         if(r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){setMode('in');say('An account with this email already exists. Sign in instead.',true);return}
@@ -87,9 +85,9 @@ $('#si-nform').addEventListener('submit',function(e){e.preventDefault();if(busy)
   if(a!==b){say('The two passwords are different. Type the same one twice.',true);return}
   lock(true);sb.auth.updateUser({password:a}).then(function(r){if(r.error)throw r.error;recovery=false;say('Your new password is saved.');signedIn(r.data.user)}).catch(function(e){say(feedback(e),true)}).then(function(){lock(false)})});
 
-/* sign out on this device only (bimprompts.com and other devices stay as they are) */
+/* sign out on this device only (other devices stay signed in) */
 $('#si-out').addEventListener('click',function(){if(busy)return;lock(true);
-  sb.auth.signOut({scope:'local'}).catch(function(){}).then(function(){try{localStorage.removeItem((window.bdAcct&&bdAcct.key)||'bd-auth')}catch(e){}if(window.bdAcct)bdAcct.paint();lock(false);setMode('in');show('start');say('You are signed out. Everything on bimdocs stays free to read.')})});
+  sb.auth.signOut({scope:'local'}).catch(function(){}).then(function(){try{localStorage.removeItem((window.bdAcct&&bdAcct.key)||'bd-auth-v2')}catch(e){}if(window.bdAcct)bdAcct.paint();lock(false);setMode('in');show('start');say('You are signed out. Everything on bimdocs stays free to read.')})});
 
 sb.auth.onAuthStateChange(function(ev,s){if(ev==='PASSWORD_RECOVERY'){recovery=true;show('newpw');say('')}
   else if(ev==='SIGNED_OUT'&&window.bdAcct)bdAcct.paint()});

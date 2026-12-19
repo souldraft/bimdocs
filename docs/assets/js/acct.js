@@ -3,7 +3,8 @@
    It only reads what the sign-in page saved on this device; it loads nothing from the network.
    Every page stays readable without an account. */
 (function(){
-var K='bd-auth',H=document.documentElement;
+var K='bd-auth-v2',H=document.documentElement;
+try{localStorage.removeItem('bd-auth')}catch(e){} /* sign-ins from the first, shared project (Dec 19) no longer apply */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function me(){try{var s=JSON.parse(localStorage.getItem(K)||'null');if(!s||!s.refresh_token)return null;
   var u=s.user||(s.currentSession&&s.currentSession.user);if(!u)return null;var m=u.user_metadata||{};
