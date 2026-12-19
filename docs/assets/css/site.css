@@ -1060,6 +1060,8 @@ html.gated #main{filter:blur(7px);pointer-events:none;max-height:100vh;overflow:
 .gate-box p{margin:0;color:var(--mut)}
 .gate-box .btn{justify-content:center;height:46px;padding-top:0;padding-bottom:0}
 .gate-l{align-self:center;font-size:14px;color:var(--mut)}
+html.gated #main.mapmain{filter:none;max-height:none;overflow:visible}
+html.gated body.mappage .gate{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */

@@ -35,18 +35,25 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
 addEventListener('storage',function(e){if(e.key===K)paint()});
-/* 3 free cards: a signed-out reader can open 3 different cards; the 4th asks them to sign in.
-   Cards already read stay open. Switched on with GATE once sign-in works on bimdocs.in. */
-var GATE=true,FREE=3;
-function gate(){var b=document.body;if(!GATE||me()||!b||!b.classList.contains('card-page')||/\/print\//.test(location.pathname))return;
+/* Sign-in lock for signed-out readers (GATE): cards allow 3 free; the map, BIM book, openBIM and calculators allow 15 seconds. */
+var GATE=true,FREE=3,WAIT=15000,TIMED=/^(map|bim|openbim|tools)\//;
+function wall(msg){var b=document.body;if(!b||me()||document.querySelector('.gate'))return;
+  var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
+  var w=document.createElement('div');w.className='gate';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','gate-t');
+  w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>'+msg+' It is free.</p>'+
+    '<a class="btn" href="'+esc(R)+'signin/" data-acctgo>Sign in to continue</a><a class="gate-l" href="'+esc(R)+'">Back to home</a></div>';
+  b.appendChild(w);var m=document.getElementById('main');if(m)m.setAttribute('inert','');var g=w.querySelector('.btn');if(g)g.focus()}
+function gate(){var b=document.body;if(!GATE||me()||!b||/\/print\//.test(location.pathname))return;
+  /* the map, BIM book, openBIM and calculators: 15 seconds to look, then sign in */
+  var base='';try{base=new URL(H.getAttribute('data-root')||'/',location.href).pathname}catch(e){}
+  var rel=base&&location.pathname.indexOf(base)===0?location.pathname.slice(base.length):location.pathname.replace(/^\//,'');
+  if(TIMED.test(rel)){setTimeout(function(){wall('Sign in with Google or your email to keep using the map, the BIM book, openBIM and the calculators.')},WAIT);return}
+  /* cards: 3 different cards free, then sign in; cards already read stay open */
+  if(!b.classList.contains('card-page'))return;
   var p=location.pathname.replace(/index\.html$/,''),L=[];try{L=JSON.parse(localStorage.getItem('bd-free')||'[]')}catch(e){}
   if(!Array.isArray(L))L=[];if(L.indexOf(p)>-1)return;
   if(L.length<FREE){L.push(p);try{localStorage.setItem('bd-free',JSON.stringify(L))}catch(e){}return}
-  var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
-  var w=document.createElement('div');w.className='gate';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','gate-t');
-  w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>You have read your '+FREE+' free cards. Sign in with Google or your email to read every card on bimdocs. It is free.</p>'+
-    '<a class="btn" href="'+esc(R)+'signin/" data-acctgo>Sign in to continue</a><a class="gate-l" href="'+esc(R)+'">Back to home</a></div>';
-  b.appendChild(w);var m=document.getElementById('main');if(m)m.setAttribute('inert','');var g=w.querySelector('.btn');if(g)g.focus()}
+  wall('You have read your '+FREE+' free cards. Sign in with Google or your email to read every card on bimdocs.')}
 window.bdAcct={me:me,paint:paint,key:K};
 paint();gate();
 })();
