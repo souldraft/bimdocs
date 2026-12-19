@@ -987,6 +987,54 @@ main.wrap{max-width:var(--w)}
   .top .tools .sbtn,.top .tools .soc-i,.top .tools [data-adjust]{display:none}
   .page-h .hrow .prog{margin-left:0;flex-basis:100%}
 }
+@media (max-width:600px){.session>h2{flex-direction:column;align-items:flex-start;gap:4px}}
+.page-h .hrow .btn.ghost{padding-left:2px;padding-right:2px}
+
+/* ===== optional account (Dec 19 2026): Sign in in the top bar, the menu on phones, and the sign-in page ===== */
+.top .acct{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:14px;font-weight:500;line-height:1;color:var(--fg);text-decoration:none;white-space:nowrap}
+.top .acct:hover{border-color:var(--fg);text-decoration:none}
+.top .acct.in{width:36px;padding:0;border-color:transparent}
+.top .acct.in:hover{border-color:var(--line2)}
+.acct-on .top .acct:not(.in){visibility:hidden}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:none}
+.av.ini{display:grid;place-items:center;background:var(--fg);color:var(--bg);font-size:13px;font-weight:600;line-height:1}
+.drw-x [data-acctrow] .av{width:20px;height:20px;font-size:11px}
+@media (max-width:760px){.top .tools .acct{display:none}}
+.si-box{max-width:440px}
+.si-box{display:flex;flex-direction:column;gap:18px}
+.si-box section{display:flex;flex-direction:column;gap:18px}
+.si-box section[hidden],.si-box [hidden]{display:none!important}
+.si-box section>p{margin:0;color:var(--mut)}
+.si-prov{display:flex;flex-direction:column;gap:10px}
+.si-pb{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--fg);font-size:15px;font-weight:500;cursor:pointer}
+.si-pb:hover{border-color:var(--fg)}
+.si-pb svg{flex:none}
+.si-or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px}
+.si-or::before,.si-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.si-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+.si-tabs button{border:0;background:none;padding:0 0 10px;margin-bottom:-1px;font-size:15px;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+.si-tabs button[aria-selected=true]{color:var(--fg);font-weight:600;border-bottom-color:var(--fg)}
+.si-f{display:flex;flex-direction:column;gap:14px}
+.si-f label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.si-f input{height:46px;width:100%;border:1px solid var(--line2);border-radius:var(--r);padding:0 14px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;font-weight:400}
+.si-f input:focus{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:-1px}
+.si-pwrow{position:relative;display:block}
+.si-pwrow input{padding-right:70px}
+.si-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:13px;padding:8px 10px;cursor:pointer;border-radius:8px}
+.si-eye:hover{color:var(--fg)}
+.si-hint{margin:-6px 0 0;font-size:13px;color:var(--mut)}
+.si-main{justify-content:center;height:46px;width:100%;padding-top:0;padding-bottom:0}
+.si-link{align-self:center;border:0;background:none;padding:4px 2px;font-size:14px;color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;cursor:pointer}
+.si-link:hover{color:var(--fg);text-decoration-color:var(--fg)}
+.si-box button:disabled{opacity:.55;cursor:wait}
+.si-msg{margin:0;border:1px solid var(--line);background:var(--soft);border-radius:var(--r);padding:10px 14px;font-size:14px}
+.si-msg.bad{border-color:var(--fg)}
+.si-me{display:flex;align-items:center;gap:16px}
+.si-me p{margin:0}
+.si-av{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-family:var(--serif);font-size:30px}
+.si-av img{width:100%;height:100%;object-fit:cover;display:block}
+.si-n{font-size:18px;font-weight:600}
+.si-e{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
 
 /* ---------- motion (motion.js adds html.mo; nothing is hidden without it) ----------
    Transform and opacity only, each move 0.3 s or less. html.mo-off (the Motion switch, or the system setting) stops all of it. */
@@ -1239,5 +1287,3 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 .drw-x svg{width:16px;height:16px}
 .drw-x .aa{font-family:var(--serif);font-size:16px;line-height:1}
 @media (max-width:760px){.drw-x{display:flex}}
-@media (max-width:600px){.session>h2{flex-direction:column;align-items:flex-start;gap:4px}}
-.page-h .hrow .btn.ghost{padding-left:2px;padding-right:2px}
