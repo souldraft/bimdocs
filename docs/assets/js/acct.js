@@ -37,7 +37,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 addEventListener('storage',function(e){if(e.key===K)paint()});
 /* 3 free cards: a signed-out reader can open 3 different cards; the 4th asks them to sign in.
    Cards already read stay open. Switched on with GATE once sign-in works on bimdocs.in. */
-var GATE=false,FREE=3;
+var GATE=true,FREE=3;
 function gate(){var b=document.body;if(!GATE||me()||!b||!b.classList.contains('card-page')||/\/print\//.test(location.pathname))return;
   var p=location.pathname.replace(/index\.html$/,''),L=[];try{L=JSON.parse(localStorage.getItem('bd-free')||'[]')}catch(e){}
   if(!Array.isArray(L))L=[];if(L.indexOf(p)>-1)return;
