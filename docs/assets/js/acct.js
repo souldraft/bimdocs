@@ -39,7 +39,7 @@ function gate(){var b=document.body;if(!GATE||me()||!b||!b.classList.contains('c
   if(L.length<FREE){L.push(p);try{localStorage.setItem('bd-free',JSON.stringify(L))}catch(e){}return}
   var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
   var w=document.createElement('div');w.className='gate';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','gate-t');
-  w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>You have read your '+FREE+' free cards. Sign in with Google to read every card on bimdocs. It is free.</p>'+
+  w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>You have read your '+FREE+' free cards. Sign in with Google or your email to read every card on bimdocs. It is free.</p>'+
     '<a class="btn" href="'+esc(R)+'signin/" data-acctgo>Sign in to continue</a><a class="gate-l" href="'+esc(R)+'">Back to home</a></div>';
   b.appendChild(w);var m=document.getElementById('main');if(m)m.setAttribute('inert','');var g=w.querySelector('.btn');if(g)g.focus()}
 window.bdAcct={me:me,paint:paint,key:K};
