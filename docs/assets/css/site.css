@@ -1349,3 +1349,11 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
   .bbar a,.bbar button{min-height:48px;justify-content:center}
 }
 @media (max-width:360px){.top .tools .ibtn::after{inset:-6px}}
+
+/* sign-in lock box on small screens: stays clear of the notch and bottom bar, Back to home easy to tap */
+@media (max-width:760px){
+  .gate{padding:max(16px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));z-index:60}
+  .gate-box{padding:24px 20px 14px;max-height:calc(100dvh - 32px);overflow:auto}
+  .gate-box .btn{width:100%}
+  .gate-l{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px}
+}
