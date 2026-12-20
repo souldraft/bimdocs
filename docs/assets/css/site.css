@@ -1314,3 +1314,25 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 .drw-x svg{width:16px;height:16px}
 .drw-x .aa{font-family:var(--serif);font-size:16px;line-height:1}
 @media (max-width:760px){.drw-x{display:flex}}
+
+/* phone menu: the top menu button opens a plain list of pages; the Chapters tab opens the contents */
+.drw-main svg{display:none}
+.drw-tabs.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.drw-tabs.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.drw-tabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+@media (max-width:760px){
+  .drw.m-menu .drw-head,.drw.m-menu .drw-tabs,.drw.m-menu .drw-list{display:none}
+  .drw.m-contents .drw-main,.drw.m-contents .drw-x{display:none}
+  .drw.m-menu .drw-in{padding-top:6px}
+  .drw.m-menu .drw-main{display:flex;flex-direction:column;gap:0;padding:0 0 12px;margin:0 0 14px}
+  .drw.m-menu .drw-main a{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;color:var(--fg)}
+  .drw.m-menu .drw-main a:last-child{border-bottom:0}
+  .drw.m-menu .drw-main a[aria-current]{background:none;color:var(--fg);border-color:var(--line);font-weight:600}
+  .drw.m-menu .drw-main a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--fg);margin-left:auto}
+  .drw.m-menu .drw-main svg{display:block;width:20px;height:20px;flex:none;color:var(--mut)}
+  .drw.m-menu .drw-main a[aria-current] svg{color:var(--fg)}
+  .drw.m-menu .drw-x{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;margin:0;border-bottom:0}
+  .drw.m-menu .drw-x a,.drw.m-menu .drw-x button{justify-content:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--mut);white-space:nowrap}
+  .drw.m-menu .drw-x [data-xadj] span:last-child{font-size:0}
+  .drw.m-menu .drw-x [data-xadj] span:last-child::after{content:"Text size";font-size:14px}
+}
