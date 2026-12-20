@@ -1317,6 +1317,7 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 
 /* phone menu: the top menu button opens a plain list of pages; the Chapters tab opens the contents */
 .drw-main svg{display:none}
+.drw-x .xs{display:none}
 .drw-tabs.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
 .drw-tabs.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
 .drw-tabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
@@ -1333,6 +1334,18 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
   .drw.m-menu .drw-main a[aria-current] svg{color:var(--fg)}
   .drw.m-menu .drw-x{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;margin:0;border-bottom:0}
   .drw.m-menu .drw-x a,.drw.m-menu .drw-x button{justify-content:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--mut);white-space:nowrap}
-  .drw.m-menu .drw-x [data-xadj] span:last-child{font-size:0}
-  .drw.m-menu .drw-x [data-xadj] span:last-child::after{content:"Text size";font-size:14px}
+  .drw.m-menu .drw-x [data-xadj] .xl{display:none}
+  .drw.m-menu .drw-x [data-xadj] .xs{display:inline}
 }
+
+/* phone tap areas: every button and link at least 44 px tall to touch (looks stay the same) */
+@media (max-width:760px){
+  .top .tools .ibtn{position:relative}
+  .top .tools .ibtn::after{content:"";position:absolute;inset:-4px}
+  .btn{min-height:44px}
+  .drw-tabs button{min-height:44px}
+  .drw-list a{padding:12px 0}
+  .foot a{padding:10px 0}
+  .bbar a,.bbar button{min-height:48px;justify-content:center}
+}
+@media (max-width:360px){.top .tools .ibtn::after{inset:-6px}}
