@@ -35,19 +35,30 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
 addEventListener('storage',function(e){if(e.key===K)paint()});
-/* Sign-in lock for signed-out readers (GATE): cards allow 3 free; the map, BIM book, openBIM and calculators allow 15 seconds. */
-var GATE=true,FREE=3,WAIT=15000,TIMED=/^(map|bim|openbim|tools)\//;
+/* Sign-in lock for signed-out readers (GATE): cards allow 3 free; the map, BIM book, openBIM and calculators share one 15-second allowance on this device; the PDF and print pages need a sign-in, because each one holds a whole series or chapter. */
+var GATE=true,FREE=3,WAIT=15000,TIMED=/^(map|bim|openbim|tools)\//,TK='bd-timed';
 function wall(msg){var b=document.body;if(!b||me()||document.querySelector('.gate'))return;
   var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
   var w=document.createElement('div');w.className='gate';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','gate-t');
   w.innerHTML='<div class="gate-box"><h2 id="gate-t">Sign in to keep reading</h2><p>'+msg+' It is free.</p>'+
     '<a class="btn" href="'+esc(R)+'signin/" data-acctgo>Sign in to continue</a><a class="gate-l" href="'+esc(R)+'">Back to home</a></div>';
-  b.appendChild(w);var m=document.getElementById('main');if(m)m.setAttribute('inert','');var g=w.querySelector('.btn');if(g)g.focus()}
-function gate(){var b=document.body;if(!GATE||me()||!b||/\/print\//.test(location.pathname))return;
-  /* the map, BIM book, openBIM and calculators: 15 seconds to look, then sign in */
+  b.appendChild(w);[].forEach.call(b.children,function(c){if(c!==w&&c.tagName!=='SCRIPT')c.setAttribute('inert','')});var g=w.querySelector('.btn');if(g)g.focus()}
+function used(){var n=0;try{n=parseInt(localStorage.getItem(TK)||'0',10)}catch(e){}return isFinite(n)&&n>0?n:0}
+function timed(){var msg='Sign in with Google or your email to keep using the map, the BIM book, openBIM and the calculators.';
+  var u=used(),saved=true;try{localStorage.setItem(TK,String(u))}catch(e){saved=false}
+  if(!saved){setTimeout(function(){wall(msg)},WAIT);return}   /* no storage: 15 seconds on this page */
+  if(u>=WAIT){wall(msg);return}                                 /* allowance already used: lock at once */
+  var last=Date.now(),t=setInterval(function(){var now=Date.now(),d=now-last;last=now;
+    if(document.visibilityState!=='visible'||me())return;       /* only time the reader can see the page counts */
+    u=Math.max(u,used())+Math.min(d,2000);try{localStorage.setItem(TK,String(u))}catch(e){}
+    if(u>=WAIT){clearInterval(t);wall(msg)}},1000);
+  document.addEventListener('visibilitychange',function(){last=Date.now()})}
+function gate(){var b=document.body;if(!GATE||me()||!b)return;
+  /* PDF and print pages: a whole series or chapter on one page, so sign in first */
+  if(/\/print\//.test(location.pathname)){wall('Card and series PDFs are for signed-in readers. Sign in with Google or your email to open, print or save them.');return}
   var base='';try{base=new URL(H.getAttribute('data-root')||'/',location.href).pathname}catch(e){}
   var rel=base&&location.pathname.indexOf(base)===0?location.pathname.slice(base.length):location.pathname.replace(/^\//,'');
-  if(TIMED.test(rel)){setTimeout(function(){wall('Sign in with Google or your email to keep using the map, the BIM book, openBIM and the calculators.')},WAIT);return}
+  if(TIMED.test(rel)){timed();return}
   /* cards: 3 different cards free, then sign in; cards already read stay open */
   if(!b.classList.contains('card-page'))return;
   var p=location.pathname.replace(/index\.html$/,''),L=[];try{L=JSON.parse(localStorage.getItem('bd-free')||'[]')}catch(e){}
