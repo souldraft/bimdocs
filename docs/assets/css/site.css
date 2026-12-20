@@ -984,7 +984,7 @@ main.wrap{max-width:var(--w)}
 .page-h .hrow .btn.ghost:hover{text-decoration-color:var(--fg);box-shadow:none}
 .page-h .hrow{gap:8px 14px}
 @media (max-width:760px){
-  .top .tools .sbtn,.top .tools .soc-i,.top .tools [data-adjust]{display:none}
+  .top .tools .sbtn,.top .tools [data-adjust]{display:none}
   .page-h .hrow .prog{margin-left:0;flex-basis:100%}
 }
 @media (max-width:600px){.session>h2{flex-direction:column;align-items:flex-start;gap:4px}}
@@ -1357,3 +1357,7 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
   .gate-box .btn{width:100%}
   .gate-l{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px}
 }
+
+/* GitHub and LinkedIn sit in the phone top bar, left of the moon, so the menu does not repeat them */
+@media (max-width:760px){.drw.m-menu .drw-x a[target=_blank]{display:none}}
+@media (max-width:420px){.top .tools .soc-i::after{inset:-6px}}
