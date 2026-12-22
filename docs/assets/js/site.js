@@ -236,10 +236,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeuserconte
   var secs=$$('section[data-card]');if(!secs.length||!a&&!/\/bim\//.test(location.pathname))return;
   var tk=0;function chk(){tk=0;var h=innerHeight,got=[];secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom<h&&r.bottom>-2*h)got.push(x.dataset.card)});if(got.length&&markRead(got))paintLearned()}
   addEventListener('scroll',function(){if(!tk)tk=setTimeout(chk,400)},{passive:true});chk()})();
-/* ---------- home: read so far on each board ---------- */
+/* ---------- home and course pages: one progress wording everywhere, "0 of 12 learned" ---------- */
 (function(){var els=$$('[data-read]');if(!els.length)return;fetch(U(ROOT+'assets/boardids.json')).then(function(r){return r.json()}).then(function(B){var R=readMap(),L=learned();
-  els.forEach(function(el){var ids=B[el.dataset.read]||[],n=0,l=0;ids.forEach(function(i){if(R[i]||L[i])n++;if(L[i])l++});
-    el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' cards read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
+  els.forEach(function(el){var ids=B[el.dataset.read]||[],l=0;ids.forEach(function(i){if(L[i])l++});
+    el.innerHTML='<b>'+l+'</b> of '+ids.length+' learned'})}).catch(function(){})})();
 
 /* ---------- explain simpler: simple terms only, or the full detail ---------- */
 (function(){var bs=$$('[data-depth]:not(html)');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}

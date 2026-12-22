@@ -363,7 +363,7 @@ function draw() {
   drawLinks(lc, lc ? bo : 0);
   crumb(); mini();
   if (!flight && !restoring) saveSoon();
-  $('#prog').textContent = `${readCount()} of ${cardList.length} cards read · ${learnedCount()} learned`; paintRead();
+  $('#prog').textContent = `${learnedCount()} of ${cardList.length} learned`; paintRead();
   const key = [...seen].join();
   if (key !== lastSave) { lastSave = key; try { localStorage.setItem(BK + 'seen', JSON.stringify([...seen])); } catch (e) {} }
 }
