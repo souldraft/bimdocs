@@ -1340,7 +1340,7 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 .hx-0{margin:8px 0 40px;padding:18px;border:1px dashed var(--line2);border-radius:14px;color:var(--mut)}
 @media (max-width:1080px){.hx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.hx{grid-template-columns:minmax(0,1fr);gap:20px}.hx-rail{position:static;gap:12px;min-width:0}.hx-note{display:none}
- .hx-nav{flex-direction:row;gap:8px;overflow-x:auto;border:0;padding:2px 0 4px;scrollbar-width:none}.hx-nav::-webkit-scrollbar{display:none}
+ .hx-nav{flex-direction:row;flex-wrap:wrap;gap:8px;border:0;padding:2px 0 4px}
  .hx-nav a{flex:none;border:1px solid var(--line2);border-radius:999px;padding:8px 13px;white-space:nowrap;font-size:14px}
  .hx-nav a[aria-current=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}.hx-nav a[aria-current=true]::before{display:none}
  .hx-sec{margin-bottom:26px}}
