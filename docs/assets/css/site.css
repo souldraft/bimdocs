@@ -259,6 +259,8 @@ abbr.g{text-decoration:underline dotted var(--mut2);text-underline-offset:3px;cu
 .mbox.inline .sres{overflow:visible;min-height:120px}
 .mbox.inline .mfoot span:last-child{display:none}
 @media (max-width:760px){.mbox.inline .mfoot{display:none}.mbox.inline input{font-size:17px;padding:15px 16px}}
+/* phones: site search opens as a full screen of its own, so no page, footer or phone bar shows behind the results */
+@media (max-width:760px){#smodal{padding:0;background:var(--bg);z-index:120}#smodal .mbox{width:100%;height:100%;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}#smodal .sres{flex:1;padding-bottom:calc(16px + env(safe-area-inset-bottom))}#smodal .mfoot{display:none}}
 .sres a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none}
 .sres a.sel,.sres a:hover{background:var(--soft)}
 .sres a b{font-weight:500;display:block}
