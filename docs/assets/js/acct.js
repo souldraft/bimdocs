@@ -35,7 +35,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});});
 addEventListener('storage',function(e){if(e.key===K)paint()});
-/* Sign-in lock for signed-out readers (GATE): cards allow 3 free; the map, BIM book, openBIM and calculators share one 15-second allowance on this device; the PDF and print pages need a sign-in, because each one holds a whole series or chapter. */
+/* Sign-in lock for signed-out readers (GATE): cards allow 3 free; the map, BIM book, openBIM and calculators share one 15-second allowance on this device. */
 var GATE=true,FREE=3,WAIT=15000,TIMED=/^(map|bim|openbim|tools)\//,TK='bd-timed';
 function wall(msg){var b=document.body;if(!b||me()||document.querySelector('.gate'))return;
   var R=H.getAttribute('data-root')||'/';H.classList.add('gated');
@@ -54,8 +54,6 @@ function timed(){var msg='Sign in with Google or your email to keep using the ma
     if(u>=WAIT){clearInterval(t);wall(msg)}},1000);
   document.addEventListener('visibilitychange',function(){last=Date.now()})}
 function gate(){var b=document.body;if(!GATE||me()||!b)return;
-  /* PDF and print pages: a whole series or chapter on one page, so sign in first */
-  if(/\/print\//.test(location.pathname)){wall('Card and series PDFs are for signed-in readers. Sign in with Google or your email to open, print or save them.');return}
   var base='';try{base=new URL(H.getAttribute('data-root')||'/',location.href).pathname}catch(e){}
   var rel=base&&location.pathname.indexOf(base)===0?location.pathname.slice(base.length):location.pathname.replace(/^\//,'');
   if(TIMED.test(rel)){timed();return}

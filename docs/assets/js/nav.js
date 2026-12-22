@@ -4,7 +4,6 @@
    Every movement is transform or opacity, 0.3 s or less, and none of it moves when motion is off. */
 (function(){
 var d=document,H=d.documentElement,B=d.body,ROOT=H.dataset.root||'';
-if(B.classList.contains('export')||/\/print\//.test(location.pathname))return;
 var BOARD=B.classList.contains('board');
 function $(s,e){return (e||d).querySelector(s)}
 function $$(s,e){return [].slice.call((e||d).querySelectorAll(s))}
@@ -211,7 +210,7 @@ d.addEventListener('click',function(e){
 if(H.classList.contains('pd')){
   addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');
     if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||still())return;
-    if((a.target&&a.target!=='_self')||a.hasAttribute('download')||a.hasAttribute('data-export')||/\/print\//.test(a.pathname))return;
+    if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
     if(a.origin!==location.origin||(a.pathname===location.pathname&&a.search===location.search)||!/^https?:$/.test(a.protocol))return;
     e.preventDefault();H.classList.add('pd-out');var go=a.href;setTimeout(function(){location.href=go},130)});
   addEventListener('pageshow',function(){H.classList.remove('pd-out')})}
@@ -220,7 +219,7 @@ if(H.classList.contains('pd')){
 var save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
 if(!save){var nx=$('a[rel=next]');
   if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sr=el('script');sr.type='speculationrules';
-    sr.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:'a[rel=next], a[rel=prev]'},eagerness:'eager'},{source:'document',where:{and:[{href_matches:'/*'},{not:{selector_matches:'[target=_blank], [data-export], [href*="/print/"]'}}]},eagerness:'moderate'}]});
+    sr.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:'a[rel=next], a[rel=prev]'},eagerness:'eager'},{source:'document',where:{and:[{href_matches:'/*'},{not:{selector_matches:'[target=_blank]'}}]},eagerness:'moderate'}]});
     d.head.appendChild(sr)}
   else if(nx){var pl=el('link');pl.rel='prefetch';pl.href=nx.href;d.head.appendChild(pl)}}
 })();

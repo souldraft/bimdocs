@@ -1,4 +1,4 @@
-/* bimdocs AEC map: pan, zoom, semantic zoom, search, journeys, role and stage lenses, layers, switches, share, A1 PDF.
+/* bimdocs AEC map: pan, zoom, semantic zoom, search, journeys, role and stage lenses, layers, switches, share.
    Written for this site. Transform and opacity only; every move 0.3 s or less; Motion off stops the glide. */
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -228,11 +228,6 @@ function restore(){var h=location.hash.slice(1),o={};h.split('&').forEach(functi
   if(o.f){var b=byId[o.f]||$('.mb[data-ids~="'+o.f.replace(/"/g,'')+'"]',w);if(b){if(!inView(b))setView(isFm(b)?'fm':'d',1);flyTo(b,1,false);setTimeout(function(){showPrev(b)},300);return true}}
   if(o.v){var a=o.v.split(',').map(Number);if(a.length===3&&a.every(isFinite)){var v=size();S.k=clampK(a[2]);S.x=v.w/2-a[0]*S.k;S.y=v.h/2-a[1]*S.k;apply();return true}}
   return false}
-/* ---- A1 PDF: the whole map on one sheet */
-function prep(){var v=Math.min(3080/D.W,2140/D.H);w.style.setProperty('--ps',v.toFixed(3));vp.style.height=D.H*v+'px';boxes.forEach(function(b){b.classList.remove('cull')})}
-function unprep(){vp.style.height='';cull()}
-addEventListener('beforeprint',prep);addEventListener('afterprint',unprep);
-var a1=$('[data-a1]');a1&&a1.addEventListener('click',function(){loadDetail().then(function(){toast('In the print window, choose Save as PDF and paper size A1');setTimeout(function(){prep();print()},400)})});
 var lb=$('[data-list]'),ml=$('#mlist');lb&&ml&&lb.addEventListener('click',function(){ml.showModal?ml.showModal():ml.setAttribute('open','')});
 ml&&ml.addEventListener('click',function(e){if(e.target===ml||e.target.closest('[data-close]'))ml.close()});
 /* ---- top bar: close goes back where you came from, or home */

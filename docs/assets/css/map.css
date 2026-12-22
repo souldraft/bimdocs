@@ -161,17 +161,6 @@ html.mo-off .mw.glide{transition:none}
   .mjbar{bottom:60px}
   .mhint{bottom:66px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}
 }
-/* A1 PDF */
-@media print{
-  @page{size:841mm 594mm;margin:12mm}
-  html,body{background:#fff!important}
-  .top,.bbar,.mbar,.mzoom,.mmini,.mprev,.mjbar,.mhint,.mlist,.skip,.toast{display:none!important}
-  .mapshell{height:auto;overflow:visible}
-  .mvp{position:relative}
-  .mb.cull{visibility:visible}
-  .mb{break-inside:avoid}
-  .mw{transform:scale(var(--ps,.32))!important}
-}
 /* round 1 fixes after the live check */
 .mjbar[hidden],.mprev[hidden],.mres[hidden]{display:none!important}
 /* round 2: the map is its own full-screen page with one top bar */

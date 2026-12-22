@@ -394,13 +394,13 @@ dl.gl dd .tech{color:var(--mut);font-size:14.5px;margin-top:4px}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]:not([contenteditable=false]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,svg{-webkit-user-drag:none;user-drag:none}
-/* the browser's own print shows only a note: PDFs come from the Save as PDF button, as page images */
-@media print{body > *{display:none!important}body::before{content:"To save this as a PDF, use the Card PDF, Series PDF or Chapter PDF button on the page.";display:block;padding:40px;font:16px sans-serif;color:#000}body.export::before{content:"To save this as a PDF, use the Save as PDF button on the page."}}
+/* the browser's own print shows only a note */
+@media print{body > *{display:none!important}body::before{content:"Printing is turned off on bimdocs.";display:block;padding:40px;font:16px sans-serif;color:#000}}
 .dc .tag{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--mut)}
 .dc .tag.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
 /* ---------- reading pages, round 2 ---------- */
-.fig .sheet,.tile .thumb,.cotd .fig,.xcard .sheet{--acc:#6e6e6e;color:#111}
+.fig .sheet,.tile .thumb,.cotd .fig{--acc:#6e6e6e;color:#111}
 .tile .thumb svg{color:#111}
 .modal.on{display:flex}.toast.on{opacity:1}
 .tip{display:none}.tip.on{display:block}
@@ -424,36 +424,6 @@ img,svg{-webkit-user-drag:none;user-drag:none}
 .quiz .q.answered .why{display:block}.quiz .why{display:none}
 .quiz p.q{font-weight:600}
 
-/* ---------- chapter export (the only print path) ---------- */
-body.export{background:var(--soft)}
-.xbar{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
-.xbar .wm{font-size:26px}.xbar .sp{flex:1}
-.xdoc{max-width:860px;margin:30px auto 80px;padding:0 20px}
-.xcover,.xcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:48px 54px;margin:0 0 24px;max-width:none}
-.xcover h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;margin:10px 0 16px}
-.wmline{font-family:var(--serif);font-size:30px;margin-bottom:40px}
-.xtoc{columns:2;gap:28px;padding:0;list-style:none;font-size:14px;margin-top:30px}
-.xtoc li{padding:5px 0;border-top:1px solid var(--line);break-inside:avoid}
-.xtoc span{font:500 12px var(--mono);color:var(--mut);margin-right:6px}
-.wmk,.xfoot{display:none}
-.xbar [data-print][aria-busy=true]{cursor:progress;opacity:.75}
-.xbar [data-pdfmsg].err{color:var(--fg);font-weight:600}
-@media print{
-  body.export{background:#fff}
-  body.export > *:not(.xdoc):not(.wmk):not(.xfoot){display:none!important}
-  .xbar{display:none!important}
-  .xdoc{max-width:none;margin:0;padding:0}
-  .xcover,.xcard{border:0;border-radius:0;padding:0;margin:0}
-  .xcover{min-height:250mm;break-after:page}
-  .xcard{break-before:page}
-  .xcover+.xcard{break-before:auto}
-  .wmk{display:grid;place-items:center;position:fixed;inset:0;pointer-events:none;font-family:var(--serif);font-size:120pt;color:#000;opacity:.06;transform:rotate(-32deg);z-index:0}
-  .xfoot{display:block;position:fixed;left:0;right:0;bottom:0;text-align:center;font:8pt var(--mono);color:#777}
-  .xcard section{break-inside:auto}
-  .xcard .fig,.xcard .tbl,.xcard .eq,.xcard .keylines{break-inside:avoid}
-  .quiz .why{display:block}
-  .quiz button.o{border:0;padding:2pt 0;margin:0}
-}
 
 
 .quiz div.q{font-weight:400;margin:0}.quiz .qq{font-weight:600;margin:0 0 10px}
@@ -721,8 +691,6 @@ html[data-depth=plain] .art:has(>.chap-body)>#tech{display:none}
 .depth button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 /* series quiz */
 .squiz .quiz{margin:0 0 14px}.sq-score{font-weight:600;margin:12px 0}
-/* one card as a PDF */
-body.one-card .xcover,body.one-card .xdoc>*:not(.only){display:none!important}
 
 /* the site's own light theme is never darkened by the browser; its own dark theme is used instead */
 html[data-theme=light]{color-scheme:only light}
@@ -888,23 +856,11 @@ html[data-theme=dark] :is(.fig .sheet,.cotd .fig,.tile .thumb,.pfig,.dg) svg{fil
 .page-h{position:relative}
 html{scrollbar-gutter:stable}
 
-/* print, all pages: no selection highlight, nothing wider than the page, tags readable in black and white */
+/* print, all pages: no selection highlight, nothing wider than the page */
 @media print{
   ::selection{background:transparent!important;color:inherit!important;text-shadow:none!important}
   ::-moz-selection{background:transparent!important;color:inherit!important}
-  .wmk,.xfoot,.xbar{-webkit-user-select:none;user-select:none}
   html,body{width:auto!important;min-width:0!important;overflow:visible!important}
-  body.export .xdoc,body.export .xcover,body.export .xcard{width:auto!important;max-width:100%!important;overflow:visible!important}
-  body.export .xdoc :is(p,li,h1,h2,h3,h4,dd,dt,td,th,a,figcaption,.eq,.watch,.thumb,.lede){overflow-wrap:anywhere;word-break:normal;white-space:normal}
-  body.export .xdoc :is(img,svg,table,.tbl,.fig,.sheet,.eq,.watch,.thumb,.quiz){max-width:100%!important;box-sizing:border-box}
-  body.export .xdoc pre,body.export .xdoc code{white-space:pre-wrap;overflow-wrap:anywhere}
-  body.export .xdoc .tbl{overflow:visible}
-  body.export .xdoc .tbl table{min-width:0!important;width:100%;table-layout:auto}
-  body.export .reflist li{padding:3pt 0 3pt 26pt;font-size:9.5pt;break-inside:avoid}
-  body.export .reflist li::before{top:3pt;color:#000}
-  body.export .reflist .k,body.export .chk,body.export .tag{color:#000!important;background:none!important;border-color:#000!important}
-  body.export .watch,body.export .thumb{background:none!important;border-color:#000!important}
-  body.export .glow,body.export [data-tip]::after{display:none!important}
 }
 
 /* home: the office building beside the headline (assets/js/hxb.js). Screens 1100px and wider with WebGL only; anywhere else it stays hidden and the headline stays centred */
