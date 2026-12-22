@@ -253,6 +253,12 @@ abbr.g{text-decoration:underline dotted var(--mut2);text-underline-offset:3px;cu
 .mbox{width:min(680px,100%);background:var(--bg);border:1px solid var(--line2);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
 .mbox input{border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:18px var(--sans);background:transparent;color:var(--fg);outline:0;width:100%}
 .sres{overflow:auto;padding:6px}
+/* the Search page: the box sits in the page, full width of the reading column, no shadow, results flow with the page */
+.s-here{margin:8px 0 48px}
+.mbox.inline{width:100%;max-width:var(--read);max-height:none;box-shadow:none;overflow:visible}
+.mbox.inline .sres{overflow:visible;min-height:120px}
+.mbox.inline .mfoot span:last-child{display:none}
+@media (max-width:760px){.mbox.inline .mfoot{display:none}.mbox.inline input{font-size:17px;padding:15px 16px}}
 .sres a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none}
 .sres a.sel,.sres a:hover{background:var(--soft)}
 .sres a b{font-weight:500;display:block}

@@ -51,7 +51,14 @@ function idle(){if((FD||FY)&&!IDX){loadIdx(idle);return}
   sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
 /* on a course page the site search covers that course: it opens filtered to the course's discipline, and All widens it */
 function courseFilter(){var c=$('main.crs[data-course]'),k=c&&c.dataset.course;if(!k||!FDN[k])return;FD=k;var g=$('.sf [data-fg=d]');if(g)$$('button',g).forEach(function(x){x.classList.toggle('on',x.dataset.f===k)})}
-function openS(){if(!sm)return;courseFilter();sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
+function openS(){if(!sm)return;if(INL){sq.focus();INL.scrollIntoView({block:'start',behavior:'auto'});return}courseFilter();sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
+/* the Search page: the same box, filters and results sit in the page instead of a popup, so nothing shows behind them.
+   A ?q= in the address fills the box. */
+var INL=$('#search-here');
+if(INL&&sm){var bx=$('.mbox',sm);if(bx){INL.appendChild(bx);bx.classList.add('inline');sm.parentNode.removeChild(sm);sm=INL;
+  var q0='';try{q0=new URLSearchParams(location.search).get('q')||''}catch(e){}sq.value=q0;
+  if(q0)loadIdx(function(){run(q0)});else{idle();loadIdx(function(){})}
+  setTimeout(function(){if(innerWidth>760)sq.focus({preventScroll:true})},60)}}
 $$('.sf button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});if(g.dataset.fg==='d')FD=b.dataset.f;else FY=b.dataset.f;var v=sq.value;if(v.trim())loadIdx(function(){run(v)});else idle();sq.focus()})});
 function closeS(){sm&&sm.classList.remove('on')}
 function norm(s){return (s||'').toLowerCase()}
