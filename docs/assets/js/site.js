@@ -49,7 +49,9 @@ function idle(){if((FD||FY)&&!IDX){loadIdx(idle);return}
   if(!h&&(FD||FY)){var A=IDX.filter(pass),T=A.slice(0,8);h='<p class="hint fl">Nothing you saved or viewed recently is in '+fname()+'. Here are the first of '+A.length+'. Type to narrow them down.</p>'+(T.length?'<h6>'+fname().replace(/^./,function(c){return c.toUpperCase()})+'</h6>'+rows(T):'')}
   else if(h&&(FD||FY))h='<p class="hint fl">Showing only '+fname()+'.</p>'+h;
   sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
-function openS(){if(!sm)return;sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
+/* on a course page the site search covers that course: it opens filtered to the course's discipline, and All widens it */
+function courseFilter(){var c=$('main.crs[data-course]'),k=c&&c.dataset.course;if(!k||!FDN[k])return;FD=k;var g=$('.sf [data-fg=d]');if(g)$$('button',g).forEach(function(x){x.classList.toggle('on',x.dataset.f===k)})}
+function openS(){if(!sm)return;courseFilter();sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
 $$('.sf button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});if(g.dataset.fg==='d')FD=b.dataset.f;else FY=b.dataset.f;var v=sq.value;if(v.trim())loadIdx(function(){run(v)});else idle();sq.focus()})});
 function closeS(){sm&&sm.classList.remove('on')}
 function norm(s){return (s||'').toLowerCase()}

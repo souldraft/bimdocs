@@ -896,7 +896,11 @@ html{scrollbar-gutter:stable}
 @media print{.hxb{display:none!important}}
 
 /* ===== course pages: one page per discipline (replaces the zoomable boards) ===== */
-.crs-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 18px}
+/* course header: the breadcrumb and the course tabs share one row; the site search covers the course (it opens filtered to it) */
+.crs-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin:26px 0 14px}
+.crs-bar .crumbs{margin:0}
+.crs-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0}
+.crs-bar .crs-tabs a{font-size:13px;padding:4px 11px}
 .crs-tabs a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--mut);background:var(--bg)}
 .crs-tabs a:hover{color:var(--fg);border-color:var(--line2)}
 .crs-tabs a[aria-current]{color:var(--hlfg);background:var(--hl);border-color:var(--hl)}
@@ -909,10 +913,6 @@ html{scrollbar-gutter:stable}
 .crs-resume .crs-rt{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crs-x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none}
 .crs-x:hover{background:var(--soft2);color:var(--fg)}
-.crs-find{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:46px;margin:0 0 34px;color:var(--mut);background:var(--bg);max-width:560px}
-.crs-find:focus-within{border-color:var(--fg)}
-.crs-find input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;cursor:pointer}
-.crs-find input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--fg);outline:0;height:100%}
 .crs-none{margin:-18px 0 34px}
 .crs-ph{scroll-margin-top:90px}
 .crs-ph>h2{font-family:var(--serif,inherit);font-size:clamp(24px,3vw,30px);font-weight:400;margin:0 0 6px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
@@ -923,7 +923,7 @@ html{scrollbar-gutter:stable}
 .crs .tile{scroll-margin-top:110px}
 .crs .tile:target{border-color:rgb(var(--glow));box-shadow:0 0 0 3px rgb(var(--glow) / .25)}
 .crs [hidden]{display:none!important}
-@media (max-width:600px){.crs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none}.crs-tabs::-webkit-scrollbar{display:none}.crs-tabs a{flex:none}.crs-resume{padding:10px 8px 10px 14px;gap:8px}}
+@media (max-width:600px){.crs-bar{flex-direction:column;align-items:stretch;gap:10px}.crs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none}.crs-tabs::-webkit-scrollbar{display:none}.crs-tabs a{flex:none}.crs-resume{padding:10px 8px 10px 14px;gap:8px}}
 
 /* ===== one look on every page (Dec 18 audit, top 5) =====
    1 titles: one serif title size, one section size, one sub-heading size
