@@ -1,5 +1,5 @@
 /* bimdocs navigation, written for this site:
-   contents drawer that pushes the page down, phone bar, reading pill, clause rail, shrinking breadcrumb,
+   contents drawer that pushes the page down, phone bar, reading pill, shrinking breadcrumb,
    next-chapter card, flip cards for Check yourself, focus mode, quick text size, and early loading of the next page.
    Every movement is transform or opacity, 0.3 s or less, and none of it moves when motion is off. */
 (function(){
@@ -148,11 +148,8 @@ if(art){
   d.addEventListener('pointerdown',function(e){if(!rpp.hidden&&!pill.contains(e.target))openP(false)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rpp.hidden){openP(false);rpb.focus()}});
 
-  /* clause rail: one tick per section on the left edge; the current one grows longer */
+  /* no clause rail: its unlabelled ticks on the page edge repeated the section list that the side panel and the reading pill already show */
   var rail=null;
-  if(secs.length>1){rail=el('nav','rail');rail.setAttribute('aria-label','Sections');
-    rail.innerHTML=secs.map(function(s,i){var n=secName(s,1);return '<a href="#'+s.id+'" data-i="'+i+'" aria-label="'+esc((n[0]?n[0]+' ':'')+n[1])+'"><i></i><span>'+esc((n[0]?n[0]+' ':'')+n[1])+'</span></a>'}).join('');
-    B.appendChild(rail);rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();jump(secs[+a.dataset.i])})}
   /* card pages number the sections you can see, so Plain mode reads 01, 02, 03 with no gaps where Technical sections are hidden */
   var cardP=B.classList.contains('card-page')||/\/delivery\/./.test(location.pathname);
   function renum(){if(!cardP)return;var k=0;$$('section[id]',art).forEach(function(s){var i=secs.indexOf(s);var n=$(':scope > h2 .no',s);if(!n||getComputedStyle(s).display==='none')return;k++;var t=(k<10?'0':'')+k,nm=secName(s,1)[1];n.textContent=t;
