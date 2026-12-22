@@ -104,9 +104,9 @@
 .lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
 .lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
 /* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
-.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "toc" "side" "body"}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "body"}
 .lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
-.lab-toc{grid-area:toc}.lab-side{grid-area:side}
+.lab-rail{grid-area:rail;min-width:0}
 .lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
 .lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .lab-box>summary::-webkit-details-marker{display:none}
@@ -135,18 +135,16 @@
 .lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
 .lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
 .lab-terms a:hover{border-color:var(--fg)}
-@media (min-width:960px){
-  .lab-grid{grid-template-columns:200px minmax(0,var(--read,720px));justify-content:center;column-gap:40px;grid-template-areas:"toc head" "toc side" "toc body"}
-  .lab-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;margin:26px 0 0}
-  .lab-toc>summary,.lab-side>summary{cursor:default;padding-left:0}.lab-toc>summary::after,.lab-side>summary::after,.lab-toc[open]>summary::after,.lab-side[open]>summary::after{content:none}
-  .lab-toc .in{padding:0}
-  .lab-side .in{display:grid;grid-template-columns:1.3fr 1fr;gap:0 24px}.lab-side .in>div{min-width:0}
-  .lab-side{padding:0 16px 4px}.lab-side>summary{padding:12px 0 0}
-}
-@media (min-width:1200px){
-  .lab-grid{grid-template-columns:200px minmax(0,1fr) 240px;column-gap:36px;grid-template-areas:"toc head side" "toc body side"}
-  .lab-side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:0;padding:0;margin:26px 0 0}
-  .lab-side .in{display:block;padding:0}.lab-side>summary{padding:11px 0}
+/* one right panel, as on card and BIM book pages: this page's sections first, then the series, sample file and key terms */
+@media (min-width:1000px){
+  .lab-grid{grid-template-columns:minmax(0,var(--read,720px)) 280px;justify-content:space-between;column-gap:48px;grid-template-areas:"head rail" "body rail"}
+  .lab-rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px;background:var(--bg)}
+  .lab-rail .lab-box{border:0;border-radius:0;margin:0}
+  .lab-rail .lab-side{border-top:1px solid var(--line)}
+  .lab-rail .lab-box>summary{cursor:default;padding:12px 0 6px}
+  .lab-rail .lab-box>summary::after,.lab-rail .lab-box[open]>summary::after{content:none}
+  .lab-rail .in{padding:0 0 8px}
+  .lab-rail .lab-side .in{display:block}
 }
 @media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
 /* openBIM series index: same margins and cards as the course pages */
