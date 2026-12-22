@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Build data/knowledge-index.json and data/check-queue.json from the pages in docs/.
+
+  python3 scripts/build-index          write both files
+  python3 scripts/build-index --check  exit 1 if either file is out of date (for CI)
+
+The knowledge index lists everything a reader can learn from on bimdocs: every card, the
+BIM book and project delivery chapters, the openBIM pages, the calculators and the glossary
+terms, with where each one lives and what it holds. The CHECK queue lists every page that
+shows a "Last checked" date, oldest first, so re-checking always starts with the stalest page.
+Both files are rebuilt from the HTML, never edited by hand. Standard library only.
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _bimdocs as B  # noqa: E402
+
+
+def one_per_line(obj):
+    """JSON with one list item per line, so a change to one card is a one-line diff."""
+    lines = ['{']
+    keys = list(obj)
+    for i, k in enumerate(keys):
+        v = obj[k]
+        end = ',' if i < len(keys) - 1 else ''
+        if isinstance(v, list):
+            lines.append('  %s: [' % json.dumps(k))
+            for j, item in enumerate(v):
+                lines.append('    ' + json.dumps(item, ensure_ascii=False, separators=(', ', ': ')) + (',' if j < len(v) - 1 else ''))
+            lines.append('  ]' + end)
+        else:
+            lines.append('  %s: %s%s' % (json.dumps(k), json.dumps(v, ensure_ascii=False), end))
+    lines.append('}')
+    return '\n'.join(lines) + '\n'
+
+
+def chapters(folder, kind):
+    out = []
+    base = os.path.join(B.DOCS, folder)
+    for name in sorted(os.listdir(base)):
+        p = os.path.join(base, name, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        page = B.read(p)
+        art = re.search(r'<article\b.*?</article>', page, re.S)
+        art = art.group(0) if art else B.main_part(page)
+        num = re.match(r'(\d+)', name)
+        secs = []
+        for sid, card, body in re.findall(r'<section id="([^"]+)"(?: data-card="([^"]+)")?[^>]*>(.*?)</section>', art, re.S):
+            h = re.search(r'<h2[^>]*>(.*?)</h2>', body, re.S)
+            title = B.text(re.sub(r'<span class="no">.*?</span>', '', h.group(1))) if h else ''
+            secs.append({'id': card or sid, 'title': title} if card else {'anchor': sid, 'title': title})
+        out.append({
+            'id': '%s:%d' % (kind, int(num.group(1))) if num else kind + ':' + name,
+            'type': kind,
+            'number': int(num.group(1)) if num else None,
+            'title': B.h1(art),
+            'url': B.url_of(p),
+            'sections': secs,
+            'check_badges': art.count(B.CHECK_BADGE),
+            'last_checked': B.last_checked(art),
+        })
+    return out
+
+
+def openbim():
+    out = []
+    base = os.path.join(B.DOCS, 'openbim')
+    for name in [''] + sorted(os.listdir(base)):
+        p = os.path.join(base, name, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        page = B.main_part(B.read(p))
+        out.append({
+            'id': 'openbim:' + (name or 'index'),
+            'type': 'openbim',
+            'title': B.h1(page),
+            'url': B.url_of(p),
+            'sections': [{'anchor': a, 'title': B.text(t)} for a, t in re.findall(r'<a href="#([^"]+)"><span class="n">[^<]*</span><span>(.*?)</span></a>', page)],
+            'check_badges': page.count(B.CHECK_BADGE),
+            'last_checked': B.last_checked(page),
+        })
+    return out
+
+
+def calculators(disc):
+    out = []
+    base = os.path.join(B.DOCS, 'tools')
+    for name in sorted(os.listdir(base)):
+        p = os.path.join(base, name, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        page = B.main_part(B.read(p))
+        u = B.url_of(p)
+        out.append({
+            'id': 'calc:' + name,
+            'type': 'calculator',
+            'title': B.h1(page),
+            'url': u,
+            'discipline': disc.get(u, ''),
+            'check_badges': page.count(B.CHECK_BADGE),
+            'last_checked': B.last_checked(page),
+        })
+    return out
+
+
+def glossary():
+    page = B.read(os.path.join(B.DOCS, 'glossary', 'index.html'))
+    out = []
+    for gid, tabs, body in re.findall(r'<article class="hx-c gx-card" id="([^"]+)" data-tabs="([^"]*)"[^>]*>(.*?)</article>', page, re.S):
+        term = re.search(r'<b class="gx-term">(.*?)</b>', body, re.S)
+        plain = re.search(r'<small class="gx-plain">(.*?)</small>', body, re.S)
+        out.append({
+            'id': 'term:' + gid,
+            'type': 'term',
+            'term': B.text(term.group(1)) if term else '',
+            'url': 'glossary/#' + gid,
+            'disciplines': tabs.split(),
+            'plain': B.text(plain.group(1)) if plain else '',
+        })
+    return out
+
+
+def build():
+    disc = B.discipline_map()
+    cards = []
+    for p in B.card_pages():
+        c = B.card_info(p)
+        if c:
+            c['discipline'] = disc.get(c['url'], '')
+            cards.append(c)
+    bim = chapters('bim', 'bim-book')
+    delivery = chapters('delivery', 'delivery-book')
+    ob = openbim()
+    calc = calculators(disc)
+    terms = glossary()
+    index = {
+        'about': 'Everything a reader can learn from on bimdocs, built from docs/ by scripts/build-index. Do not edit by hand.',
+        'counts': {'cards': len(cards), 'bim_book_chapters': len(bim),
+                   'bim_book_sections': sum(1 for c in bim for s in c['sections'] if 'id' in s),
+                   'delivery_chapters': len(delivery), 'openbim_pages': len(ob),
+                   'calculators': len(calc), 'glossary_terms': len(terms)},
+        'cards': cards,
+        'bim_book': bim,
+        'delivery_book': delivery,
+        'openbim': ob,
+        'calculators': calc,
+        'glossary': terms,
+    }
+    dated = [x for x in cards + bim + delivery + ob + calc if x.get('last_checked')]
+    undated = [x for x in cards + bim + delivery + ob + calc if not x.get('last_checked')]
+    # oldest check first; on the same date, pages with more CHECK values first, then by address
+    dated.sort(key=lambda x: (x['last_checked'], -x.get('check_badges', 0), x['url']))
+    keep = ('id', 'type', 'title', 'url', 'last_checked', 'check_badges')
+    queue = {
+        'about': 'Pages to re-check, oldest "Last checked" date first; on the same date, the page with more CHECK values comes first. '
+                 'Built by scripts/build-index. When a page is re-checked, move its date on in the page and rebuild.',
+        'oldest': dated[0]['last_checked'] if dated else None,
+        'newest': dated[-1]['last_checked'] if dated else None,
+        'queue': [{k: x.get(k) for k in keep} for x in dated],
+        'no_date': [{k: x.get(k) for k in keep if k != 'last_checked'} for x in sorted(undated, key=lambda x: x['url'])],
+    }
+    return one_per_line(index), one_per_line(queue)
+
+
+def main():
+    index, queue = build()
+    targets = {os.path.join(B.DATA, 'knowledge-index.json'): index, os.path.join(B.DATA, 'check-queue.json'): queue}
+    if '--check' in sys.argv:
+        stale = [p for p, body in targets.items() if not os.path.isfile(p) or B.read(p) != body]
+        for p in stale:
+            print('out of date: ' + os.path.relpath(p, B.ROOT))
+        if stale:
+            print('Run: python3 scripts/build-index')
+        sys.exit(1 if stale else 0)
+    os.makedirs(B.DATA, exist_ok=True)
+    for p, body in targets.items():
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(body)
+    counts = json.loads(index)['counts']
+    print('knowledge-index.json: ' + ', '.join('%s %d' % (k.replace('_', ' '), v) for k, v in counts.items()))
+    q = json.loads(queue)
+    print('check-queue.json: %d dated pages (%s to %s), %d with no date' % (len(q['queue']), q['oldest'], q['newest'], len(q['no_date'])))
+
+
+if __name__ == '__main__':
+    main()
