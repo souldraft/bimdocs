@@ -1,0 +1,381 @@
+{
+ "code": "in",
+ "name": "India",
+ "page": "standards/india/",
+ "about": "Each box shows the Indian document that governs this step. Codes apply through state bye-laws and contracts: check the edition in force.",
+ "checked": "2026-12-23",
+ "boxes": {
+  "a-site": [
+   "State development control rules for the plot",
+   "plan"
+  ],
+  "a-zoning": [
+   "State DCR or bye-laws (model: MBBL 2016); NBC 2016 Part 3",
+   "plan"
+  ],
+  "a-brief": [
+   "No national plan of work: stages set in the appointment",
+   "contract"
+  ],
+  "a-climate": [
+   "NBC 2016 climate zones; ECSBC 2024",
+   "energy"
+  ],
+  "a-fire": [
+   "NBC 2016 Part 4; state fire rules, fire NOC",
+   "fire"
+  ],
+  "a-firestrat": [
+   "NBC 2016 Part 4; fire NOC",
+   "fire"
+  ],
+  "a-access": [
+   "Harmonised Guidelines 2021; NBC 2016",
+   "access"
+  ],
+  "a-envelope": [
+   "ECSBC 2024 where the state has notified it",
+   "energy"
+  ],
+  "a-facade": [
+   "IS 875 Part 3 (wind)",
+   "struct"
+  ],
+  "a-set": [
+   "ISO 19650-2 where the contract calls it up",
+   "bim"
+  ],
+  "a-approve": [
+   "Building permission, then occupancy certificate",
+   "permit"
+  ],
+  "a-carbon": [
+   "GRIHA, IGBC (voluntary)",
+   "green"
+  ],
+  "a-typology": [
+   "NBC 2016 Part 4 occupancy groups",
+   "fire"
+  ],
+  "a-retrofit": [
+   "ECSBC 2024 for large commercial buildings",
+   "energy"
+  ],
+  "a-housing": [
+   "State bye-laws; RERA 2016",
+   "plan"
+  ],
+  "s-soil": [
+   "IS 1904; IS 1892 for site investigation",
+   "struct"
+  ],
+  "s-loads": [
+   "IS 875 Parts 1 to 5",
+   "struct"
+  ],
+  "s-system": [
+   "NBC 2016 Part 6",
+   "struct"
+  ],
+  "s-slabtype": [
+   "IS 456:2000",
+   "struct"
+  ],
+  "s-depth": [
+   "IS 456:2000",
+   "struct"
+  ],
+  "s-quake": [
+   "IS 1893 (Part 1):2016; IS 13920:2016",
+   "struct"
+  ],
+  "s-dead": [
+   "IS 875 Part 1 and Part 2",
+   "struct"
+  ],
+  "s-grid": [
+   "IS 456:2000",
+   "struct"
+  ],
+  "s-slab": [
+   "IS 456:2000",
+   "struct"
+  ],
+  "s-rcc": [
+   "IS 456:2000; IS 13920:2016",
+   "struct"
+  ],
+  "s-steel": [
+   "IS 800:2007",
+   "struct"
+  ],
+  "s-bbs": [
+   "IS 2502",
+   "struct"
+  ],
+  "s-form": [
+   "IS 14687",
+   "safety"
+  ],
+  "s-pour": [
+   "IS 456:2000; IS 516",
+   "struct"
+  ],
+  "s-model": [
+   "IS 456, IS 800, IS 1893",
+   "struct"
+  ],
+  "s-existing": [
+   "IS 15988 for seismic assessment",
+   "struct"
+  ],
+  "m-heat": [
+   "NBC 2016 Part 8; ISHRAE data",
+   "services"
+  ],
+  "m-power": [
+   "IS 732; CEA Regulations 2023; NBC 2016 Part 8",
+   "elec"
+  ],
+  "m-system": [
+   "ECSBC 2024; NBC 2016 Part 8",
+   "energy"
+  ],
+  "m-duct": [
+   "NBC 2016 Part 8 Section 3",
+   "services"
+  ],
+  "m-cable": [
+   "IS 732; CEA Regulations 2023",
+   "elec"
+  ],
+  "m-plumb": [
+   "NBC 2016 Part 9",
+   "services"
+  ],
+  "m-fire": [
+   "NBC 2016 Part 4; IS 15105",
+   "fire"
+  ],
+  "m-comm": [
+   "Set by contract (often CIBSE Code M)",
+   "services"
+  ],
+  "m-water": [
+   "CPHEEO manuals; NBC 2016 Part 9",
+   "services"
+  ],
+  "m-model": [
+   "ECSBC 2024 performance route",
+   "energy"
+  ],
+  "b-what": [
+   "ISO 19650-1 (by contract)",
+   "bim"
+  ],
+  "b-client": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "b-team": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "b-setup": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "b-manage": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "b-handover": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "c-gi": [
+   "IS 1892; IS 2131",
+   "struct"
+  ],
+  "c-piles": [
+   "IS 2911",
+   "struct"
+  ],
+  "c-method": [
+   "NBC 2016 Part 7; OSH Code 2020",
+   "safety"
+  ],
+  "c-boq": [
+   "IS 1200; CPWD DSR",
+   "cost"
+  ],
+  "c-temp": [
+   "IS 14687; NBC 2016 Part 7",
+   "safety"
+  ],
+  "c-final": [
+   "CPWD GCC; FIDIC",
+   "contract"
+  ],
+  "c-claims": [
+   "Indian Contract Act 1872; FIDIC",
+   "contract"
+  ],
+  "c-spec": [
+   "BIS ISI mark under Quality Control Orders",
+   "#term-voluntary"
+  ],
+  "p-eia": [
+   "EIA Notification 2006",
+   "permit"
+  ],
+  "p-plans": [
+   "URDPFI Guidelines; MBBL 2016",
+   "plan"
+  ],
+  "p-feasible": [
+   "RERA 2016",
+   "permit"
+  ],
+  "p-safety": [
+   "OSH Code 2020",
+   "safety"
+  ],
+  "p-procure": [
+   "CPWD GCC; FIDIC",
+   "contract"
+  ],
+  "p-cost": [
+   "CPWD DSR; IS 1200",
+   "cost"
+  ],
+  "p-change": [
+   "CPWD GCC; FIDIC",
+   "contract"
+  ],
+  "p-embodied": [
+   "GRIHA, IGBC (voluntary)",
+   "green"
+  ],
+  "p-carbon": [
+   "GRIHA, IGBC (voluntary)",
+   "green"
+  ],
+  "i-oir": [
+   "ISO 19650-1 (by contract)",
+   "bim"
+  ],
+  "i-series": [
+   "ISO 19650 (by contract)",
+   "bim"
+  ],
+  "i-eir": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "i-bep": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "i-cde": [
+   "ISO 19650-1; status codes set by the project",
+   "bim"
+  ],
+  "i-platform": [
+   "ISO 19650-5 where the client asks",
+   "bim"
+  ],
+  "i-fed": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "i-5d": [
+   "IS 1200",
+   "cost"
+  ],
+  "i-aim": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "i-twin": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-oir": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-brief": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-bep": [
+   "ISO 19650-2 (by contract)",
+   "bim"
+  ],
+  "f-access": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-plant": [
+   "IS 875 Part 2",
+   "struct"
+  ],
+  "f-load": [
+   "IS 875 Part 2",
+   "struct"
+  ],
+  "f-om": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-tag": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-cobie": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-extract": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-cmms": [
+   "ISO 19650-3 where the client asks",
+   "bim"
+  ],
+  "f-dlp": [
+   "NBC 2016 Part 12; contract defects period",
+   "contract"
+  ],
+  "f-amc": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-ppm": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-fabric": [
+   "NBC 2016 Part 12",
+   "fm"
+  ],
+  "f-occ": [
+   "NBC 2016 Part 4; fire NOC renewal",
+   "fire"
+  ],
+  "f-energy": [
+   "ECSBC 2024 where notified",
+   "energy"
+  ],
+  "f-ptw": [
+   "CEA Regulations 2023; OSH Code 2020",
+   "safety"
+  ],
+  "f-sec": [
+   "ISO 19650-5 where the client asks",
+   "bim"
+  ]
+ }
+}

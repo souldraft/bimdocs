@@ -72,6 +72,15 @@ html.mo-off .mw.glide{transition:none}
 .mw[data-zl=far] .mzn.sub b{font-size:26px}
 .mw.big .mb b{font-size:17px}.mw.big .mb .md{font-size:13px}.mw.big .mlab text{font-size:13px}
 .mw.std .mb[data-std] .md{display:-webkit-box}
+/* country view: the box carries the country code, and its standards line shows that country's document */
+.mb .mcty{display:none;position:absolute;right:31px;top:8px;font:600 9.5px/16px var(--mono);letter-spacing:.06em;padding:0 5px;border:1px solid var(--fg);border-radius:4px;background:var(--bg);color:var(--fg)}
+.mw:not(.ticks) .mb .mcty{right:9px}
+.mw[data-cty] .mb.cty .mcty{display:block}
+.mw[data-zl=far] .mb .mcty{opacity:0}
+.mw.std[data-cty] .mb.cty .md{display:-webkit-box}
+.mw.std[data-cty]:not([data-zl=near]):not([data-zl=close]) .mb[data-std]:not(.cty) .md{display:none}
+.mprev .sdc a{font:500 12px var(--sans);text-decoration:underline}
+.pop .mcty-n{margin:0;font-size:13px;line-height:1.45}
 /* dimming by journey, role or stage */
 .mw.dim .mb:not(.on){opacity:.14}
 .mw.dim .me:not(.on),.mw.dim .mlab:not(.on){opacity:.08}

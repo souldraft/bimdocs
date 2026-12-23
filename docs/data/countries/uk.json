@@ -1,0 +1,377 @@
+{
+ "code": "uk",
+ "name": "United Kingdom",
+ "page": "standards/uk/",
+ "about": "Each box shows the UK document that governs this step, for England unless stated. Wales, Scotland and Northern Ireland have their own building rules.",
+ "checked": "2026-12-23",
+ "boxes": {
+  "a-site": [
+   "Local plan and national planning policy",
+   "plan"
+  ],
+  "a-zoning": [
+   "Planning permission: TCPA 1990, NPPF, local plan",
+   "plan"
+  ],
+  "a-brief": [
+   "RIBA Plan of Work 2020",
+   "contract"
+  ],
+  "a-climate": [
+   "Approved Documents L and O",
+   "energy"
+  ],
+  "a-fire": [
+   "Approved Document B; BS 9999 or BS 9991",
+   "fire"
+  ],
+  "a-firestrat": [
+   "Approved Document B; fire statement for higher-risk buildings",
+   "fire"
+  ],
+  "a-access": [
+   "Approved Document M; BS 8300",
+   "access"
+  ],
+  "a-envelope": [
+   "Approved Document L",
+   "energy"
+  ],
+  "a-facade": [
+   "BS EN 1991-1-4 + UK NA; Approved Document B",
+   "struct"
+  ],
+  "a-set": [
+   "BS EN ISO 19650-2 + UK National Annex",
+   "bim"
+  ],
+  "a-approve": [
+   "Building control completion certificate",
+   "permit"
+  ],
+  "a-carbon": [
+   "RICS whole life carbon; Approved Document L",
+   "green"
+  ],
+  "a-typology": [
+   "Approved Document B purpose groups",
+   "fire"
+  ],
+  "a-retrofit": [
+   "Approved Document L; PAS 2035 for homes",
+   "energy"
+  ],
+  "a-housing": [
+   "Local plan; Building Regulations 2010",
+   "plan"
+  ],
+  "a-program": [
+   "RIBA Plan of Work 2020, stage 1",
+   "contract"
+  ],
+  "s-soil": [
+   "BS EN 1997 (Eurocode 7) + UK NA",
+   "struct"
+  ],
+  "s-loads": [
+   "BS EN 1991 (Eurocode 1) + UK NAs",
+   "struct"
+  ],
+  "s-system": [
+   "Approved Document A; Eurocodes",
+   "struct"
+  ],
+  "s-slabtype": [
+   "BS EN 1992 (Eurocode 2) + UK NA",
+   "struct"
+  ],
+  "s-depth": [
+   "BS EN 1992-1-1 + UK NA",
+   "struct"
+  ],
+  "s-quake": [
+   "BS EN 1998 (Eurocode 8) + UK NA",
+   "struct"
+  ],
+  "s-dead": [
+   "BS EN 1991-1-1 + UK NA",
+   "struct"
+  ],
+  "s-grid": [
+   "BS EN 1992-1-1 + UK NA",
+   "struct"
+  ],
+  "s-slab": [
+   "BS EN 1992-1-1 + UK NA",
+   "struct"
+  ],
+  "s-rcc": [
+   "BS EN 1992-1-1 + UK NA",
+   "struct"
+  ],
+  "s-steel": [
+   "BS EN 1993 (Eurocode 3) + UK NA",
+   "struct"
+  ],
+  "s-bbs": [
+   "BS 8666",
+   "struct"
+  ],
+  "s-form": [
+   "BS 5975",
+   "safety"
+  ],
+  "s-pour": [
+   "BS EN 13670 and BS 8500",
+   "struct"
+  ],
+  "s-model": [
+   "Eurocodes + UK NAs",
+   "struct"
+  ],
+  "m-heat": [
+   "CIBSE Guide A",
+   "services"
+  ],
+  "m-power": [
+   "BS 7671",
+   "elec"
+  ],
+  "m-system": [
+   "Approved Document L; CIBSE Guides",
+   "energy"
+  ],
+  "m-duct": [
+   "CIBSE Guides; Approved Document F",
+   "services"
+  ],
+  "m-cable": [
+   "BS 7671",
+   "elec"
+  ],
+  "m-plumb": [
+   "Approved Documents G and H",
+   "services"
+  ],
+  "m-fire": [
+   "Approved Document B; BS EN 12845",
+   "fire"
+  ],
+  "m-comm": [
+   "Building Regulations 2010 commissioning; CIBSE Code M",
+   "services"
+  ],
+  "m-water": [
+   "Approved Documents G and H",
+   "services"
+  ],
+  "m-model": [
+   "Approved Document L calculation",
+   "energy"
+  ],
+  "b-what": [
+   "BS EN ISO 19650-1; UK BIM Framework",
+   "bim"
+  ],
+  "b-client": [
+   "BS EN ISO 19650-2; Information Management Mandate",
+   "bim"
+  ],
+  "b-team": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "b-setup": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "b-manage": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "b-handover": [
+   "BS EN ISO 19650-3; COBie to BS 1192-4",
+   "bim"
+  ],
+  "b-offsite": [
+   "RIBA DfMA Overlay",
+   "contract"
+  ],
+  "c-gi": [
+   "BS EN 1997-2 (Eurocode 7) + UK NA",
+   "struct"
+  ],
+  "c-piles": [
+   "BS EN 1997 + UK NA",
+   "struct"
+  ],
+  "c-method": [
+   "CDM 2015",
+   "safety"
+  ],
+  "c-boq": [
+   "RICS NRM 2",
+   "cost"
+  ],
+  "c-temp": [
+   "BS 5975; CDM 2015",
+   "safety"
+  ],
+  "c-final": [
+   "NEC4, JCT",
+   "contract"
+  ],
+  "c-claims": [
+   "NEC4, JCT",
+   "contract"
+  ],
+  "p-plans": [
+   "NPPF; local plan",
+   "plan"
+  ],
+  "p-safety": [
+   "CDM 2015",
+   "safety"
+  ],
+  "p-procure": [
+   "NEC4, JCT",
+   "contract"
+  ],
+  "p-gates": [
+   "RIBA Plan of Work 2020",
+   "contract"
+  ],
+  "p-cost": [
+   "RICS NRM 1",
+   "cost"
+  ],
+  "p-change": [
+   "NEC4, JCT",
+   "contract"
+  ],
+  "p-embodied": [
+   "RICS whole life carbon",
+   "green"
+  ],
+  "p-carbon": [
+   "RICS whole life carbon",
+   "green"
+  ],
+  "i-oir": [
+   "BS EN ISO 19650-1",
+   "bim"
+  ],
+  "i-series": [
+   "BS EN ISO 19650 series; UK BIM Framework",
+   "bim"
+  ],
+  "i-eir": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "i-bep": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "i-cde": [
+   "BS EN ISO 19650-2 UK NA status codes",
+   "bim"
+  ],
+  "i-platform": [
+   "BS EN ISO 19650-5",
+   "bim"
+  ],
+  "i-fed": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "i-5d": [
+   "RICS NRM 2",
+   "cost"
+  ],
+  "i-aim": [
+   "BS EN ISO 19650-3; BS 1192-4",
+   "bim"
+  ],
+  "i-twin": [
+   "BS EN ISO 19650-3",
+   "bim"
+  ],
+  "f-oir": [
+   "BS EN ISO 19650-3",
+   "bim"
+  ],
+  "f-brief": [
+   "BS 8536",
+   "fm"
+  ],
+  "f-bep": [
+   "BS EN ISO 19650-2 + UK NA",
+   "bim"
+  ],
+  "f-access": [
+   "BS 8536",
+   "fm"
+  ],
+  "f-plant": [
+   "BS EN 1991-1-1 + UK NA",
+   "struct"
+  ],
+  "f-load": [
+   "BS EN 1991-1-1 + UK NA",
+   "struct"
+  ],
+  "f-om": [
+   "BS 8210",
+   "fm"
+  ],
+  "f-tag": [
+   "BS 1192-4 (COBie); Uniclass",
+   "bim"
+  ],
+  "f-cobie": [
+   "BS 1192-4 (COBie)",
+   "bim"
+  ],
+  "f-extract": [
+   "BS 1192-4 (COBie)",
+   "bim"
+  ],
+  "f-cmms": [
+   "BS EN ISO 19650-3; BS 1192-4",
+   "bim"
+  ],
+  "f-dlp": [
+   "Contract defects period (NEC4, JCT)",
+   "contract"
+  ],
+  "f-amc": [
+   "BS 8210",
+   "fm"
+  ],
+  "f-ppm": [
+   "SFG20; BS 8210",
+   "fm"
+  ],
+  "f-fabric": [
+   "BS 8210",
+   "fm"
+  ],
+  "f-occ": [
+   "Approved Document B (design); fire risk assessment in use",
+   "fire"
+  ],
+  "f-energy": [
+   "Approved Document L",
+   "energy"
+  ],
+  "f-ptw": [
+   "CDM 2015; BS 7671",
+   "safety"
+  ],
+  "f-sec": [
+   "BS EN ISO 19650-5",
+   "bim"
+  ]
+ }
+}
