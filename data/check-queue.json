@@ -1319,6 +1319,9 @@
     {"id": "operations:5.10", "type": "card", "title": "Facility condition index and the maintenance backlog", "url": "learn/operations/05/5-10/", "last_checked": "2026-12-23", "check_badges": 3},
     {"id": "operations:5.9", "type": "card", "title": "Water hygiene and Legionella control", "url": "learn/operations/05/5-9/", "last_checked": "2026-12-23", "check_badges": 3},
     {"id": "operations:6.11", "type": "card", "title": "Indoor air and comfort in use: CO₂, temperature and complaints", "url": "learn/operations/06/6-11/", "last_checked": "2026-12-23", "check_badges": 3},
+    {"id": "practice:2.7", "type": "card", "title": "Labour productivity and output constants", "url": "learn/practice/02/2-7/", "last_checked": "2026-12-23", "check_badges": 3},
+    {"id": "practice:2.8", "type": "card", "title": "Plant productivity: how much an excavator really moves", "url": "learn/practice/02/2-8/", "last_checked": "2026-12-23", "check_badges": 3},
+    {"id": "practice:26.7", "type": "card", "title": "Lean construction and the Last Planner System", "url": "learn/practice/26/26-7/", "last_checked": "2026-12-23", "check_badges": 2},
     {"id": "standards:index", "type": "standards", "title": "Country standards: how each country turns building knowledge into rules", "url": "standards/", "last_checked": "2026-12-23", "check_badges": 1}
   ],
   "no_date": [
