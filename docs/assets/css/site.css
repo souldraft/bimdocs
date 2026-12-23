@@ -931,7 +931,7 @@ html{scrollbar-gutter:stable}
 .crs .tile{scroll-margin-top:110px}
 .crs .tile:target{border-color:rgb(var(--glow));box-shadow:0 0 0 3px rgb(var(--glow) / .25)}
 .crs [hidden]{display:none!important}
-@media (max-width:600px){.crs-bar{flex-direction:column;align-items:stretch;gap:10px}.crs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none}.crs-tabs::-webkit-scrollbar{display:none}.crs-tabs a{flex:none}.crs-resume{padding:10px 8px 10px 14px;gap:8px}}
+@media (max-width:600px){.crs-bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}.crs-tabs{min-width:0;flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none}.crs-tabs::-webkit-scrollbar{display:none}.crs-tabs a{flex:none}.crs-resume{padding:10px 8px 10px 14px;gap:8px}}
 
 /* ===== one look on every page (Dec 18 audit, top 5) =====
    1 titles: one serif title size, one section size, one sub-heading size
