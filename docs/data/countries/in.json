@@ -376,6 +376,18 @@
   "f-sec": [
    "ISO 19650-5 where the client asks",
    "bim"
+  ],
+  "f-sourcing": [
+   "NBC 2016 Part 12 (asset and facility management)",
+   "fm"
+  ],
+  "f-air": [
+   "NBC 2016 Part 8 (building services)",
+   "services"
+  ],
+  "c-output": [
+   "CPWD Delhi Analysis of Rates; IS 7272 (Part 1)",
+   "cost"
   ]
  }
 }

@@ -372,6 +372,18 @@
   "f-sec": [
    "BS EN ISO 19650-5",
    "bim"
+  ],
+  "f-legion": [
+   "HSE ACoP L8 and HSG274",
+   "fm"
+  ],
+  "f-air": [
+   "Approved Document F (ventilation)",
+   "services"
+  ],
+  "f-fci": [
+   "BS 8544 (maintenance life cycle costing)",
+   "cost"
   ]
  }
 }
