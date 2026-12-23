@@ -3,7 +3,7 @@
 
   python3 scripts/validate-content                 all checks, one line per problem
   python3 scripts/validate-content --summary       counts only
-  python3 scripts/validate-content --only cards    one group: cards, check, ids, links, refs, index
+  python3 scripts/validate-content --only cards    one group: cards, check, ids, links, refs, countries, index
   python3 scripts/validate-content --external      also ask each outside reference link whether it still answers (slow, needs network)
 
 Exit code 0 when nothing is wrong, 1 when any ERROR is found. WARN lines are worth fixing but do not fail.
@@ -17,6 +17,8 @@ What it checks
   ids    no two cards share an ID; no page repeats an element id; no two glossary terms share an id.
   links  every link inside the site points to a page or file that exists, and every #anchor to an id on it.
   refs   every reference on a card is a clickable https link to its source.
+  countries  every map overlay in docs/data/countries/ names real map boxes and real rows on its country page,
+         and every reference on the country standards pages is a clickable https link.
   index  data/knowledge-index.json and data/check-queue.json match the pages (rebuild with scripts/build-index),
          and every formula card's Related calculators box is current (rewrite with scripts/link-calculators).
 Standard library only.
@@ -193,6 +195,48 @@ def check_refs(pages, external):
                 report('WARN', 'refs', sorted(where)[0], 'reference link did not answer (%s): %s' % (type(e).__name__, u))
 
 
+# ---------- country standards: the map overlays and the references on the country pages ----------
+def check_countries(pages):
+    import json
+    cdir = os.path.join(B.DOCS, 'data', 'countries')
+    mp = os.path.join(B.DOCS, 'map', 'index.html')
+    box_ids = set(re.findall(r'<a class="mb[^"]*" id="n-[^"]+" [^>]*?data-id="([^"]+)"', pages.get(mp) or B.read(mp)))
+    if os.path.isdir(cdir):
+        for f in sorted(os.listdir(cdir)):
+            if not f.endswith('.json'):
+                continue
+            where = B.rel(os.path.join(cdir, f))
+            try:
+                data = json.load(open(os.path.join(cdir, f), encoding='utf-8'))
+            except ValueError as e:
+                report('ERROR', 'countries', where, 'not valid JSON: %s' % e)
+                continue
+            page = os.path.join(B.DOCS, data.get('page', ''), 'index.html')
+            if not os.path.isfile(page):
+                report('ERROR', 'countries', where, 'country page %s does not exist' % data.get('page'))
+                continue
+            ids = set(re.findall(r'\sid="([^"]+)"', pages.get(page) or B.read(page)))
+            for bid, row in sorted(data.get('boxes', {}).items()):
+                if bid not in box_ids:
+                    report('ERROR', 'countries', where, 'box %s is not on the map' % bid)
+                if not (isinstance(row, list) and len(row) == 2 and row[0]):
+                    report('ERROR', 'countries', where, 'box %s: expected [text, topic]' % bid)
+                    continue
+                anchor = row[1][1:] if row[1].startswith('#') else 't-' + row[1]
+                if anchor not in ids:
+                    report('ERROR', 'countries', where, 'box %s points to #%s, which is not on %s' % (bid, anchor, data['page']))
+    for p, page in pages.items():
+        if not B.rel(p).startswith('standards/'):
+            continue
+        for rid, item in re.findall(r'<li id="(ref-\d+)">(.*?)</li>', page, re.S):
+            links = re.findall(r'<a href="([^"]+)"', item)
+            if not links:
+                report('ERROR', 'countries', B.rel(p), 'reference %s has no link to its source' % rid)
+            for u in links:
+                if not u.startswith('https://'):
+                    report('WARN', 'countries', B.rel(p), 'reference %s link is not https: %s' % (rid, u))
+
+
 # ---------- the index and the queue ----------
 def check_index():
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build-index'), '--check'],
@@ -214,7 +258,7 @@ def check_index():
 def main():
     args = sys.argv[1:]
     only = args[args.index('--only') + 1] if '--only' in args else None
-    groups = ['cards', 'check', 'ids', 'links', 'refs', 'index']
+    groups = ['cards', 'check', 'ids', 'links', 'refs', 'countries', 'index']
     if only and only not in groups:
         sys.exit('--only takes one of: ' + ', '.join(groups))
     pages = {}
@@ -234,6 +278,8 @@ def main():
         check_links(pages)
     if 'refs' in run:
         check_refs(pages, '--external' in args)
+    if 'countries' in run:
+        check_countries(pages)
     if 'index' in run:
         check_index()
     errors = sum(1 for x in problems if x[0] == 'ERROR')

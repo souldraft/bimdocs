@@ -5,8 +5,8 @@
   python3 scripts/build-index --check  exit 1 if either file is out of date (for CI)
 
 The knowledge index lists everything a reader can learn from on bimdocs: every card, the
-BIM book and project delivery chapters, the openBIM pages, the calculators and the glossary
-terms, with where each one lives and what it holds. The CHECK queue lists every page that
+BIM book and project delivery chapters, the openBIM pages, the country standards pages, the calculators and
+the glossary terms, with where each one lives and what it holds. The CHECK queue lists every page that
 shows a "Last checked" date, oldest first, so re-checking always starts with the stalest page.
 Both files are rebuilt from the HTML, never edited by hand. Standard library only.
 """
@@ -66,23 +66,42 @@ def chapters(folder, kind):
     return out
 
 
-def openbim():
+def lab_pages(folder, kind):
+    """Reading pages in the openBIM layout (openBIM explained, country standards): the folder index and one page per subfolder."""
     out = []
-    base = os.path.join(B.DOCS, 'openbim')
+    base = os.path.join(B.DOCS, folder)
+    if not os.path.isdir(base):
+        return out
     for name in [''] + sorted(os.listdir(base)):
         p = os.path.join(base, name, 'index.html')
         if not os.path.isfile(p):
             continue
         page = B.main_part(B.read(p))
         out.append({
-            'id': 'openbim:' + (name or 'index'),
-            'type': 'openbim',
+            'id': kind + ':' + (name or 'index'),
+            'type': kind,
             'title': B.h1(page),
             'url': B.url_of(p),
             'sections': [{'anchor': a, 'title': B.text(t)} for a, t in re.findall(r'<a href="#([^"]+)"><span class="n">[^<]*</span><span>(.*?)</span></a>', page)],
             'check_badges': page.count(B.CHECK_BADGE),
             'last_checked': B.last_checked(page),
         })
+    return out
+
+
+def openbim():
+    return lab_pages('openbim', 'openbim')
+
+
+def standards():
+    """Country standards: the hub and one page per country, plus the map overlays in docs/data/countries/."""
+    out = lab_pages('standards', 'standards')
+    cdir = os.path.join(B.DOCS, 'data', 'countries')
+    for page in out:
+        code = {'standards/india/': 'in', 'standards/uk/': 'uk'}.get(page['url'])
+        f = os.path.join(cdir, code + '.json') if code else ''
+        if f and os.path.isfile(f):
+            page['map_overlay'] = {'file': B.rel(f), 'boxes': len(json.load(open(f, encoding='utf-8'))['boxes'])}
     return out
 
 
@@ -135,23 +154,25 @@ def build():
     bim = chapters('bim', 'bim-book')
     delivery = chapters('delivery', 'delivery-book')
     ob = openbim()
+    std = standards()
     calc = calculators(disc)
     terms = glossary()
     index = {
         'about': 'Everything a reader can learn from on bimdocs, built from docs/ by scripts/build-index. Do not edit by hand.',
         'counts': {'cards': len(cards), 'bim_book_chapters': len(bim),
                    'bim_book_sections': sum(1 for c in bim for s in c['sections'] if 'id' in s),
-                   'delivery_chapters': len(delivery), 'openbim_pages': len(ob),
+                   'delivery_chapters': len(delivery), 'openbim_pages': len(ob), 'standards_pages': len(std),
                    'calculators': len(calc), 'glossary_terms': len(terms)},
         'cards': cards,
         'bim_book': bim,
         'delivery_book': delivery,
         'openbim': ob,
+        'standards': std,
         'calculators': calc,
         'glossary': terms,
     }
-    dated = [x for x in cards + bim + delivery + ob + calc if x.get('last_checked')]
-    undated = [x for x in cards + bim + delivery + ob + calc if not x.get('last_checked')]
+    dated = [x for x in cards + bim + delivery + ob + std + calc if x.get('last_checked')]
+    undated = [x for x in cards + bim + delivery + ob + std + calc if not x.get('last_checked')]
     # oldest check first; on the same date, pages with more CHECK values first, then by address
     dated.sort(key=lambda x: (x['last_checked'], -x.get('check_badges', 0), x['url']))
     keep = ('id', 'type', 'title', 'url', 'last_checked', 'check_badges')

@@ -1,7 +1,7 @@
 {
   "about": "Pages to re-check, oldest \"Last checked\" date first; on the same date, the page with more CHECK values comes first. Built by scripts/build-index. When a page is re-checked, move its date on in the page and rebuild.",
   "oldest": "2026-12-13",
-  "newest": "2026-12-17",
+  "newest": "2026-12-23",
   "queue": [
     {"id": "architecture:2.4", "type": "card", "title": "What an architect actually does", "url": "learn/architecture/02/2-4/", "last_checked": "2026-12-13", "check_badges": 2},
     {"id": "architecture:2.5", "type": "card", "title": "The project team", "url": "learn/architecture/02/2-5/", "last_checked": "2026-12-13", "check_badges": 2},
@@ -1312,7 +1312,10 @@
     {"id": "openbim:bcf", "type": "openbim", "title": "What BCF is: an issue that points back to the exact wall", "url": "openbim/bcf/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "openbim:guid-class-properties", "type": "openbim", "title": "GUID, class and properties: how IFC knows which object, what kind, and what facts", "url": "openbim/guid-class-properties/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "openbim:ids", "type": "openbim", "title": "What IDS is: a rule in simple terms, then the same rule a computer can check", "url": "openbim/ids/", "last_checked": "2026-12-17", "check_badges": 0},
-    {"id": "openbim:ifc-file", "type": "openbim", "title": "What an IFC file is, and why every project needs one format that every tool can read", "url": "openbim/ifc-file/", "last_checked": "2026-12-17", "check_badges": 0}
+    {"id": "openbim:ifc-file", "type": "openbim", "title": "What an IFC file is, and why every project needs one format that every tool can read", "url": "openbim/ifc-file/", "last_checked": "2026-12-17", "check_badges": 0},
+    {"id": "standards:india", "type": "standards", "title": "Building standards in India: who sets the rules, and which ones apply", "url": "standards/india/", "last_checked": "2026-12-23", "check_badges": 11},
+    {"id": "standards:uk", "type": "standards", "title": "Building standards in the United Kingdom: Building Regulations, Approved Documents and British Standards", "url": "standards/uk/", "last_checked": "2026-12-23", "check_badges": 6},
+    {"id": "standards:index", "type": "standards", "title": "Country standards: how each country turns building knowledge into rules", "url": "standards/", "last_checked": "2026-12-23", "check_badges": 1}
   ],
   "no_date": [
     {"id": "bim-book:1", "type": "bim-book", "title": "What BIM Is (and What It Is Not)", "url": "bim/01-what-bim-is-and-what/", "check_badges": 3},
