@@ -24,7 +24,5 @@
     "eui": ["learn/architecture/61/61-2/"],
     "lcc": ["learn/operations/06/6-3/"]
   },
-  "skip": {
-    "coord": ["learn/calculations/16/16-1/"]
-  }
+  "skip": {}
 }
