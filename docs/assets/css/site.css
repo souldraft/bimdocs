@@ -1347,3 +1347,38 @@ html[data-depth=plain] :is(.rp-toc,.rail) a:is([href="#compare"],[href="#roles"]
 @media (max-width:560px){.hx-g{grid-template-columns:1fr;gap:10px}.hx .hx-c{min-height:0}}
 .rf-hx .session{margin-top:0}.rf-hx .session:first-child h2{margin-top:0}
 .rf-hx .reflist>li[hidden],.rf-sec[hidden]{display:none}
+/* Sections bar (phones, long pages): a labelled bar under the header with the section you are in, its count and a progress line.
+   A tap opens the section list, with the reading switches under it. It takes the place of the strip and the floating pill on phones. */
+.sbar{display:none}
+@media (max-width:760px){
+  html.has-sbar .sbar{position:absolute;left:14px;right:14px;top:calc(100% + 6px);display:block;opacity:0;transform:translate3d(0,-6px,0);pointer-events:none;transition:opacity .2s ease,transform .2s cubic-bezier(.2,.75,.15,1)}
+  html.has-sbar .sbar.on{opacity:1;transform:none;pointer-events:auto}
+  html.has-sbar :is(.srail,.rpw){display:none!important}
+  html.has-sbar{scroll-padding-top:128px}
+  html.has-sbar :is(.art,main.lab) section{scroll-margin-top:128px}
+  .sb-b{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:0 8px 0 12px;border:1px solid var(--line2);border-radius:14px;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--fg);font:inherit;font-size:14px;line-height:1.2;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 8px 22px -12px rgb(0 0 0 / .28)}
+  .sb-b:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+  .sb-k{display:inline-flex;align-items:center;gap:6px;flex:none;padding-right:10px;border-right:1px solid var(--line);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .sb-k svg{width:16px;height:16px}
+  .sb-t{display:flex;align-items:baseline;gap:7px;flex:1;min-width:0;white-space:nowrap}
+  .sb-n{flex:none;font:500 12px var(--mono);color:var(--mut)}
+  .sb-x{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .sb-c{flex:none;font:500 12px var(--mono);color:var(--mut)}
+  .sb-v{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft)}
+  .sb-v svg{width:14px;height:14px;transform:rotate(180deg);transition:transform .2s ease}
+  .sbar.open .sb-v svg{transform:none}
+  .sbar.open .sb-b{border-color:var(--fg)}
+  .sb-p{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+  .sb-p i{display:block;height:100%;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+  .sbar .rp-panel{left:0;right:0;top:calc(100% + 8px);bottom:auto;width:auto;max-height:calc(100dvh - 150px);transform:none;transform-origin:50% 0;animation:sb-in .2s cubic-bezier(.2,.75,.15,1)}
+  html.has-bbar.has-sbar:has(.rpw) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px){html.has-sbar .sbar{left:8px;right:8px}}
+@keyframes sb-in{from{opacity:0;transform:translate3d(0,-8px,0) scale(.98)}}
+html.drw-open .sbar,html.focus .sbar{opacity:0!important;pointer-events:none!important}
+/* the section list ticks off the sections you have read past */
+.rp-toc a.past .no{color:var(--fg)}
+.rp-toc a.past .no::before{content:"✓ ";font-family:var(--sans,inherit)}
+@media print{.sbar{display:none!important}}
+/* openBIM lessons keep their own side panel on wider screens: the floating pill and the strip stay off there */
+html.lab-read :is(.rpw,.srail){display:none!important}
