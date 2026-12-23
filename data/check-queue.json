@@ -1144,7 +1144,6 @@
     {"id": "bimmodel:4.6", "type": "card", "title": "Measuring coordination and signing off", "url": "learn/bimmodel/04/4-6/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "bimmodel:5.1", "type": "card", "title": "What 4D is and why it helps", "url": "learn/bimmodel/05/5-1/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "bimmodel:5.2", "type": "card", "title": "Matching the programme to the model", "url": "learn/bimmodel/05/5-2/", "last_checked": "2026-12-17", "check_badges": 0},
-    {"id": "bimmodel:5.3", "type": "card", "title": "Linking activities to elements", "url": "learn/bimmodel/05/5-3/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "bimmodel:5.4", "type": "card", "title": "What 4D reveals: sequence, space and logistics", "url": "learn/bimmodel/05/5-4/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "bimmodel:5.5", "type": "card", "title": "Planned against actual", "url": "learn/bimmodel/05/5-5/", "last_checked": "2026-12-17", "check_badges": 0},
     {"id": "bimmodel:5.6", "type": "card", "title": "The limits of 4D", "url": "learn/bimmodel/05/5-6/", "last_checked": "2026-12-17", "check_badges": 0},
@@ -1323,7 +1322,8 @@
     {"id": "practice:2.7", "type": "card", "title": "Labour productivity and output constants", "url": "learn/practice/02/2-7/", "last_checked": "2026-12-23", "check_badges": 3},
     {"id": "practice:2.8", "type": "card", "title": "Plant productivity: how much an excavator really moves", "url": "learn/practice/02/2-8/", "last_checked": "2026-12-23", "check_badges": 3},
     {"id": "practice:26.7", "type": "card", "title": "Lean construction and the Last Planner System", "url": "learn/practice/26/26-7/", "last_checked": "2026-12-23", "check_badges": 2},
-    {"id": "standards:index", "type": "standards", "title": "Country standards: how each country turns building knowledge into rules", "url": "standards/", "last_checked": "2026-12-23", "check_badges": 1}
+    {"id": "standards:index", "type": "standards", "title": "Country standards: how each country turns building knowledge into rules", "url": "standards/", "last_checked": "2026-12-23", "check_badges": 1},
+    {"id": "bimmodel:5.3", "type": "card", "title": "Linking activities to elements", "url": "learn/bimmodel/05/5-3/", "last_checked": "2026-12-23", "check_badges": 0}
   ],
   "no_date": [
     {"id": "bim-book:1", "type": "bim-book", "title": "What BIM Is (and What It Is Not)", "url": "bim/01-what-bim-is-and-what/", "check_badges": 3},
