@@ -17,7 +17,8 @@ What it checks
   ids    no two cards share an ID; no page repeats an element id; no two glossary terms share an id.
   links  every link inside the site points to a page or file that exists, and every #anchor to an id on it.
   refs   every reference on a card is a clickable https link to its source.
-  index  data/knowledge-index.json and data/check-queue.json match the pages (rebuild with scripts/build-index).
+  index  data/knowledge-index.json and data/check-queue.json match the pages (rebuild with scripts/build-index),
+         and every formula card's Related calculators box is current (rewrite with scripts/link-calculators).
 Standard library only.
 """
 import os
@@ -200,6 +201,14 @@ def check_index():
         for line in r.stdout.splitlines():
             if line.startswith('out of date'):
                 report('ERROR', 'index', line.split(': ', 1)[1], 'does not match the pages: run python3 scripts/build-index')
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'link-calculators'), '--check'],
+                       capture_output=True, text=True)
+    if r.returncode:
+        for line in r.stdout.splitlines():
+            if line.startswith('  '):
+                report('ERROR', 'index', 'docs/' + line.strip(), 'Related calculators box is out of date: run python3 scripts/link-calculators')
+        if not r.stdout.strip():
+            report('ERROR', 'index', 'data/related-calculators.json', (r.stderr or 'scripts/link-calculators failed').strip())
 
 
 def main():

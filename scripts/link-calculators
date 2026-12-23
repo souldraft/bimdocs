@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Write the "Related calculators" box on every formula card.
+
+  python3 scripts/link-calculators          write the boxes
+  python3 scripts/link-calculators --check  exit 1 if any card's box is out of date (for CI)
+
+A formula card is a card with a section id="formula". Its box sits straight after that section
+and lists up to three calculators from docs/tools/. Which ones:
+  1. every calculator whose own page names the card under "Learn the method",
+  2. then the cards listed for each calculator under "add" in data/related-calculators.json,
+  3. minus any pair listed under "skip" there.
+A card with no matching calculator gets no box. The box sits between two marker comments,
+so running the script again replaces it rather than adding a second one. Standard library only.
+"""
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, 'docs')
+DATA = os.path.join(ROOT, 'data', 'related-calculators.json')
+START, END = '<!-- related-calculators:start -->', '<!-- related-calculators:end -->'
+BOX_RE = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
+MAX = 3
+
+
+def read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def text(fragment):
+    return html.unescape(re.sub(r'<[^>]+>', '', fragment)).strip()
+
+
+def tools():
+    """Every calculator: slug -> (title, what goes in and comes out, cards its page names)."""
+    out = {}
+    tdir = os.path.join(DOCS, 'tools')
+    for slug in sorted(os.listdir(tdir)):
+        p = os.path.join(tdir, slug, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        page = read(p)
+        t = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
+        d = re.search(r'</h1>\s*<p class="mut"[^>]*>(.*?)</p>', page, re.S)
+        m = re.search(r'Learn the method:(.*?)</p>', page, re.S)
+        cards = []
+        if m:
+            for href in re.findall(r'href="([^"]+)"', m.group(1)):
+                c = os.path.normpath(os.path.join('tools', slug, href)).replace(os.sep, '/') + '/'
+                cards.append(c)
+        out[slug] = (text(t.group(1)) if t else slug, text(d.group(1)) if d else '', cards)
+    return out
+
+
+def links():
+    """card folder -> ordered list of calculator slugs."""
+    cfg = json.loads(read(DATA))
+    T = tools()
+    skip = {(s, c) for s, cs in cfg.get('skip', {}).items() for c in cs}
+    by_card = {}
+    for slug, (_, _, cards) in T.items():  # a calculator's own "Learn the method" links come first
+        for c in cards:
+            if (slug, c) not in skip:
+                by_card.setdefault(c, []).append(slug)
+    for slug, cards in cfg.get('add', {}).items():
+        if slug not in T:
+            sys.exit('data/related-calculators.json names a calculator that does not exist: ' + slug)
+        for c in cards:
+            if (slug, c) not in skip and slug not in by_card.get(c, []):
+                by_card.setdefault(c, []).append(slug)
+    return T, by_card
+
+
+def box(card, slugs, T):
+    up = '../' * card.rstrip('/').count('/') + '../'
+    items = ''.join(
+        '<li><a href="%stools/%s/"><b>%s</b><span>%s</span></a></li>' % (
+            up, s, html.escape(T[s][0], quote=False), html.escape(T[s][1], quote=False))
+        for s in slugs[:MAX])
+    return (START + '<aside class="relcalc noprint" aria-label="Related calculators">'
+            '<p class="rc-h">Related calculators</p><ul>' + items + '</ul></aside>' + END)
+
+
+def main():
+    check = '--check' in sys.argv[1:]
+    T, by_card = links()
+    stale, wrote, boxed = [], 0, 0
+    for c in by_card:
+        if not os.path.isfile(os.path.join(DOCS, c, 'index.html')):
+            sys.exit('A calculator links to a card that does not exist: ' + c)
+    for dirpath, _, files in os.walk(os.path.join(DOCS, 'learn')):
+        if 'index.html' not in files:
+            continue
+        p = os.path.join(dirpath, 'index.html')
+        card = os.path.relpath(dirpath, DOCS).replace(os.sep, '/') + '/'
+        page = read(p)
+        new = BOX_RE.sub('', page)
+        slugs = by_card.get(card)
+        m = re.search(r'<section id="formula">.*?</section>', new, re.S)
+        if slugs and m:
+            new = new[:m.end()] + box(card, slugs, T) + new[m.end():]
+            boxed += 1
+        if new != page:
+            stale.append(card)
+            if not check:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(new)
+                wrote += 1
+    if check:
+        if stale:
+            print('Related calculators out of date on %d cards, run python3 scripts/link-calculators:' % len(stale))
+            for c in stale[:20]:
+                print('  ' + c)
+            sys.exit(1)
+        print('Related calculators up to date on %d formula cards.' % boxed)
+    else:
+        print('%d formula cards carry Related calculators; %d pages changed.' % (boxed, wrote))
+
+
+if __name__ == '__main__':
+    main()
