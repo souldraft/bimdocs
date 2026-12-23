@@ -98,7 +98,7 @@ def standards():
     out = lab_pages('standards', 'standards')
     cdir = os.path.join(B.DOCS, 'data', 'countries')
     for page in out:
-        code = {'standards/india/': 'in', 'standards/uk/': 'uk'}.get(page['url'])
+        code = {'standards/india/': 'in', 'standards/uk/': 'uk', 'standards/uae/': 'uae'}.get(page['url'])
         f = os.path.join(cdir, code + '.json') if code else ''
         if f and os.path.isfile(f):
             page['map_overlay'] = {'file': B.rel(f), 'boxes': len(json.load(open(f, encoding='utf-8'))['boxes'])}
