@@ -1,0 +1,36 @@
+/* bimdocs sketchnote: the hand-drawn summary at the end of a card */
+@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(../fonts/caveat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(../fonts/caveat-latin-600-normal.woff2) format("woff2")}
+.sk{margin:40px 0 34px}
+.sk .sk-p{--ink:#23283a;--ora:#c8461f;--sk1:#fff3cd;--sk2:#deeefa;--sk3:#dcf2de;--sk4:#ece8f5;--skm:#6b6b6b;
+  font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-weight:500;color:var(--ink);
+  background-color:#faf7ee;background-image:radial-gradient(#d7d2c3 1.2px,transparent 1.4px);background-size:22px 22px;
+  border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 16px;overflow:hidden}
+html[data-theme=dark] .sk .sk-p{--ink:#f3e9dc;--ora:#ff8a52;--sk1:#3a2f12;--sk2:#16293a;--sk3:#183021;--sk4:#2a2338;--skm:#bba996;
+  background-color:#1f150d;background-image:radial-gradient(#3b2b1e 1.2px,transparent 1.4px)}
+.sk .sk-t{font-size:clamp(30px,5vw,42px);font-weight:600;line-height:1.05;text-align:center;margin:0}
+.sk .sk-t::after{content:"";display:block;width:min(70%,440px);height:10px;margin:6px auto 0;
+  background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C60 2 110 9 170 5 S300 2 398 6' fill='none' stroke='%23d24a26' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sk .sk-s{text-align:center;font-size:22px;line-height:1.2;color:var(--skm);margin:8px 0 22px}
+.sk .sk-flow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.sk .sk-b{position:relative;margin:0;border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:10px 10px 12px;text-align:center;background:var(--sk1);transform:rotate(-.8deg)}
+.sk .sk-b:nth-child(2){background:var(--sk2);transform:rotate(.7deg)}
+.sk .sk-b:nth-child(3){background:var(--sk3);transform:rotate(-.4deg)}
+.sk .sk-b:nth-child(4){background:var(--sk4);transform:rotate(.9deg)}
+.sk .sk-b b{display:block;font-size:26px;font-weight:600;line-height:1.05;margin-bottom:4px}
+.sk .sk-b span{display:block;font-size:20px;line-height:1.15}
+.sk .sk-b:not(:last-child)::after{content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);color:var(--ora);font:600 30px/1 Caveat,cursive}
+.sk .sk-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.sk .sk-two .sk-box{margin:0}
+.sk .sk-box{border:2px solid var(--ink);border-radius:14px 225px 14px 255px/255px 14px 225px 14px;padding:10px 14px 12px;font-size:21px;line-height:1.2}
+.sk .sk-box b,.sk .sk-bub b{display:block;color:var(--ora);font-size:23px;font-weight:600;margin-bottom:2px}
+.sk .sk-bub{border:2.5px dashed var(--ora);border-radius:40px;padding:10px 20px 12px;font-size:21px;line-height:1.2;margin:0 0 12px}
+.sk .sk-src{margin:0;text-align:right;font-size:18px;color:var(--skm)}
+.sk figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+@media (max-width:720px){
+  .sk .sk-p{padding:20px 14px 14px}
+  .sk .sk-flow{grid-template-columns:minmax(0,1fr);gap:30px;max-width:420px;margin-left:auto;margin-right:auto}
+  .sk .sk-b:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-31px;transform:translateX(-50%)}
+  .sk .sk-two{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.sk .sk-p{background-image:none}}
