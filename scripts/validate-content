@@ -17,8 +17,9 @@ What it checks
   ids    no two cards share an ID; no page repeats an element id; no two glossary terms share an id.
   links  every link inside the site points to a page or file that exists, and every #anchor to an id on it.
   refs   every reference on a card is a clickable https link to its source.
-  countries  every map overlay in docs/data/countries/ names real map boxes and real rows on its country page,
-         and every reference on the country standards pages is a clickable https link.
+  countries  every map overlay in docs/data/countries/ names real map boxes and real rows on its country page;
+         every country in the hub's side-by-side table has a page with the same subject rows; and every
+         reference on the country standards pages is a clickable https link.
   index  data/knowledge-index.json and data/check-queue.json match the pages (rebuild with scripts/build-index),
          and every formula card's Related calculators box is current (rewrite with scripts/link-calculators).
 Standard library only.
@@ -225,6 +226,28 @@ def check_countries(pages):
                 anchor = row[1][1:] if row[1].startswith('#') else 't-' + row[1]
                 if anchor not in ids:
                     report('ERROR', 'countries', where, 'box %s points to #%s, which is not on %s' % (bid, anchor, data['page']))
+    # the hub compares every country subject by subject: each country page must carry the same rows
+    hub = os.path.join(B.DOCS, 'standards', 'index.html')
+    if os.path.isfile(hub):
+        hs = pages.get(hub) or B.read(hub)
+        subjects = re.findall(r'<tr id="c-([a-z0-9-]+)">', hs)
+        countries = sorted(set(re.findall(r'href="(?:\.\./)*standards/([a-z]+)/#t-', hs)))
+        if not subjects:
+            report('ERROR', 'countries', B.rel(hub), 'the side-by-side table has no subject rows')
+        for c in countries:
+            cp = os.path.join(B.DOCS, 'standards', c, 'index.html')
+            if not os.path.isfile(cp):
+                report('ERROR', 'countries', B.rel(hub), 'links to standards/%s/, which does not exist' % c)
+                continue
+            rows = re.findall(r'<tr id="t-([a-z0-9-]+)">', pages.get(cp) or B.read(cp))
+            if rows != subjects:
+                missing = [k for k in subjects if k not in rows]
+                extra = [k for k in rows if k not in subjects]
+                report('ERROR', 'countries', B.rel(cp), 'subject rows differ from the hub (missing: %s; extra: %s; or out of order)'
+                       % (', '.join(missing) or 'none', ', '.join(extra) or 'none'))
+            linked = len(re.findall(r'href="(?:\.\./)*standards/%s/#t-' % c, hs))
+            if linked != len(subjects):
+                report('ERROR', 'countries', B.rel(hub), '%s is linked in %d of %d subject rows' % (c, linked, len(subjects)))
     for p, page in pages.items():
         if not B.rel(p).startswith('standards/'):
             continue
