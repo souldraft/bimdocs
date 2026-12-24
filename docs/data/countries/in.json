@@ -388,6 +388,14 @@
   "c-output": [
    "CPWD Delhi Analysis of Rates; IS 7272 (Part 1)",
    "cost"
+  ],
+  "f-rcm": [
+   "NBC 2016 Part 12 (maintenance planning)",
+   "fm"
+  ],
+  "f-poe": [
+   "NBC 2016 Part 12 (energy and water audits)",
+   "fm"
   ]
  }
 }

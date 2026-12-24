@@ -384,6 +384,14 @@
   "f-fci": [
    "BS 8544 (maintenance life cycle costing)",
    "cost"
+  ],
+  "f-rcm": [
+   "BS 8210; SFG20",
+   "fm"
+  ],
+  "f-poe": [
+   "BS 8536 (aftercare and evaluation)",
+   "fm"
   ]
  }
 }
