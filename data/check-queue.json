@@ -1096,6 +1096,7 @@
     {"id": "standards:index", "type": "standards", "title": "Country standards: how each country turns building knowledge into rules", "url": "standards/", "last_checked": "2026-12-23", "check_badges": 1},
     {"id": "bimmodel:5.3", "type": "card", "title": "Linking activities to elements", "url": "learn/bimmodel/05/5-3/", "last_checked": "2026-12-23", "check_badges": 0},
     {"id": "operations:5.11", "type": "card", "title": "Reliability-centred maintenance: the right task for each failure", "url": "learn/operations/05/5-11/", "last_checked": "2026-12-24", "check_badges": 4},
+    {"id": "operations:6.12", "type": "card", "title": "Post-occupancy evaluation: is the building working as briefed?", "url": "learn/operations/06/6-12/", "last_checked": "2026-12-24", "check_badges": 4},
     {"id": "architecture:39.1", "type": "card", "title": "What a foundation does", "url": "learn/architecture/39/39-1/", "last_checked": "2026-12-24", "check_badges": 2},
     {"id": "architecture:39.12", "type": "card", "title": "Excavation, water and protection", "url": "learn/architecture/39/39-12/", "last_checked": "2026-12-24", "check_badges": 2},
     {"id": "architecture:39.3", "type": "card", "title": "Soil investigation", "url": "learn/architecture/39/39-3/", "last_checked": "2026-12-24", "check_badges": 2},
