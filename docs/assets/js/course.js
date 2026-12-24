@@ -1,4 +1,4 @@
-/* course page: welcome back, search inside this course, and the tile you came back from */
+/* course page: welcome back to the card you were reading. Searching the course is done by the site search, which opens filtered to it. */
 (function(){
   var d=document,main=d.querySelector('main.crs');if(!main)return;
   var key=main.dataset.course,ROOT=d.documentElement.dataset.root||'';
@@ -18,13 +18,4 @@
       }
     }
   }catch(e){}
-  /* search this course: every word must appear in the series title, its label or one of its card titles */
-  var q=d.getElementById('crs-q'),none=main.querySelector('.crs-none'),ph=[].slice.call(main.querySelectorAll('.crs-ph')),all=[].slice.call(main.querySelectorAll('.crs .tile'));
-  function run(){
-    var w=(q.value||'').toLowerCase().split(/\s+/).filter(Boolean),shown=0;
-    all.forEach(function(t){var s=t.dataset.w||'',ok=w.every(function(x){return s.indexOf(x)>-1});t.hidden=!ok;if(ok){shown++;if(w.length)t.classList.add('in')}});
-    ph.forEach(function(p){var any=0;[].forEach.call(p.querySelectorAll('.crs-ss'),function(ss){var n=ss.querySelectorAll('.tile:not([hidden])').length;ss.hidden=!n;any+=n});p.hidden=!any});
-    if(none)none.hidden=!!shown||!w.length;
-  }
-  if(q){q.addEventListener('input',run);q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}})}
 })();

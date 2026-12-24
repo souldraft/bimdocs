@@ -20,8 +20,8 @@
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=d6b60cc2">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=68520033">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <meta name="robots" content="noindex,nofollow"><style>
 .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
 .asof{color:var(--mut);font-weight:400}
@@ -71,26 +71,6 @@
 .hub li:last-child{border-bottom:1px solid var(--line)}
 .hub b{font-size:17px}
 @media (max-width:720px){.fgrid,.wk{grid-template-columns:1fr}.sheet{padding:18px 16px}.qa .qb{padding-left:0}.hub li{grid-template-columns:1fr}}
-body.export .sheet{background:#fff;border:0;padding:0;margin:0}
-@media print{
- body.export .xdoc{font-size:7.6pt;line-height:1.32;color:#000}
- body.export .sheet{columns:2;column-gap:7mm}
- body.export .sheet>*{break-inside:avoid}
- body.export .sheet .sh-t{font-size:17pt;column-span:all}
- body.export .sheet .sh-s{font-size:8pt;column-span:all;margin-bottom:2mm}
- body.export .sheet h2{font-size:7.4pt;margin:3mm 0 1.5mm}
- body.export .fgrid{grid-template-columns:1fr;gap:1.6mm}
- body.export .fbox{padding:1.4mm 2mm;border-width:1px}
- body.export .fbox .eq{font-size:10.5pt;margin:.5mm 0 1mm}
- body.export .fbox dl,body.export .tv,body.export .wk ol,body.export .kp,body.export .wk .given{font-size:7.2pt}
- body.export .tv th,body.export .tv td{padding:.7mm 1.2mm}
- body.export .tv th{font-size:6.4pt}
- body.export .wk{grid-template-columns:1fr;gap:1.5mm}
- body.export .fig{padding:1mm;max-width:62mm}
- body.export .fig figcaption{font-size:6.4pt}
- body.export .srcs,body.export .note{font-size:6.3pt}
- body.export .wmk{font-size:90pt}
-}
 </style>
 </head>
 <body class="">
@@ -120,7 +100,7 @@ body.export .sheet{background:#fff;border:0;padding:0;margin:0}
 <li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
 <li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
 <li><kbd>m</kbd></li><li>Mark this card as learned</li>
-<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
 <li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
@@ -131,12 +111,12 @@ body.export .sheet{background:#fff;border:0;padding:0;margin:0}
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../../assets/js/site.js?v=d6b60cc2" defer></script>
-<script src="../../../assets/js/motion.js?v=d6b60cc2" defer></script>
-<script src="../../../assets/js/adjust.js?v=d6b60cc2" defer></script>
-<script src="../../../assets/js/nav.js?v=d6b60cc2" defer></script>
-<script src="../../../assets/js/calc.js?v=d6b60cc2" defer></script>
-<script src="../../../assets/js/acct.js?v=d6b60cc2" defer></script>
+<script src="../../../assets/js/site.js?v=68520033" defer></script>
+<script src="../../../assets/js/motion.js?v=68520033" defer></script>
+<script src="../../../assets/js/adjust.js?v=68520033" defer></script>
+<script src="../../../assets/js/nav.js?v=68520033" defer></script>
+<script src="../../../assets/js/calc.js?v=68520033" defer></script>
+<script src="../../../assets/js/acct.js?v=68520033" defer></script>
 <script>(function(){var b=document.querySelector('[data-openall]');if(!b)return;
 b.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});
 D.forEach(function(d){d.open=o});b.textContent=o?'Hide all answers':'Show all answers'})})();</script>

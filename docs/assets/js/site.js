@@ -1,4 +1,4 @@
-/* bimdocs site script: search, theme, menu, glossary tips, shortcuts, progress, chapter export, content protection */
+/* bimdocs site script: search, theme, menu, glossary tips, shortcuts, progress, content protection */
 (function(){
 var d=document,H=d.documentElement,ROOT=H.dataset.root||'';
 /* on hosts without folder index pages (the private preview) point links at index.html */
@@ -8,7 +8,6 @@ function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add
 window.bdToast=toast;
 
 /* ---------- copy protection: copying text is turned off (no screenshot cover, no blur) ---------- */
-var EXPORT=d.body.classList.contains('export');
 function editable(t){return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){
   d.addEventListener(ev,function(e){if(editable(e.target))return;e.preventDefault();if(ev==='copy'||ev==='cut'){try{e.clipboardData&&e.clipboardData.setData('text/plain','')}catch(x){}toast('Copying is turned off on bimdocs.')}},true)});
@@ -16,7 +15,7 @@ $$('img,svg').forEach(function(i){i.setAttribute('draggable','false')});
 d.addEventListener('keydown',function(e){
   var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
   if(mod&&!editable(e.target)&&/^[acsux]$/.test(k)){e.preventDefault();return}
-  if(mod&&k==='p'&&!EXPORT){e.preventDefault();var x=$('[data-export]');if(x)location.href=x.href;else toast($('.wb')?'Calculators have no PDF. Use Share link or Copy for Revit or an RFI to keep a result.':'This page has no PDF. Cards, series and chapters each have a PDF button.');return}
+  if(mod&&k==='p'){e.preventDefault();toast('Printing is turned off on bimdocs.');return}
   if(k==='f12'||(mod&&e.shiftKey&&/^[ijc]$/.test(k))||(mod&&k==='u')){e.preventDefault()}
 },true);
 
@@ -50,7 +49,16 @@ function idle(){if((FD||FY)&&!IDX){loadIdx(idle);return}
   if(!h&&(FD||FY)){var A=IDX.filter(pass),T=A.slice(0,8);h='<p class="hint fl">Nothing you saved or viewed recently is in '+fname()+'. Here are the first of '+A.length+'. Type to narrow them down.</p>'+(T.length?'<h6>'+fname().replace(/^./,function(c){return c.toUpperCase()})+'</h6>'+rows(T):'')}
   else if(h&&(FD||FY))h='<p class="hint fl">Showing only '+fname()+'.</p>'+h;
   sr.innerHTML=h||'<p class="hint">Type to search cards, chapters, glossary terms and formulas. Type a number, like 3.4, F3.1, ch 3 or 19650-2 5.3, to go straight to that card, chapter, section or ISO 19650 clause.</p>'}
-function openS(){if(!sm)return;sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
+/* on a course page the site search covers that course: it opens filtered to the course's discipline, and All widens it */
+function courseFilter(){var c=$('main.crs[data-course]'),k=c&&c.dataset.course;if(!k||!FDN[k])return;FD=k;var g=$('.sf [data-fg=d]');if(g)$$('button',g).forEach(function(x){x.classList.toggle('on',x.dataset.f===k)})}
+function openS(){if(!sm)return;if(INL){sq.focus();INL.scrollIntoView({block:'start',behavior:'auto'});return}courseFilter();sm.classList.add('on');sq.value='';idle();setTimeout(function(){sq.focus()},30);loadIdx(function(){})}
+/* the Search page: the same box, filters and results sit in the page instead of a popup, so nothing shows behind them.
+   A ?q= in the address fills the box. */
+var INL=$('#search-here');
+if(INL&&sm){var bx=$('.mbox',sm);if(bx){INL.appendChild(bx);bx.classList.add('inline');sm.parentNode.removeChild(sm);sm=INL;
+  var q0='';try{q0=new URLSearchParams(location.search).get('q')||''}catch(e){}sq.value=q0;
+  if(q0)loadIdx(function(){run(q0)});else{idle();loadIdx(function(){})}
+  setTimeout(function(){if(innerWidth>760)sq.focus({preventScroll:true})},60)}}
 $$('.sf button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode;$$('button',g).forEach(function(x){x.classList.toggle('on',x===b)});if(g.dataset.fg==='d')FD=b.dataset.f;else FY=b.dataset.f;var v=sq.value;if(v.trim())loadIdx(function(){run(v)});else idle();sq.focus()})});
 function closeS(){sm&&sm.classList.remove('on')}
 function norm(s){return (s||'').toLowerCase()}
@@ -139,28 +147,8 @@ d.addEventListener('keydown',function(e){
   if(gk&&Date.now()-gk<900){gk=0;if(k==='h')location.href=U(ROOT||'./');if(k==='b')location.href=U(ROOT+'learn/');return}
   if(k==='/'){e.preventDefault();openS()}else if(k==='?'){km&&km.classList.add('on')}else if(k==='t'){var b=$('[data-themebtn]');if(b)b.click();else{var t=H.dataset.theme==='dark'?'light':'dark';setTheme(t,true);toast(t==='dark'?'Dark mode.':'Light mode.')}}
   else if(k==='g'){gk=Date.now()}else if(k==='c'){copyLink()}else if(k==='m'){var m=$('[data-mark]');m&&m.click()}
-  else if(k==='e'){var x=$('[data-export]');x&&(location.href=x.href)}
   else if(k==='ArrowLeft'){var p=$('a[rel=prev]');p&&(location.href=p.href)}else if(k==='ArrowRight'){var n=$('a[rel=next]');n&&(location.href=n.href)}
 });
-
-/* ---------- export page: Save as PDF builds an image-only PDF in the browser.
-   The PDF tools (pdf.js and two vendor files) load only when a PDF is asked for, never on page load. ---------- */
-if(EXPORT){var go=$('[data-print]'),pmsg=$('[data-pdfmsg]');
-  var one=/^#card-/.test(location.hash)&&d.getElementById(location.hash.slice(1));
-  if(one){d.body.classList.add('one-card');one.classList.add('only');var t=$('h1',one);if(t)d.title=t.textContent+' (PDF) · bimdocs';var xf=$('.xfoot');if(xf&&t)xf.textContent='bimdocs.in · '+t.textContent}
-  var pdfLoad=null;
-  function pdfTools(){if(pdfLoad)return pdfLoad;
-    var me=$('script[src*="assets/js/site.js"]'),v=(me&&(me.getAttribute('src').match(/[?&]v=([^&]+)/)||[])[1])||'';
-    pdfLoad=Promise.all(['assets/vendor/html2canvas.min.js','assets/vendor/jspdf.umd.min.js','assets/js/pdf.js'].map(function(f){return new Promise(function(ok,no){
-      var s=d.createElement('script');s.src=ROOT+f+(v?'?v='+v:'');s.async=false;s.onload=ok;s.onerror=function(){no(new Error('load'))};d.head.appendChild(s)})}));
-    pdfLoad.catch(function(){pdfLoad=null});return pdfLoad}
-  function makePdf(){if(!go||go.getAttribute('aria-busy')==='true')return;go.setAttribute('aria-busy','true');go.disabled=true;go.textContent='Loading the PDF tools…';
-    if(pmsg)pmsg.classList.remove('err');
-    pdfTools().then(function(){return window.bdPdf.make({button:go,msg:pmsg,one:one||null})})
-      .catch(function(e){if(pmsg){pmsg.classList.add('err');pmsg.textContent=e&&e.message==='load'?'The PDF tools did not load. Check the connection, then press Save as PDF again.':'The PDF could not be made. Reload the page, then press Save as PDF again.'}})
-      .then(function(){go.removeAttribute('aria-busy');go.disabled=false;go.textContent='Save as PDF'})}
-  go&&go.addEventListener('click',makePdf);
-  if(one||location.hash==='#print')setTimeout(makePdf,300)}
 
 /* ---------- card of the day ---------- */
 var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return r.json()}).then(function(L){var day=Math.floor((Date.now()+19800000)/864e5),c=L[day%L.length];
@@ -172,7 +160,7 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   var path=location.pathname,rel=path;try{var base=new URL(ROOT||'./',location.href).pathname;if(path.indexOf(base)===0)rel=path.slice(base.length)}catch(e){}
   var art=$('article.art'),h1=$('main h1');
-  if(art&&h1&&!EXPORT){var eb=$('.eyebrow',art);var R=get('bd-recent').filter(function(x){return x.u!==rel});R.unshift({u:rel,t:h1.textContent.trim(),k:eb?eb.textContent.split('·').pop().trim():'',at:Date.now()});put('bd-recent',R.slice(0,30))}
+  if(art&&h1){var eb=$('.eyebrow',art);var R=get('bd-recent').filter(function(x){return x.u!==rel});R.unshift({u:rel,t:h1.textContent.trim(),k:eb?eb.textContent.split('·').pop().trim():'',at:Date.now()});put('bd-recent',R.slice(0,30))}
   function paint(){var S=get('bd-saved');$$('[data-save]').forEach(function(b){var on=S.some(function(x){return x.id===b.dataset.save});b.classList.toggle('on',on);b.textContent=on?'Saved':'Save'})}
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-save]');if(!b)return;var S=get('bd-saved'),id=b.dataset.save,i=-1;S.forEach(function(x,j){if(x.id===id)i=j});
     if(i>=0){S.splice(i,1);toast('Removed from saved.')}else{var eb=$('.eyebrow');S.unshift({id:id,u:rel,t:b.dataset.t||document.title,k:eb?eb.textContent.split('·').pop().trim():'',at:Date.now()});toast('Saved on this device. Find it in My learning.')}
@@ -210,7 +198,7 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
 
 /* ---------- section stepping: J, K or the arrow keys move from section to section (no blur) ---------- */
 (function(){
-  if(EXPORT||H.classList.contains('nospot')||matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches)return;
+  if(H.classList.contains('nospot')||matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches)return;
   var touch=false,groups=[],cur=-1,gid=0;
   var HEAD=/^(H1|H2|H3|NAV)$/,SKIP='.eyebrow,.meta,.crumbs,.actions,.pnav,.related,.pk,nav,script,style';
   /* a unit is everything under one heading: a section's content (its heading stays sharp), the opening block of a page, or one tile on a series page */
@@ -253,14 +241,14 @@ var cd=$('#cotd');if(cd){fetch(ROOT+'assets/cotd.json').then(function(r){return 
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register(ROOT+'sw.js').catch(function(){})}
 
 /* ---------- read marks: a card counts as read once its page is opened; a BIM book section once you reach its end ---------- */
-(function(){if(EXPORT)return;var a=$('article.art[data-card]');if(a&&markRead([a.dataset.card]))paintLearned();
+(function(){var a=$('article.art[data-card]');if(a&&markRead([a.dataset.card]))paintLearned();
   var secs=$$('section[data-card]');if(!secs.length||!a&&!/\/bim\//.test(location.pathname))return;
   var tk=0;function chk(){tk=0;var h=innerHeight,got=[];secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom<h&&r.bottom>-2*h)got.push(x.dataset.card)});if(got.length&&markRead(got))paintLearned()}
   addEventListener('scroll',function(){if(!tk)tk=setTimeout(chk,400)},{passive:true});chk()})();
-/* ---------- home: read so far on each board ---------- */
+/* ---------- home and course pages: one progress wording everywhere, "0 of 12 learned" ---------- */
 (function(){var els=$$('[data-read]');if(!els.length)return;fetch(U(ROOT+'assets/boardids.json')).then(function(r){return r.json()}).then(function(B){var R=readMap(),L=learned();
-  els.forEach(function(el){var ids=B[el.dataset.read]||[],n=0,l=0;ids.forEach(function(i){if(R[i]||L[i])n++;if(L[i])l++});
-    el.innerHTML=n?'<b>'+n+'</b> of '+ids.length+' cards read'+(l?' · '+l+' learned':''):'Not started yet · '+ids.length+' cards'})}).catch(function(){})})();
+  els.forEach(function(el){var ids=B[el.dataset.read]||[],l=0;ids.forEach(function(i){if(L[i])l++});
+    el.innerHTML='<b>'+l+'</b> of '+ids.length+' learned'})}).catch(function(){})})();
 
 /* ---------- explain simpler: simple terms only, or the full detail ---------- */
 (function(){var bs=$$('[data-depth]:not(html)');if(!bs.length)return;function set(v,keep){H.dataset.depth=v;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.depth===v?'true':'false')});if(keep)try{localStorage.setItem('bd-depth',v)}catch(e){}}

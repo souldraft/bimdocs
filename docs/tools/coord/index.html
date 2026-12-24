@@ -20,8 +20,8 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=d6b60cc2">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(location.pathname.indexOf('/print/')>-1)t='light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off')&&location.pathname.indexOf('/print/')<0)d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=68520033">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
 <style>
 .tl{margin:18px 0 22px}
 .wb{--ok:#18794e;--wn:#a35c00;--no:#c4320a}
@@ -113,7 +113,7 @@ html.mo-off .tick{animation:none}
 <a class="acct" href="../../signin/" data-acct aria-label="Sign in" title="Sign in">Sign in</a>
 <button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div></div></header>
-<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>BIM</span><span class="sep">/</span><span>Model to site coordinates</span></nav><span class="eyebrow">Calculator · BIM</span><h1 style="margin-bottom:6px">Model to site coordinates</h1><p class="mut" style="margin:0">Project zero on site, the angle to true north and a model point in; Easting, Northing and elevation out.</p><div class="tl" data-tool="coord"><noscript>This calculator needs JavaScript.</noscript></div><details class="tl-basis"><summary>Basis and limits <span class="mut small">· checked 13 Dec 2026</span></summary><ul class="tl-src"><li>Plane rotation: E = E0 + x cos θ + y sin θ, N = N0 − x sin θ + y cos θ, with θ measured clockwise from true north to project north, as drawn on a site plan.</li><li>Software and surveyors do not all use the same sign for the angle. Check the result against one surveyed control point before you set up shared coordinates.</li><li>Site to model is the inverse turn: x = ΔE cos θ − ΔN sin θ, y = ΔE sin θ + ΔN cos θ. Revit cannot draw elements more than about 32 km (20 miles) from its internal origin.</li></ul></details><p class="small">Learn the method: <a href="../../learn/calculations/11/11-7/">Card 11.7 Coordinates &amp; rotation</a> · <a href="../../learn/calculations/11/11-12/">Card 11.12 Units &amp; origin on import</a> · <a href="../../learn/calculations/16/16-1/">Card 16.1 Load estimation</a></p><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../tools/">Calculators</a><span class="sep">/</span><span>BIM</span><span class="sep">/</span><span>Model to site coordinates</span></nav><span class="eyebrow">Calculator · BIM</span><h1 style="margin-bottom:6px">Model to site coordinates</h1><p class="mut" style="margin:0">Project zero on site, the angle to true north and a model point in; Easting, Northing and elevation out.</p><div class="tl" data-tool="coord"><noscript>This calculator needs JavaScript.</noscript></div><details class="tl-basis"><summary>Basis and limits <span class="mut small">· checked 13 Dec 2026</span></summary><ul class="tl-src"><li>Plane rotation: E = E0 + x cos θ + y sin θ, N = N0 − x sin θ + y cos θ, with θ measured clockwise from true north to project north, as drawn on a site plan.</li><li>Software and surveyors do not all use the same sign for the angle. Check the result against one surveyed control point before you set up shared coordinates.</li><li>Site to model is the inverse turn: x = ΔE cos θ − ΔN sin θ, y = ΔE sin θ + ΔN cos θ. Revit cannot draw elements more than about 32 km (20 miles) from its internal origin.</li></ul></details><p class="small">Learn the method: <a href="../../learn/calculations/11/11-7/">Card 11.7 Coordinates &amp; rotation</a> · <a href="../../learn/calculations/11/11-12/">Card 11.12 Units &amp; origin on import</a> · <a href="../../learn/bimmodel/03/3-5/">Card 3.5 Shared coordinates and the survey point</a></p><p class="small mut">For learning and early sizing. Check every result against the current code and the project specification before it goes on a drawing.</p></main>
 <footer class="foot"><div class="wrap foot-in">
 <div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
 <nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../about/#mistakes">Report a mistake</a></nav>
@@ -127,7 +127,7 @@ html.mo-off .tick{animation:none}
 <li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Search everything</li>
 <li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
 <li><kbd>m</kbd></li><li>Mark this card as learned</li>
-<li><kbd>e</kbd> or <kbd>Ctrl P</kbd></li><li>Export this series or chapter as a PDF</li>
+
 <li><kbd>c</kbd></li><li>Copy the link to this page</li>
 <li><kbd>t</kbd></li><li>Light or dark</li>
 <li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
@@ -138,12 +138,12 @@ html.mo-off .tick{animation:none}
 <li><kbd>?</kbd></li><li>This list</li>
 </ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../../assets/js/site.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/motion.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/adjust.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/nav.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/calc.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/acct.js?v=d6b60cc2" defer></script>
-<script src="../../assets/js/tools.js?v=d6b60cc2" defer></script>
+<script src="../../assets/js/site.js?v=68520033" defer></script>
+<script src="../../assets/js/motion.js?v=68520033" defer></script>
+<script src="../../assets/js/adjust.js?v=68520033" defer></script>
+<script src="../../assets/js/nav.js?v=68520033" defer></script>
+<script src="../../assets/js/calc.js?v=68520033" defer></script>
+<script src="../../assets/js/acct.js?v=68520033" defer></script>
+<script src="../../assets/js/tools.js?v=68520033" defer></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
-/* bimdocs motion: written for this site. Transform and opacity only, off for reduced motion and on export pages. */
+/* bimdocs motion: written for this site. Transform and opacity only, off for reduced motion. */
 (function(){
 var d=document,H=d.documentElement;
-if(d.body.classList.contains('export'))return;
 var MOT='';try{MOT=localStorage.getItem('bd-motion')||''}catch(e){}
 var SYS=matchMedia('(prefers-reduced-motion: reduce)').matches,RM=MOT==='off'||(MOT!=='on'&&SYS);
 /* Motion on or off is set in the Aa settings menu; it overrides the system setting for this site. */

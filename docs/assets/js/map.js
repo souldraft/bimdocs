@@ -1,4 +1,4 @@
-/* bimdocs AEC map: pan, zoom, semantic zoom, search, journeys, role and stage lenses, layers, switches, share, A1 PDF.
+/* bimdocs AEC map: pan, zoom, semantic zoom, search, journeys, role and stage lenses, layers, switches, share.
    Written for this site. Transform and opacity only; every move 0.3 s or less; Motion off stops the glide. */
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -81,9 +81,14 @@ setTimeout(hint,6000);
 var DET=null,detP=null;
 function loadDetail(){if(detP)return detP;detP=fetch(ROOT+'map/detail.json?h='+(w.dataset.det||'')).then(function(r){return r.json()}).then(function(d){DET=d;paintDetail();return d}).catch(function(){});return detP}
 function depth(){try{return localStorage.getItem('bd-depth')||'full'}catch(e){return 'full'}}
-function paintDetail(){if(!DET)return;var full=depth()!=='plain';boxes.forEach(function(b){var d=DET[b.dataset.id];if(!d)return;var m=$('.md',b);
+function paintDetail(){if(!DET)return;var full=depth()!=='plain';boxes.forEach(function(b){var d=DET[b.dataset.id];if(!d)return;var m=$('.md',b),sd=stdTxt(b.dataset.id,d);
   m.innerHTML='';var t=document.createTextNode(full&&!w.classList.contains('std')?d[1]:d[0]);
-  if(w.classList.contains('std')&&d[2]){var em=document.createElement('em');em.textContent=d[2];m.appendChild(em);m.appendChild(document.createTextNode(' '))}m.appendChild(t)})}
+  if(w.classList.contains('std')&&sd){var em=document.createElement('em');em.textContent=sd;m.appendChild(em);m.appendChild(document.createTextNode(' '))}m.appendChild(t)})}
+/* ---- country view: each box shows the document that governs that step in one country (data/countries/<code>.json) */
+var CTY='',CT={},CTN={in:'India',uk:'the UK'};
+function ctyRow(id){var c=CTY&&CT[CTY];return c&&c.boxes[id]||null}
+function stdTxt(id,d){if(CTY){var e=ctyRow(id);return e?e[0]:''}return d&&d[2]||''}
+function loadCty(c){if(CT[c])return Promise.resolve(CT[c]);return fetch(ROOT+'data/countries/'+c+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CT[c]=j;return j})}
 /* ---- preview: hover with a mouse, tap on touch */
 var prev=$('#mprev'),cur=null,hoverT=0,lastPT='mouse';
 var ZN={};$$('.mzn').forEach(function(z){ZN[z.dataset.z]=z.textContent});
@@ -92,7 +97,9 @@ function showPrev(b){loadDetail().then(function(){if(!DET)return;cur=b;var d=DET
   prev.innerHTML='';var k=document.createElement('div');k.className='k';k.textContent=ZN[b.dataset.z]+' · Stage '+b.dataset.s+' · '+$('.mk',b).textContent.slice(1);
   var h=document.createElement('h2');h.textContent=$('b',b).textContent;var p=document.createElement('p');p.textContent=d[0];prev.appendChild(k);prev.appendChild(h);prev.appendChild(p);
   if(full){var p2=document.createElement('p');p2.className='mut';p2.textContent=d[1];prev.appendChild(p2)}
-  if(d[2]){var sd=document.createElement('div');sd.className='sd';sd.textContent='Standards: '+d[2];prev.appendChild(sd)}
+  if(CTY&&CT[CTY]){var ce=ctyRow(b.dataset.id),cs=document.createElement('div');cs.className='sd sdc';cs.textContent=(ce?'In '+CTN[CTY]+': '+ce[0]:'In '+CTN[CTY]+': no national document of its own for this step');
+    var ca=document.createElement('a');ca.href=ROOT+CT[CTY].page+(ce?(ce[1].charAt(0)==='#'?ce[1]:'#t-'+ce[1]):'#subjects');ca.textContent=ce?'How this works in '+CTN[CTY]:'The rules in '+CTN[CTY];cs.appendChild(document.createElement('br'));cs.appendChild(ca);prev.appendChild(cs)}
+  else if(d[2]){var sd=document.createElement('div');sd.className='sd';sd.textContent='Standards: '+d[2];prev.appendChild(sd)}
   var cl=(D.calc||{})[b.dataset.id];if(cl&&cl.length){var cd=document.createElement('div');cd.className='mpc';cd.appendChild(document.createTextNode('Calculator: '));cl.forEach(function(c,i){if(i)cd.appendChild(document.createTextNode(' · '));var ca=document.createElement('a');ca.href=ROOT+'tools/'+c[0]+'/';ca.textContent=c[1];cd.appendChild(ca)});prev.appendChild(cd)}
   var ro=document.createElement('div');ro.className='ro';ro.textContent='Who works on it: '+b.dataset.r.split(' ').map(function(x){return RN[x]}).filter(Boolean).join(', ');prev.appendChild(ro);
   var row=document.createElement('div');row.className='row';var a=document.createElement('a');a.className='btn sm';a.href=b.href;a.textContent='Open';row.appendChild(a);
@@ -135,7 +142,7 @@ function paintLens(){var on={},any=false,jn=lens.j&&D.journeys[lens.j];
   var JE={};if(jn){for(var i=1;i<jn.steps.length;i++){JE[jn.steps[i-1][0]+'>'+jn.steps[i][0]]=1}}
   edges.concat(labs).forEach(function(e){var a=e.dataset.a,b=e.dataset.b;e.classList.toggle('on',jn?!!JE[a+'>'+b]:!!(on[a]&&on[b]))});
   heads.forEach(function(h){h.classList.toggle('on',!lens.s.length||lens.s.indexOf(h.dataset.s)>-1)});
-  $$('.mpop').forEach(function(d){var s=$('summary',d).textContent;d.classList.toggle('act',(s==='Journeys'&&!!lens.j)||(s==='Role'&&lens.r.length>0)||(s==='Stage'&&lens.s.length>0))});
+  $$('.mpop').forEach(function(d){var s=$('summary',d).textContent;d.classList.toggle('act',(s==='Journeys'&&!!lens.j)||(s==='Role'&&lens.r.length>0)||(s==='Stage'&&lens.s.length>0)||(s==='Country'&&!!CTY))});
   saveView()}
 $$('[data-role]').forEach(function(c){c.addEventListener('click',function(){var r=c.dataset.role,i=lens.r.indexOf(r);if(i>-1)lens.r.splice(i,1);else lens.r.push(r);c.setAttribute('aria-pressed',i<0);if(lens.j)journey('');paintLens();if(r==='fm'&&i<0)setView('fm')})});
 $$('[data-stage]').forEach(function(c){c.addEventListener('click',function(){var s=c.dataset.stage,i=lens.s.indexOf(s);if(i>-1)lens.s.splice(i,1);else lens.s.push(s);c.setAttribute('aria-pressed',i<0);if(lens.j)journey('');slideLab();paintLens()})});
@@ -158,6 +165,18 @@ function step(i){var st=D.journeys[lens.j].steps;js=Math.max(0,Math.min(st.lengt
 $$('[data-journey]').forEach(function(b){b.addEventListener('click',function(){journey(b.dataset.journey)})});
 $$('[data-jstep]').forEach(function(b){b.addEventListener('click',function(){step(js+(+b.dataset.jstep))})});
 var jc=$('[data-jclose]');jc&&jc.addEventListener('click',function(){journey('')});
+var cn=$('#mctyn'),stdBefore=null;
+function setCty(c,quiet){c=c==='in'||c==='uk'?c:'';$$('[data-cty]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.cty===c)});
+  if(!c){CTY='';delete w.dataset.cty;boxes.forEach(function(b){b.classList.remove('cty')});
+    var sc=$('[data-layer="std"]');if(sc&&stdBefore!==null){sc.checked=stdBefore;layer('std',stdBefore)}stdBefore=null;if(cn)cn.textContent='';paintDetail();if(cur)showPrev(cur);paintLens();return}
+  loadCty(c).then(function(j){CTY=c;w.dataset.cty=c;var n=0;
+    boxes.forEach(function(b){var on=!!j.boxes[b.dataset.id];b.classList.toggle('cty',on);if(on)n++;var k=$('.mcty',b);if(!k){k=document.createElement('span');k.className='mcty';k.setAttribute('aria-hidden','true');b.appendChild(k)}k.textContent=c.toUpperCase()});
+    var sc=$('[data-layer="std"]');if(sc){if(stdBefore===null)stdBefore=sc.checked;sc.checked=true;layer('std',true)}
+    if(cn)cn.textContent=j.name+': '+n+' boxes name a document of their own. '+j.about;
+    loadDetail().then(paintDetail);if(cur)showPrev(cur);paintLens();
+    if(!quiet)toast(j.name+' view: each box shows the rule for that step')},
+  function(){toast('The country view could not load. Check your connection and try again.')})}
+$$('[data-cty]').forEach(function(x){x.addEventListener('click',function(){setCty(x.dataset.cty)})});
 /* ---- layers */
 function layer(n,v){if(n==='std'){w.classList.toggle('std',v);if(v)loadDetail().then(paintDetail);else paintDetail()}else if(n==='ticks'){w.classList.toggle('ticks',v);if(v)ticks()}else if(n==='keys')w.classList.toggle('nokeys',!v);else if(n==='calc')w.classList.toggle('nocalc',!v);else if(n==='trail')trail(v);else if(n==='flow')w.classList.toggle('noflow',!v)}
 $$('[data-layer]').forEach(function(c){c.addEventListener('change',function(){layer(c.dataset.layer,c.checked);saveView()});layer(c.dataset.layer,c.checked)});
@@ -215,12 +234,13 @@ if(mbox){var md=0;function mpos(e){var r=mbox.getBoundingClientRect(),v=size();v
 var _pl=paintLens;paintLens=function(){_pl();mdirty=1;mini()};
 /* ---- share a view, and restore it */
 function viewStr(){var v=size(),cx=(v.w/2-S.x)/S.k,cy=(v.h/2-S.y)/S.k,p=['v='+Math.round(cx)+','+Math.round(cy)+','+S.k.toFixed(2)];if(view==='fm')p.push('l=fm');
-  if(lens.j)p.push('j='+lens.j);if(lens.r.length)p.push('r='+lens.r.join('.'));if(lens.s.length)p.push('s='+lens.s.join('.'));if(lens.j)p.push('st='+js);return p.join('&')}
+  if(lens.j)p.push('j='+lens.j);if(lens.r.length)p.push('r='+lens.r.join('.'));if(lens.s.length)p.push('s='+lens.s.join('.'));if(lens.j)p.push('st='+js);if(CTY)p.push('c='+CTY);return p.join('&')}
 function saveView(){try{history.replaceState(null,'','#'+viewStr())}catch(e){}}
 var sh=$('[data-share]');sh&&sh.addEventListener('click',function(){var u=location.href.split('#')[0]+'#'+viewStr();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link to this view copied')},function(){prompt('Copy this link',u)})});
 function toast(t){var el=$('.toast')||document.createElement('div');el.className='toast on';el.setAttribute('role','status');el.textContent=t;if(el.parentNode!==shell)shell.appendChild(el);el.style.zIndex='25';clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
 function restore(){var h=location.hash.slice(1),o={};h.split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
   if(o.l==='fm'||(o.r&&o.r.split('.').indexOf('fm')>-1))setView('fm');
+  if(o.c==='in'||o.c==='uk')setCty(o.c,1);
   if(o.r){lens.r=o.r.split('.');lens.r.forEach(function(r){var c=$('[data-role="'+r+'"]');c&&c.setAttribute('aria-pressed','true')})}
   if(o.s){lens.s=o.s.split('.');lens.s.forEach(function(s){var c=$('[data-stage="'+s+'"]');c&&c.setAttribute('aria-pressed','true')});slideLab()}
   paintLens();
@@ -228,11 +248,6 @@ function restore(){var h=location.hash.slice(1),o={};h.split('&').forEach(functi
   if(o.f){var b=byId[o.f]||$('.mb[data-ids~="'+o.f.replace(/"/g,'')+'"]',w);if(b){if(!inView(b))setView(isFm(b)?'fm':'d',1);flyTo(b,1,false);setTimeout(function(){showPrev(b)},300);return true}}
   if(o.v){var a=o.v.split(',').map(Number);if(a.length===3&&a.every(isFinite)){var v=size();S.k=clampK(a[2]);S.x=v.w/2-a[0]*S.k;S.y=v.h/2-a[1]*S.k;apply();return true}}
   return false}
-/* ---- A1 PDF: the whole map on one sheet */
-function prep(){var v=Math.min(3080/D.W,2140/D.H);w.style.setProperty('--ps',v.toFixed(3));vp.style.height=D.H*v+'px';boxes.forEach(function(b){b.classList.remove('cull')})}
-function unprep(){vp.style.height='';cull()}
-addEventListener('beforeprint',prep);addEventListener('afterprint',unprep);
-var a1=$('[data-a1]');a1&&a1.addEventListener('click',function(){loadDetail().then(function(){toast('In the print window, choose Save as PDF and paper size A1');setTimeout(function(){prep();print()},400)})});
 var lb=$('[data-list]'),ml=$('#mlist');lb&&ml&&lb.addEventListener('click',function(){ml.showModal?ml.showModal():ml.setAttribute('open','')});
 ml&&ml.addEventListener('click',function(e){if(e.target===ml||e.target.closest('[data-close]'))ml.close()});
 /* ---- top bar: close goes back where you came from, or home */

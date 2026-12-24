@@ -1,11 +1,10 @@
 /* bimdocs navigation, written for this site:
-   contents drawer that pushes the page down, phone bar, reading pill, clause rail, shrinking breadcrumb,
+   contents drawer that pushes the page down, phone bar, reading pill, shrinking breadcrumb,
    next-chapter card, flip cards for Check yourself, focus mode, quick text size, and early loading of the next page.
    Every movement is transform or opacity, 0.3 s or less, and none of it moves when motion is off. */
 (function(){
 var d=document,H=d.documentElement,B=d.body,ROOT=H.dataset.root||'';
-if(B.classList.contains('export')||/\/print\//.test(location.pathname))return;
-var BOARD=B.classList.contains('board');
+var BOARD=B.classList.contains('board'),placeP=null;
 function $(s,e){return (e||d).querySelector(s)}
 function $$(s,e){return [].slice.call((e||d).querySelectorAll(s))}
 function el(t,c,h){var x=d.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;return x}
@@ -109,8 +108,10 @@ bb.addEventListener('click',function(e){var b=e.target.closest('[data-bb]');if(!
   if(b.dataset.bb==='drawer')toggleD('contents');else{var s=$('[data-search]'),bq=$('#q');closeD(true);if(s)s.click();else if(BOARD&&bq){if(window.bdListLeave)window.bdListLeave();bq.focus()}else location.href=ROOT+'search/'}});
 
 /* ---------- reading pages ---------- */
-var art=$('article.art');
-var secs=art?$$('section[id]',art).filter(function(s){return $(':scope > h2',s)&&s.id!=='refs'&&s.id!=='learn'}):[];
+var art=$('article.art'),LAB=false;
+/* openBIM lessons are long reading pages without the article frame: on phones they get the Sections bar and nothing else */
+if(!art){var lm=$('main.lab:not(.lab-ix)');if(lm&&$$('section[id] > h2',lm).length>2){art=lm;LAB=true;H.classList.add('lab-read')}}
+var secs=art?$$('section[id]',art).filter(function(s){return $(':scope > h2',s)&&s.id!=='refs'&&s.id!=='references'&&s.id!=='learn'}):[];
 var curSec=-1;
 function secName(s,num){var h=$(':scope > h2',s),n=$('.no',h),t=h.textContent.replace(n?n.textContent:'','').trim();return num?[n?n.textContent.trim():'',t]:t}
 function pct(){if(!art)return 0;var r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;return h>0?Math.min(1,Math.max(0,-r.top/h)):1}
@@ -122,7 +123,7 @@ function readS(){try{return JSON.parse(get('bd-read')||'{}')||{}}catch(e){return
 function size(step){var S=readS(),i=FS.indexOf(S.fs||'m');i=Math.max(0,Math.min(FS.length-1,i+step));S.fs=FS[i];put('bd-read',JSON.stringify(S));H.dataset.fs=S.fs;
   toast(['Small text','Normal text','Large text','Extra large text'][i]+'.');paintPill()}
 function focusMode(on){if(on===undefined)on=!H.classList.contains('focus');H.classList.toggle('focus',on);put('bd-focus',on?'1':'0');
-  toast(on?'Focus mode. Menus are hidden. Press F or Esc to leave.':'Menus are back.');paintPill()}
+  toast(on?'Focus mode. Menus are hidden. Press F or Esc to leave.':'Menus are back.');paintPill();if(placeP)placeP()}
 function depth(){if(!depthBtns.length)return;var v=H.dataset.depth==='plain'?'full':'plain',b=depthBtns.filter(function(x){return x.dataset.depth===v})[0];b&&b.click();paintPill()}
 
 if(art){
@@ -136,24 +137,21 @@ if(art){
     '<button type="button" class="rp-f" data-rp="focus" aria-pressed="false">Focus</button></div></div>'+
     '<button type="button" class="rp-b" aria-expanded="false" aria-controls="rp-panel"><span class="rp-l">'+esc(label)+'</span><span class="rp-dot" aria-hidden="true">·</span><span class="rp-p">0%</span><span class="rp-c">'+svg('up')+'</span></button>';
   pw.appendChild(pill);B.appendChild(pw);
-  var rpb=$('.rp-b',pill),rpp=$('.rp-panel',pill),rpPct=$('.rp-p',pill);
-  var paintPill=function(){$$('[data-rp=plain],[data-rp=full]',pill).forEach(function(b){b.setAttribute('aria-pressed',(H.dataset.depth||'full')===b.dataset.rp?'true':'false')});
-    $('[data-rp=focus]',pill).setAttribute('aria-pressed',H.classList.contains('focus')?'true':'false');
-    var S=readS(),i=FS.indexOf(S.fs||'m');$('[data-rp="a-"]',pill).disabled=i<=0;$('[data-rp="a+"]',pill).disabled=i>=FS.length-1;
-    $$('.rp-toc a',pill).forEach(function(a,i){a.toggleAttribute('aria-current',i===curSec)})};
-  var openP=function(o){rpp.hidden=!o;rpb.setAttribute('aria-expanded',o?'true':'false');pill.classList.toggle('open',o);if(o){paintPill();var c=$('.rp-toc [aria-current]',pill);c&&c.scrollIntoView({block:'nearest'})}};
+  var rpb=$('.rp-b',pill),rpp=$('.rp-panel',pill),rpPct=$('.rp-p',pill),sbar=null,sbB=null,sbOn=false,sbLast=-2;
+  var paintPill=function(){$$('[data-rp=plain],[data-rp=full]',rpp).forEach(function(b){b.setAttribute('aria-pressed',(H.dataset.depth||'full')===b.dataset.rp?'true':'false')});
+    var fb=$('[data-rp=focus]',rpp);if(fb)fb.setAttribute('aria-pressed',H.classList.contains('focus')?'true':'false');
+    var S=readS(),i=FS.indexOf(S.fs||'m');$('[data-rp="a-"]',rpp).disabled=i<=0;$('[data-rp="a+"]',rpp).disabled=i>=FS.length-1;
+    $$('.rp-toc a',rpp).forEach(function(a,i){a.toggleAttribute('aria-current',i===curSec);a.classList.toggle('past',i<curSec)})};
+  var openP=function(o){rpp.hidden=!o;rpb.setAttribute('aria-expanded',o?'true':'false');pill.classList.toggle('open',o);if(sbB){sbB.setAttribute('aria-expanded',o?'true':'false');sbar.classList.toggle('open',o)}if(o){paintPill();var c=$('.rp-toc [aria-current]',rpp);c&&c.scrollIntoView({block:'nearest'})}};
   rpb.addEventListener('click',function(){openP(rpp.hidden)});
-  pill.addEventListener('click',function(e){var a=e.target.closest('.rp-toc a');if(a){e.preventDefault();openP(false);jump(secs[+a.dataset.i]);return}
+  rpp.addEventListener('click',function(e){var a=e.target.closest('.rp-toc a');if(a){e.preventDefault();openP(false);jump(secs[+a.dataset.i]);return}
     var b=e.target.closest('[data-rp]');if(!b)return;var k=b.dataset.rp;
     if(k==='a-')size(-1);else if(k==='a+')size(1);else if(k==='focus')focusMode();else if(H.dataset.depth!==k&&(k!=='full'||H.dataset.depth==='plain'))depth()});
-  d.addEventListener('pointerdown',function(e){if(!rpp.hidden&&!pill.contains(e.target))openP(false)});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rpp.hidden){openP(false);rpb.focus()}});
+  d.addEventListener('pointerdown',function(e){if(!rpp.hidden&&!pill.contains(e.target)&&!(sbar&&sbar.contains(e.target)))openP(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rpp.hidden){openP(false);(sbOn?sbB:rpb).focus()}});
 
-  /* clause rail: one tick per section on the left edge; the current one grows longer */
+  /* no clause rail: its unlabelled ticks on the page edge repeated the section list that the side panel and the reading pill already show */
   var rail=null;
-  if(secs.length>1){rail=el('nav','rail');rail.setAttribute('aria-label','Sections');
-    rail.innerHTML=secs.map(function(s,i){var n=secName(s,1);return '<a href="#'+s.id+'" data-i="'+i+'" aria-label="'+esc((n[0]?n[0]+' ':'')+n[1])+'"><i></i><span>'+esc((n[0]?n[0]+' ':'')+n[1])+'</span></a>'}).join('');
-    B.appendChild(rail);rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();jump(secs[+a.dataset.i])})}
   /* card pages number the sections you can see, so Plain mode reads 01, 02, 03 with no gaps where Technical sections are hidden */
   var cardP=B.classList.contains('card-page')||/\/delivery\/./.test(location.pathname);
   function renum(){if(!cardP)return;var k=0;$$('section[id]',art).forEach(function(s){var i=secs.indexOf(s);var n=$(':scope > h2 .no',s);if(!n||getComputedStyle(s).display==='none')return;k++;var t=(k<10?'0':'')+k,nm=secName(s,1)[1];n.textContent=t;
@@ -161,17 +159,30 @@ if(art){
     var ta=$('.rp-toc a[data-i="'+i+'"] .no',pill);if(ta)ta.textContent=t})}
   /* in-page contents lists drop the links to sections that Plain mode hides */
   function syncToc(){$$('.side a[href^="#"],.oncard a').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;(a.closest('li')||a).hidden=getComputedStyle(t).display==='none'})}
-  renum();syncToc();try{new MutationObserver(function(){renum();syncToc()}).observe(H,{attributes:true,attributeFilter:['data-depth']})}catch(e){}
+  renum();syncToc();try{new MutationObserver(function(){renum();syncToc();if(placeP){placeP();sbLast=-2}}).observe(H,{attributes:true,attributeFilter:['data-depth']})}catch(e){}
   /* section strip: the same rail for phones and tablets, a thin bar under the header with one segment per section that fills as you read.
      A tap opens the section list. */
   var strip=null,segs=[];
   if(secs.length>1&&top){strip=el('button','srail');strip.type='button';strip.setAttribute('aria-label','Sections on this page: open the list');strip.setAttribute('aria-controls','rp-panel');
     strip.innerHTML=secs.map(function(s){return '<span data-h="'+esc(s.id)+'"><i></i></span>'}).join('');
-    top.appendChild(strip);segs=$$('i',strip);H.classList.add('has-srail');strip.addEventListener('click',function(){openP(true);var c=$('.rp-toc [aria-current]',pill)||$('.rp-toc a',pill);c&&c.focus({preventScroll:true})})}
+    top.appendChild(strip);segs=$$('i',strip);H.classList.add('has-srail');strip.addEventListener('click',function(){openP(true);var c=$('.rp-toc [aria-current]',rpp)||$('.rp-toc a',rpp);c&&c.focus({preventScroll:true})})}
+
+  /* Sections bar (phones, long pages): a labelled bar that stays under the header. It names the section you are in, counts it
+     (3 of 9), shows how far through the page you are, and opens the section list, with the reading switches under it.
+     On phones it takes the place of the unlabelled strip and the floating pill; tablets and laptops keep those. */
+  var PH=matchMedia('(max-width:760px)');
+  if(secs.length>2&&top){sbar=el('div','sbar');
+    sbar.innerHTML='<button type="button" class="sb-b" aria-expanded="false" aria-controls="rp-panel"><span class="sb-k">'+svg('list')+'<span>Sections</span></span><span class="sb-t"><span class="sb-n"></span><span class="sb-x"></span></span><span class="sb-c"></span><span class="sb-v">'+svg('up')+'</span><span class="sb-p" aria-hidden="true"><i></i></span></button>';
+    top.appendChild(sbar);sbB=$('.sb-b',sbar);sbB.addEventListener('click',function(){openP(rpp.hidden);if(!rpp.hidden){var c=$('.rp-toc [aria-current]',rpp)||$('.rp-toc a',rpp);c&&c.focus({preventScroll:true})}})}
+  /* long means more than two and a half screens of reading; short pages keep the floating pill */
+  placeP=function(){var on=!!sbar&&PH.matches&&!H.classList.contains('focus')&&art.offsetHeight>innerHeight*2.5;
+    if(on===sbOn&&rpp.parentNode===(on?sbar:pill))return;if(!rpp.hidden)openP(false);sbOn=on;H.classList.toggle('has-sbar',on);
+    if(on)sbar.appendChild(rpp);else pill.insertBefore(rpp,rpb);sbLast=-2};
+  placeP();if(PH.addEventListener)PH.addEventListener('change',placeP);addEventListener('load',placeP);
 
 
   /* next chapter card: peeks up from the bottom near the end of the page */
-  var nxa=$('.pnav a[rel=next]',art),nxc=null,nxGone=false,pnavIn=false;
+  var nxa=LAB?null:$('.pnav a[rel=next]',art),nxc=null,nxGone=false,pnavIn=false;
   if(nxa){var sm=$('small',nxa),k=sm?sm.textContent.replace(/[→←]/g,'').trim():'Next',t=nxa.textContent.replace(sm?sm.textContent:'','').trim();
     nxc=el('div','nxc');nxc.innerHTML='<a href="'+esc(nxa.getAttribute('href'))+'" rel="next"><small>Next · '+esc(k)+'</small><b>'+esc(t)+'</b><span class="nx-go">'+svg('arrow')+'</span></a><button type="button" class="nx-x" aria-label="Hide the next chapter card">'+svg('x')+'</button>';
     B.appendChild(nxc);$('.nx-x',nxc).addEventListener('click',function(){nxGone=true;nxc.classList.remove('on')});
@@ -179,14 +190,19 @@ if(art){
 
   var tk=0,tick=function(){tk=0;var p=pct();rpPct.textContent=Math.round(p*100)+'%';pw.classList.toggle('on',scrollY>220);
     if(strip){strip.classList.toggle('on',scrollY>220);var ry=innerHeight*.32;secs.forEach(function(s,i){var r=s.getBoundingClientRect(),f=r.height>0?Math.min(1,Math.max(0,(ry-r.top)/r.height)):0;segs[i].style.transform='scaleX('+f.toFixed(3)+')'})}
+    if(sbOn){sbar.classList.toggle('on',scrollY>220);$('.sb-p i',sbar).style.transform='scaleX('+p.toFixed(3)+')';
+      var k=Math.max(0,which());if(k!==sbLast){sbLast=k;var vis=secs.filter(function(s){return s.offsetParent!==null}),cs=secs[k],at=Math.max(0,vis.indexOf(cs)),nm=secName(cs,1);
+        $('.sb-n',sbar).textContent=nm[0];$('.sb-x',sbar).textContent=nm[1];$('.sb-c',sbar).textContent=(at+1)+' of '+vis.length;
+        sbB.setAttribute('aria-label','Sections: '+nm[1]+', '+(at+1)+' of '+vis.length+'. Open the list')}}
     var c=which();if(c!==curSec){curSec=c;rail&&$$('a',rail).forEach(function(a,i){a.classList.toggle('on',i===c)});strip&&$$('span',strip).forEach(function(a,i){a.classList.toggle('on',i===c)});if(!rpp.hidden)paintPill()}
     if(nxc){var show=!nxGone&&!pnavIn&&p>.82;nxc.classList.toggle('on',show);H.classList.toggle('nx-on',show)}};
-  addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();paintPill();
+  addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',function(){placeP();tick()});tick();paintPill();
   depthBtns.forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){paintPill();tick()},0)})});
 
   /* the focus switch: a way back when the menus are hidden */
   var fx=el('button','fexit',svg('x')+'<span>Leave focus</span>');fx.type='button';B.appendChild(fx);fx.addEventListener('click',function(){focusMode(false)});
-  d.addEventListener('keydown',function(e){
+  if(LAB){var rf=$('[data-rp=focus]',rpp);rf.parentNode.removeChild(rf)}
+  if(!LAB)d.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&H.classList.contains('focus')&&!$('.modal.on')&&(!drw||drw.hidden)&&rpp.hidden){focusMode(false);return}
     if(editable(e.target)||e.ctrlKey||e.metaKey||e.altKey||$('.modal.on'))return;
     if(e.key==='f'){e.preventDefault();focusMode()}else if(e.key==='-'){size(-1)}else if(e.key==='='||e.key==='+'){size(1)}else if(e.key==='p'&&depthBtns.length){depth()}});
@@ -211,7 +227,7 @@ d.addEventListener('click',function(e){
 if(H.classList.contains('pd')){
   addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');
     if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||still())return;
-    if((a.target&&a.target!=='_self')||a.hasAttribute('download')||a.hasAttribute('data-export')||/\/print\//.test(a.pathname))return;
+    if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
     if(a.origin!==location.origin||(a.pathname===location.pathname&&a.search===location.search)||!/^https?:$/.test(a.protocol))return;
     e.preventDefault();H.classList.add('pd-out');var go=a.href;setTimeout(function(){location.href=go},130)});
   addEventListener('pageshow',function(){H.classList.remove('pd-out')})}
@@ -220,7 +236,7 @@ if(H.classList.contains('pd')){
 var save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
 if(!save){var nx=$('a[rel=next]');
   if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sr=el('script');sr.type='speculationrules';
-    sr.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:'a[rel=next], a[rel=prev]'},eagerness:'eager'},{source:'document',where:{and:[{href_matches:'/*'},{not:{selector_matches:'[target=_blank], [data-export], [href*="/print/"]'}}]},eagerness:'moderate'}]});
+    sr.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:'a[rel=next], a[rel=prev]'},eagerness:'eager'},{source:'document',where:{and:[{href_matches:'/*'},{not:{selector_matches:'[target=_blank]'}}]},eagerness:'moderate'}]});
     d.head.appendChild(sr)}
   else if(nx){var pl=el('link');pl.rel='prefetch';pl.href=nx.href;d.head.appendChild(pl)}}
 })();

@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Check the pages in docs/ against the bimdocs content rules.
+
+  python3 scripts/validate-content                 all checks, one line per problem
+  python3 scripts/validate-content --summary       counts only
+  python3 scripts/validate-content --only cards    one group: cards, check, ids, links, refs, countries, index
+  python3 scripts/validate-content --external      also ask each outside reference link whether it still answers (slow, needs network)
+
+Exit code 0 when nothing is wrong, 1 when any ERROR is found. WARN lines are worth fixing but do not fail.
+
+What it checks
+  cards  every card has the layered sections in order: Simple terms, Technical layer, (The formula),
+         Worked example, (Try it yourself), Common mistakes, Check yourself, (Check before you use it),
+         (Codes), References; a title, a summary line and a valid "Last checked" date.
+  check  every CHECK badge is written exactly <span class="chk">Check</span>; a "Check before you use it"
+         section holds at least one badge; no stray "CHECK" text outside a badge.
+  ids    no two cards share an ID; no page repeats an element id; no two glossary terms share an id.
+  links  every link inside the site points to a page or file that exists, and every #anchor to an id on it.
+  refs   every reference on a card is a clickable https link to its source.
+  countries  every map overlay in docs/data/countries/ names real map boxes and real rows on its country page;
+         every country in the hub's side-by-side table has a page with the same subject rows; and every
+         reference on the country standards pages is a clickable https link.
+  index  data/knowledge-index.json and data/check-queue.json match the pages (rebuild with scripts/build-index),
+         and every formula card's Related calculators box is current (rewrite with scripts/link-calculators).
+Standard library only.
+"""
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _bimdocs as B  # noqa: E402
+
+problems = []  # (level, group, where, message)
+
+
+def report(level, group, where, msg):
+    problems.append((level, group, where, msg))
+
+
+# ---------- cards: the layered format ----------
+def check_cards(pages):
+    for p in B.card_pages():
+        page = pages.get(p) or B.read(p)
+        c = B.card_info(p, page)
+        where = B.rel(p)
+        if not c:
+            report('ERROR', 'cards', where, 'card page has no <article class="art" data-card="..."> (the card ID)')
+            continue
+        secs = c['sections']
+        missing = [s for s in B.CARD_REQUIRED if s not in secs]
+        if missing:
+            report('ERROR', 'cards', where, 'missing section(s): ' + ', '.join('%s (#%s)' % (B.SECTION_NAMES[s], s) for s in missing))
+        unknown = [s for s in secs if s not in B.CARD_ORDER]
+        if unknown:
+            report('WARN', 'cards', where, 'section(s) outside the card format: ' + ', '.join('#' + s for s in unknown))
+        known = [s for s in secs if s in B.CARD_ORDER]
+        if known != sorted(known, key=B.CARD_ORDER.index):
+            report('ERROR', 'cards', where, 'sections out of order: ' + ' > '.join(known) + ' (expected order: ' + ' > '.join(B.CARD_ORDER) + ')')
+        if len(set(secs)) != len(secs):
+            report('ERROR', 'cards', where, 'a section appears twice: ' + ', '.join(sorted({s for s in secs if secs.count(s) > 1})))
+        if not c['title']:
+            report('ERROR', 'cards', where, 'no <h1> title')
+        if not c['summary']:
+            report('WARN', 'cards', where, 'no summary line (<p class="lede">)')
+        if not c['last_checked']:
+            report('ERROR', 'cards', where, 'no "Last checked <d Mon yyyy>" date in the References line')
+        elif not B.valid_date(c['last_checked']):
+            report('ERROR', 'cards', where, 'Last checked date is not a real date: ' + c['last_checked'])
+        if 'formula' in secs and not re.search(r'<table class="symt"', page):
+            report('WARN', 'cards', where, 'has a formula but no symbol table (each symbol, its meaning and its unit)')
+
+
+# ---------- CHECK badges ----------
+def check_badges(pages):
+    for p, page in pages.items():
+        main = B.main_part(page)
+        where = B.rel(p)
+        for m in re.finditer(r'<(\w+)([^>]*\bclass="(?:[^"]*\s)?chk(?:\s[^"]*)?"[^>]*)>(.*?)</\1>', main, re.S):
+            tag = m.group(0)
+            if tag != B.CHECK_BADGE:
+                report('ERROR', 'check', where, 'CHECK badge not written as <span class="chk">Check</span>: ' + tag[:90])
+        sec = re.search(r'<section id="check">.*?</section>', main, re.S)
+        if sec and '<article class="art' in main and B.CHECK_BADGE not in sec.group(0):
+            report('ERROR', 'check', where, '"Check before you use it" section has no CHECK badge')
+        bare = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', main, flags=re.S)
+        for m in re.finditer(r'\[CHECK\]|\(CHECK\)|\bCHECK:', bare):
+            report('ERROR', 'check', where, 'stray "%s" in the text: use the badge instead' % m.group(0))
+
+
+# ---------- duplicate IDs ----------
+def check_ids(pages):
+    owners = defaultdict(list)
+    for p in B.card_pages():
+        page = pages.get(p) or B.read(p)
+        m = re.search(r'<article class="art[^"]*" data-card="([^"]+)"', page)
+        if m:
+            owners[m.group(1)].append(B.rel(p))
+    for cid, where in sorted(owners.items()):
+        if len(where) > 1:
+            report('ERROR', 'ids', where[0], 'card ID %s is used by %d pages: %s' % (cid, len(where), ', '.join(where)))
+    for p, page in pages.items():
+        # ids inside drawings (repeated thumbnails reuse their clip paths) are a softer problem than ids in the page itself
+        for level, part, what in (('ERROR', re.sub(r'<svg\b.*?</svg>', '', page, flags=re.S), 'element id'),
+                                  ('WARN', ''.join(re.findall(r'<svg\b.*?</svg>', page, re.S)), 'id inside a drawing (svg)')):
+            ids = re.findall(r'\sid="([^"]+)"', part)
+            seen, dup = set(), set()
+            for i in ids:
+                (dup if i in seen else seen).add(i)
+            if dup:
+                report(level, 'ids', B.rel(p), what + ' used more than once on the page: ' + ', '.join(sorted(dup)[:8]) + (' ...' if len(dup) > 8 else ''))
+
+
+# ---------- links inside the site ----------
+def check_links(pages):
+    ids_cache = {}
+
+    def ids_of(path):
+        if path not in ids_cache:
+            page = pages.get(path)
+            if page is None:
+                try:
+                    page = B.read(path)
+                except (OSError, UnicodeDecodeError):
+                    page = ''
+            ids_cache[path] = set(re.findall(r'\sid="([^"]+)"', page)) | set(re.findall(r'\sname="([^"]+)"', page))
+        return ids_cache[path]
+
+    for p, page in pages.items():
+        where = B.rel(p)
+        scan = re.sub(r'<script.*?</script>', '', page, flags=re.S)
+        bad = set()
+        for tag, attr, href in re.findall(r'(<[a-z][^>]*?\s(href|src)="([^"]*)"[^>]*>)', scan):
+            if not href or re.match(r'^(https?:|mailto:|tel:|data:|javascript:|//)', href):
+                continue
+            # a fragment like #f=run:1 or #l=fm is page state read by the page's script, not an element id;
+            # a link with data-tab or data-d is a filter button that the page's script handles
+            scripted = '=' in href.partition('#')[2] or re.search(r'\sdata-(tab|d)="', tag)
+            target, _, frag = href.partition('#')
+            target = target.split('?')[0]
+            if target:
+                if target.startswith('/'):
+                    dest = os.path.join(B.DOCS, target.lstrip('/'))
+                else:
+                    dest = os.path.normpath(os.path.join(os.path.dirname(p), target))
+                if os.path.isdir(dest):
+                    dest = os.path.join(dest, 'index.html')
+                if not os.path.exists(dest):
+                    bad.add('%s="%s" (no such page or file)' % (attr, href))
+                    continue
+            else:
+                dest = p
+            if frag and not scripted and dest.endswith('.html') and frag not in ids_of(dest) and frag != 'main':
+                bad.add('%s="%s" (no #%s on that page)' % (attr, href, frag))
+        for b in sorted(bad):
+            report('ERROR', 'links', where, 'broken link ' + b)
+
+
+# ---------- references ----------
+def check_refs(pages, external):
+    outside = defaultdict(set)
+    for p in B.card_pages():
+        page = pages.get(p) or B.read(p)
+        where = B.rel(p)
+        sec = re.search(r'<section id="refs">.*?</section>', page, re.S)
+        if not sec:
+            continue
+        items = re.findall(r'<li>(.*?)</li>', sec.group(0), re.S)
+        if not items:
+            report('ERROR', 'refs', where, 'References section lists no sources')
+        for it in items:
+            links = re.findall(r'<a href="([^"]+)"', it)
+            name = B.text(it)[:70]
+            if not links:
+                report('ERROR', 'refs', where, 'reference without a link to its source: ' + name)
+                continue
+            for u in links:
+                if u.startswith('http://'):
+                    report('WARN', 'refs', where, 'reference link is http, not https: ' + u)
+                if u.startswith('http'):
+                    outside[u].add(where)
+    if external:
+        for u, where in sorted(outside.items()):
+            try:
+                req = urllib.request.Request(u, method='HEAD', headers={'User-Agent': 'bimdocs-link-check'})
+                urllib.request.urlopen(req, timeout=15)
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 405, 429):  # many publishers refuse HEAD or robots; not a dead link
+                    continue
+                report('WARN', 'refs', sorted(where)[0], 'reference link answers %d: %s (used on %d page(s))' % (e.code, u, len(where)))
+            except Exception as e:  # noqa: BLE001
+                report('WARN', 'refs', sorted(where)[0], 'reference link did not answer (%s): %s' % (type(e).__name__, u))
+
+
+# ---------- country standards: the map overlays and the references on the country pages ----------
+def check_countries(pages):
+    import json
+    cdir = os.path.join(B.DOCS, 'data', 'countries')
+    mp = os.path.join(B.DOCS, 'map', 'index.html')
+    box_ids = set(re.findall(r'<a class="mb[^"]*" id="n-[^"]+" [^>]*?data-id="([^"]+)"', pages.get(mp) or B.read(mp)))
+    if os.path.isdir(cdir):
+        for f in sorted(os.listdir(cdir)):
+            if not f.endswith('.json'):
+                continue
+            where = B.rel(os.path.join(cdir, f))
+            try:
+                data = json.load(open(os.path.join(cdir, f), encoding='utf-8'))
+            except ValueError as e:
+                report('ERROR', 'countries', where, 'not valid JSON: %s' % e)
+                continue
+            page = os.path.join(B.DOCS, data.get('page', ''), 'index.html')
+            if not os.path.isfile(page):
+                report('ERROR', 'countries', where, 'country page %s does not exist' % data.get('page'))
+                continue
+            ids = set(re.findall(r'\sid="([^"]+)"', pages.get(page) or B.read(page)))
+            for bid, row in sorted(data.get('boxes', {}).items()):
+                if bid not in box_ids:
+                    report('ERROR', 'countries', where, 'box %s is not on the map' % bid)
+                if not (isinstance(row, list) and len(row) == 2 and row[0]):
+                    report('ERROR', 'countries', where, 'box %s: expected [text, topic]' % bid)
+                    continue
+                anchor = row[1][1:] if row[1].startswith('#') else 't-' + row[1]
+                if anchor not in ids:
+                    report('ERROR', 'countries', where, 'box %s points to #%s, which is not on %s' % (bid, anchor, data['page']))
+    # the hub compares every country subject by subject: each country page must carry the same rows
+    hub = os.path.join(B.DOCS, 'standards', 'index.html')
+    if os.path.isfile(hub):
+        hs = pages.get(hub) or B.read(hub)
+        subjects = re.findall(r'<tr id="c-([a-z0-9-]+)">', hs)
+        countries = sorted(set(re.findall(r'href="(?:\.\./)*standards/([a-z]+)/#t-', hs)))
+        if not subjects:
+            report('ERROR', 'countries', B.rel(hub), 'the side-by-side table has no subject rows')
+        for c in countries:
+            cp = os.path.join(B.DOCS, 'standards', c, 'index.html')
+            if not os.path.isfile(cp):
+                report('ERROR', 'countries', B.rel(hub), 'links to standards/%s/, which does not exist' % c)
+                continue
+            rows = re.findall(r'<tr id="t-([a-z0-9-]+)">', pages.get(cp) or B.read(cp))
+            if rows != subjects:
+                missing = [k for k in subjects if k not in rows]
+                extra = [k for k in rows if k not in subjects]
+                report('ERROR', 'countries', B.rel(cp), 'subject rows differ from the hub (missing: %s; extra: %s; or out of order)'
+                       % (', '.join(missing) or 'none', ', '.join(extra) or 'none'))
+            linked = len(re.findall(r'href="(?:\.\./)*standards/%s/#t-' % c, hs))
+            if linked != len(subjects):
+                report('ERROR', 'countries', B.rel(hub), '%s is linked in %d of %d subject rows' % (c, linked, len(subjects)))
+    for p, page in pages.items():
+        if not B.rel(p).startswith('standards/'):
+            continue
+        for rid, item in re.findall(r'<li id="(ref-\d+)">(.*?)</li>', page, re.S):
+            links = re.findall(r'<a href="([^"]+)"', item)
+            if not links:
+                report('ERROR', 'countries', B.rel(p), 'reference %s has no link to its source' % rid)
+            for u in links:
+                if not u.startswith('https://'):
+                    report('WARN', 'countries', B.rel(p), 'reference %s link is not https: %s' % (rid, u))
+
+
+# ---------- the index and the queue ----------
+def check_index():
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build-index'), '--check'],
+                       capture_output=True, text=True)
+    if r.returncode:
+        for line in r.stdout.splitlines():
+            if line.startswith('out of date'):
+                report('ERROR', 'index', line.split(': ', 1)[1], 'does not match the pages: run python3 scripts/build-index')
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'link-calculators'), '--check'],
+                       capture_output=True, text=True)
+    if r.returncode:
+        for line in r.stdout.splitlines():
+            if line.startswith('  '):
+                report('ERROR', 'index', 'docs/' + line.strip(), 'Related calculators box is out of date: run python3 scripts/link-calculators')
+        if not r.stdout.strip():
+            report('ERROR', 'index', 'data/related-calculators.json', (r.stderr or 'scripts/link-calculators failed').strip())
+
+
+def main():
+    args = sys.argv[1:]
+    only = args[args.index('--only') + 1] if '--only' in args else None
+    groups = ['cards', 'check', 'ids', 'links', 'refs', 'countries', 'index']
+    if only and only not in groups:
+        sys.exit('--only takes one of: ' + ', '.join(groups))
+    pages = {}
+    for p in B.all_pages():
+        try:
+            pages[p] = B.read(p)
+        except UnicodeDecodeError:
+            report('ERROR', 'links', B.rel(p), 'page is not UTF-8')
+    run = [only] if only else groups
+    if 'cards' in run:
+        check_cards(pages)
+    if 'check' in run:
+        check_badges(pages)
+    if 'ids' in run:
+        check_ids(pages)
+    if 'links' in run:
+        check_links(pages)
+    if 'refs' in run:
+        check_refs(pages, '--external' in args)
+    if 'countries' in run:
+        check_countries(pages)
+    if 'index' in run:
+        check_index()
+    errors = sum(1 for x in problems if x[0] == 'ERROR')
+    warns = len(problems) - errors
+    if '--summary' not in args:
+        for level, group, where, msg in sorted(problems, key=lambda x: (x[1], x[2], x[0])):
+            print('%-5s %-5s %s: %s' % (level, group, where, msg))
+    by = defaultdict(lambda: [0, 0])
+    for level, group, _, _ in problems:
+        by[group][0 if level == 'ERROR' else 1] += 1
+    print('\n%d pages read, %d cards. ' % (len(pages), len(B.card_pages())) +
+          ('No problems found.' if not problems else '%d error(s), %d warning(s): ' % (errors, warns) +
+           ', '.join('%s %d/%d' % (g, by[g][0], by[g][1]) for g in groups if g in by) + ' (errors/warnings)'))
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == '__main__':
+    main()
