@@ -1,11 +1,11 @@
 {
- "cards": 1315,
+ "cards": 1316,
  "written": {
   "architecture": 811,
   "structure": 178,
   "mep": 216,
   "bim": 192,
-  "fm": 53,
+  "fm": 54,
   "construction": 135
  },
  "coming_soon": {
@@ -27,14 +27,14 @@
  "glossary": 466,
  "bim_glossary": 215,
  "chapters": 19,
- "references": 372,
+ "references": 383,
  "diagrams": 956,
  "built": "2026-12-13",
  "tracks": {
   "architecture": 769,
   "units": 112,
   "calculations": 150,
-  "operations": 47,
+  "operations": 48,
   "bimmodel": 66,
   "practice": 171
  },
