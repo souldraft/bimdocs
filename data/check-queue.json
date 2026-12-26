@@ -1327,7 +1327,8 @@
     {"id": "bimmodel:10.1", "type": "card", "title": "Physical and analytical: two models in one", "url": "learn/bimmodel/10/10-1/", "last_checked": "2026-12-24", "check_badges": 0},
     {"id": "practice:8.5", "type": "card", "title": "The cause and effect matrix", "url": "learn/practice/08/8-5/", "last_checked": "2026-12-24", "check_badges": 0},
     {"id": "operations:5.12", "type": "card", "title": "Fire protection in use: inspect, test and maintain", "url": "learn/operations/05/5-12/", "last_checked": "2026-12-25", "check_badges": 5},
-    {"id": "operations:5.13", "type": "card", "title": "Lifts and escalators in use: examine, maintain and keep them running", "url": "learn/operations/05/5-13/", "last_checked": "2026-12-26", "check_badges": 5}
+    {"id": "operations:5.13", "type": "card", "title": "Lifts and escalators in use: examine, maintain and keep them running", "url": "learn/operations/05/5-13/", "last_checked": "2026-12-26", "check_badges": 5},
+    {"id": "operations:5.14", "type": "card", "title": "Electrical installations in use: inspect, test and find the hot spots", "url": "learn/operations/05/5-14/", "last_checked": "2026-12-26", "check_badges": 5}
   ],
   "no_date": [
     {"id": "bim-book:1", "type": "bim-book", "title": "What BIM Is (and What It Is Not)", "url": "bim/01-what-bim-is-and-what/", "check_badges": 3},
